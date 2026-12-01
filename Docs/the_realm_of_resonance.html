@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《The realm of resonance》激进架构重构计划书</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+  Utilitarian · Engineering Architecture Refactoring Plan
+  hero: answer-first headline + deck + 4-metric hairline strip
+  section order: diagnosis (+ bar chart) -> target architecture (+ layered SVG) -> combat/GAS & reactive split -> full-bleed netcode/assets band -> 4-phase roadmap table -> risk matrix table + pull quote -> sources
+  fonts: IBM Plex Sans + Noto Sans SC (headline/body), IBM Plex Mono (table headers, chart ticks, code tokens)
+  palette: Crisp White (#FFFFFF) + Slate Ink (#0F172A) + Cobalt (#1D4ED8 / #1E3A8A) + Teal (#0F766E) + 1 Slate Band (#F1F5F9)
+  image radius: 0px (no raster images; 2 inline SVGs)
+  emphasis moment: 4-metric hairline strip below deck
+  signature element: target multi-assembly & VContainer scope layered SVG
+  chart types: horizontal bar chart (code debt audit) + layered architecture flow diagram
+*/
+
+:root {
+  --paper: #FFFFFF;
+  --ink: #0F172A;
+  --ink2: #1E293B;
+  --mute: #475569;
+  --hair: #CBD5E1;
+  --accent: #1D4ED8;
+  --accent-text: #1E3A8A;
+  --accent-2: #0F766E;
+  --accent-2-text: #115E59;
+  --band: #F1F5F9;
+  --font-sans: "IBM Plex Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  width: 100%;
+  padding: 64px clamp(24px, 9vw, 112px) 92px;
+}
+
+.measure {
+  max-width: 68ch;
+}
+
+h1 {
+  margin: 0 0 20px;
+  font-size: clamp(36px, 4.4vw, 54px);
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.deck {
+  margin: 0 0 40px;
+  max-width: 66ch;
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--ink2);
+}
+
+h2 {
+  margin: 0 0 18px;
+  font-size: clamp(24px, 2.4vw, 31px);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  font-weight: 700;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+h3 {
+  margin: 0 0 10px;
+  font-size: 19px;
+  line-height: 1.35;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+p {
+  margin: 0 0 16px;
+  color: var(--ink2);
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  color: var(--ink);
+  background: #F1F5F9;
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+/* Emphasis strip (0 cards, hairline geometry) */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  padding-top: 24px;
+  border-top: 2px solid var(--ink);
+  margin-bottom: 64px;
+}
+
+.metric {
+  border-top: 1px solid var(--hair);
+  padding-top: 14px;
+}
+
+.metric-val {
+  font-family: var(--font-sans);
+  font-size: clamp(32px, 3.4vw, 44px);
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--accent-text);
+  margin-bottom: 6px;
+  white-space: nowrap;
+}
+
+.metric-desc {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--mute);
+}
+
+/* Sections */
+.sec {
+  margin-top: 68px;
+  padding-top: 32px;
+  border-top: 1px solid var(--hair);
+}
+
+.sec-first {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.col-left {
+  grid-column: 1 / 5;
+}
+
+.col-right {
+  grid-column: 5 / 13;
+}
+
+.cols-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px;
+  margin-top: 28px;
+}
+
+.col-strip {
+  border-top: 1px solid var(--hair);
+  padding-top: 18px;
+}
+
+.cols-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 28px;
+}
+
+ul {
+  margin: 12px 0 0;
+  padding-left: 20px;
+  color: var(--ink2);
+}
+
+li {
+  margin-bottom: 8px;
+}
+
+li strong {
+  color: var(--ink);
+}
+
+/* Figures & SVGs */
+figure {
+  margin: 36px 0 0;
+  padding: 0;
+}
+
+.fig-title {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+  margin: 0 0 14px;
+}
+
+figcaption {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--mute);
+}
+
+svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Full-bleed band (max 1) */
+.band {
+  margin: 68px calc(-1 * clamp(24px, 9vw, 112px)) 0;
+  padding: 56px clamp(24px, 9vw, 112px);
+  background: var(--band);
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+}
+
+.band code {
+  background: #E2E8F0;
+}
+
+/* Open tables (max 3, no zebra stripes) */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 24px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+thead th {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  text-align: left;
+  color: var(--mute);
+  padding: 10px 14px 10px 0;
+  border-bottom: 2px solid var(--ink);
+  white-space: nowrap;
+}
+
+tbody td {
+  padding: 14px 14px 14px 0;
+  border-bottom: 1px solid var(--hair);
+  vertical-align: top;
+  color: var(--ink2);
+}
+
+tbody td:first-child {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+/* Pull quote */
+.callout {
+  margin: 44px 0 0;
+  padding: 0 0 0 24px;
+  border-left: 3px solid var(--accent);
+  max-width: 60ch;
+}
+
+.callout p {
+  font-size: 22px;
+  line-height: 1.48;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0;
+}
+
+/* Sources */
+ol.sources {
+  margin: 16px 0 0;
+  padding-left: 22px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink2);
+}
+
+ol.sources li {
+  margin-bottom: 6px;
+}
+
+@media (max-width: 900px) {
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .col-left, .col-right {
+    grid-column: 1 / 13;
+  }
+  .cols-2, .cols-3 {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+</style>
+</head>
+<body>
+<main class="page">
+
+  <header>
+    <h1>《The realm of resonance》激进架构重构计划书</h1>
+    <p class="deck">项目已在 <a href="https://www.lovattostudio.com/en/shop/template/mfps-2-0/" target="_blank" rel="noopener noreferrer">MFPS 2.0</a> 与 <a href="https://doc.photonengine.com/en-us/pun/v2" target="_blank" rel="noopener noreferrer">Photon PUN 2</a> 底座上迈出了领域分层与共振玩法的第一步。本计划书以 10–14 周分阶段彻底剥离历史模板债，迁移至 <code>VContainer</code> + 多程序集 + 轻量 GAS + <code>UniTask/R3</code> + 全量 Addressables + <a href="https://doc.photonengine.com/fusion/v2/fusion-intro" target="_blank" rel="noopener noreferrer">Photon Fusion 2</a> 的现代多人 FPS 架构。</p>
+
+    <div class="metrics" aria-label="核心审计与重构指标">
+      <div class="metric">
+        <div class="metric-val">130+</div>
+        <div class="metric-desc">仅 5 个旧核心脚本中存在的 <code>.Instance</code> 全局单例调用</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">103</div>
+        <div class="metric-desc"><code>FirearmController.cs</code> 单类暴露的 <code>public</code> 字段数</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">8 个</div>
+        <div class="metric-desc">目标拆分后的独立运行时程序集（替换单体 <code>Runtime</code>）</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">$0</div>
+        <div class="metric-desc">Photon Fusion 2 开发与 100 CCU 以内上线授权费</div>
+      </div>
+    </div>
+  </header>
+
+  <section class="sec sec-first">
+    <div class="split">
+      <div class="col-left">
+        <h2>现状本质是“新旧两套架构并存”的半现代态</h2>
+      </div>
+      <div class="col-right measure">
+        <p>通过对 <code>Assets/Code</code>、<code>Packages/manifest.json</code> 与 <code>ProjectSettings</code> 的完整审计可以看到，项目已建立零引擎依赖的 <a href="https://drive.google.com/file/d/1WtlouVxzB38bNZYe47-9wX-lCbb0VvZM/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Resonance.Domain.asmdef</a>、强类型 <a href="https://drive.google.com/file/d/1San8oVpkSjO3VZOCfBAYFO41iEQRprcN/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">EventBus.cs</a>、<code>EditMode</code> 单元测试以及接口化的 <code>IResonanceStateSync</code> 与 <code>IResonanceEffect</code>，工程方向非常正确。</p>
+        <p>但核心战斗、移动、血量、大厅与编辑器工具仍直接承袭 MFPS 2.0 的单体脚本结构：全局单例密集交织、依赖 <code>[DefaultExecutionOrder(-1002/-998)]</code> 隐式启动、<code>WeaponType</code> 与 <code>playerState</code> 靠巨型 <code>switch</code> 维持、<code>Assets/Resources</code> 仍驻留 6MB 级玩家预制体，且 <code>Resonance.Runtime</code> 将 9 个子域打包进同一程序集，导致配置层反向引用了 UI 与战斗的嵌套枚举。继续修修补补只会让共振玩法与旧模板互相拖累，必须做一次边界清晰的骨架与内核换代。</p>
+      </div>
+    </div>
+
+    <figure>
+      <div class="fig-title">历史核心脚本普遍突破 570 行，体量与单例债高度集中在旧 MFPS 承袭层</div>
+      <svg viewBox="0 0 700 410" width="100%" role="img" aria-label="核心脚本代码行数与单例引用对比条形图">
+        <!-- Gridlines -->
+        <line x1="215" y1="24" x2="215" y2="344" stroke="#CBD5E1" stroke-width="1"/>
+        <line x1="320" y1="24" x2="320" y2="344" stroke="#E2E8F0" stroke-width="1"/>
+        <line x1="425" y1="24" x2="425" y2="344" stroke="#E2E8F0" stroke-width="1"/>
+        <line x1="530" y1="24" x2="530" y2="344" stroke="#E2E8F0" stroke-width="1"/>
+        <line x1="635" y1="24" x2="635" y2="344" stroke="#E2E8F0" stroke-width="1"/>
+
+        <!-- X Axis ticks (0 to 1200 lines -> width 420, 0.35 px/line) -->
+        <text x="215" y="366" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569" text-anchor="middle">0</text>
+        <text x="320" y="366" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569" text-anchor="middle">300</text>
+        <text x="425" y="366" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569" text-anchor="middle">600</text>
+        <text x="530" y="366" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569" text-anchor="middle">900</text>
+        <text x="635" y="366" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569" text-anchor="middle">1200</text>
+        <text x="425" y="392" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13" fill="#475569" text-anchor="middle">单文件代码行数（右侧标注：行数，括号内为 .Instance 调用次数）</text>
+
+        <!-- Row 1: ConfigCenterWindow.cs 1022 lines, 9 Instance -->
+        <text x="203" y="48" font-family="IBM Plex Mono, monospace" font-size="13.5" fill="#0F172A" text-anchor="end">ConfigCenterWindow</text>
+        <rect x="215" y="32" width="357.7" height="22" fill="#1D4ED8"/>
+        <text x="582" y="48" font-family="IBM Plex Mono, monospace" font-size="13.5" fill="#0F172A">1022 (9)</text>
+
+        <!-- Row 2: PlayerLocomotionController.cs 953 lines, 4 Instance -->
+        <text x="203" y="92" font-family="IBM Plex Mono, monospace" font-size="13.5" fill="#0F172A" text-anchor="end">PlayerLocomotion</text>
+        <rect x="215" y="76" width="333.6" height="22" fill="#1D4ED8"/>
+        <text x="558" y="92" font-family="IBM Plex Mono, monospace" font-size="13.5" fill="#0F172A">953 (4)</text>
+
+        <!-- Row 3: FirearmController.cs 875 lines, 18 Instance -->
+        <text x="203" y="136" font-family="IBM Plex Mono, monospace" font-size="13.5" fill="#0F172A" text-anchor="end">FirearmController</text>
+        <rect x="215" y="120" width="306.3" height="22" fill="#1D4ED8"/>
+        <text x="531" y="136" font-family="IBM Plex Mono, monospace" font-size="13.5" fill="#0F172A">875 (18)</text>
+
+        <!-- Row 4: FirearmInventory.cs 678 lines, 28 Instance -->
+        <text x="203" y="180" font-family="IBM Plex Mono, monospace" font-size="13.5" fill="#0F172A" text-anchor="end">FirearmInventory</text>
+        <rect x="215" y="164" width="237.3" height="22" fill="#1D4ED8"/>
+        <text x="462" y="180" font-family="IBM Plex Mono, monospace" font-size="13.5" fill="#0F172A">678 (28)</text>
+
+        <!-- Row 5: MatchLobby.cs 656 lines, 59 Instance -->
+        <text x="203" y="224" font-family="IBM Plex Mono, monospace" font-size="13.5" fill="#0F172A" text-anchor="end">MatchLobby</text>
+        <rect x="215" y="208" width="229.6" height="22" fill="#1D4ED8"/>
+        <text x="454" y="224" font-family="IBM Plex Mono, monospace" font-size="13.5" fill="#0F172A">656 (59)</text>
+
+        <!-- Row 6: PlayerHealthManager.cs 571 lines, 31 Instance -->
+        <text x="203" y="268" font-family="IBM Plex Mono, monospace" font-size="13.5" fill="#0F172A" text-anchor="end">PlayerHealthManager</text>
+        <rect x="215" y="252" width="199.9" height="22" fill="#1D4ED8"/>
+        <text x="424" y="268" font-family="IBM Plex Mono, monospace" font-size="13.5" fill="#0F172A">571 (31)</text>
+
+        <!-- Row 7: ResonanceManager.cs 260 lines, 5 Instance (Refactored teal) -->
+        <text x="203" y="312" font-family="IBM Plex Mono, monospace" font-size="13.5" fill="#115E59" text-anchor="end">ResonanceManager</text>
+        <rect x="215" y="296" width="91.0" height="22" fill="#0F766E"/>
+        <text x="316" y="312" font-family="IBM Plex Mono, monospace" font-size="13.5" fill="#115E59">260 (5) 新自研层</text>
+      </svg>
+      <figcaption>数据来源：对本项目 <code>Assets/Code</code> 下核心源码文件的静态行统计与 <code>.Instance</code> 匹配计数；蓝色为承袭自 MFPS 2.0 的高耦合模块，青绿色为团队近期自研的共振管理层。</figcaption>
+    </figure>
+  </section>
+
+  <section class="sec">
+    <h2>目标架构蓝图：多程序集硬边界与 VContainer 三级作用域</h2>
+    <p class="measure">重构的第一条铁律是用编译器锁死模块边界。将共享枚举与数据结构（如目前被 <a href="https://drive.google.com/file/d/1TghEKys-If1051rVKd9jGU5oLcawztJP/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">MatchRulesConfig.cs</a> 反向引用的 <code>SwapOnPickup</code>、<code>DeathCamType</code>、<code>LeaveSpectatorModeAction</code>）全部下沉至 <code>Resonance.Domain</code>，再将单体 <a href="https://drive.google.com/file/d/17_G_T6vr4n42lhSLXWylBsX1v5vLpUxy/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Resonance.Runtime.asmdef</a> 拆分为 8 个单向依赖的子程序集，同时引入 <a href="https://vcontainer.hadashikick.jp/" target="_blank" rel="noopener noreferrer">VContainer</a> 替代全项目单例与 <code>DefaultExecutionOrder</code>。</p>
+
+    <figure>
+      <div class="fig-title">按业务域拆散单体 Runtime 后，依赖流严格自上而下无环收敛</div>
+      <svg viewBox="0 0 700 390" width="100%" role="img" aria-label="目标程序集分层与VContainer作用域架构图">
+        <!-- Layer 1: App / Composition & UI -->
+        <rect x="16" y="14" width="668" height="66" fill="#F8FAFC" stroke="#1D4ED8" stroke-width="1.5"/>
+        <text x="32" y="39" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="14.5" font-weight="700" fill="#1E3A8A">表现与装配层（VContainer LifetimeScope）</text>
+        <text x="32" y="62" font-family="IBM Plex Mono, monospace" font-size="13" fill="#334155">Resonance.Bootstrap  ·  Resonance.UI (R3 响应式 View)  ·  Resonance.Editor (UI Toolkit)</text>
+
+        <!-- Down arrow 1 -->
+        <line x1="350" y1="80" x2="350" y2="106" stroke="#1D4ED8" stroke-width="1.5"/>
+        <polygon points="344,102 356,102 350,111" fill="#1D4ED8"/>
+
+        <!-- Layer 2: Feature Runtime Assemblies -->
+        <rect x="16" y="114" width="158" height="72" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
+        <text x="95" y="143" font-family="IBM Plex Mono, monospace" font-size="13.5" font-weight="600" fill="#0F172A" text-anchor="middle">Runtime.Combat</text>
+        <text x="95" y="166" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="12.5" fill="#475569" text-anchor="middle">组合武器 / 弹道 / 伤害</text>
+
+        <rect x="186" y="114" width="158" height="72" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
+        <text x="265" y="143" font-family="IBM Plex Mono, monospace" font-size="13.5" font-weight="600" fill="#0F172A" text-anchor="middle">Runtime.Actors</text>
+        <text x="265" y="166" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="12.5" fill="#475569" text-anchor="middle">移动状态机 / GAS / Bot</text>
+
+        <rect x="356" y="114" width="158" height="72" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
+        <text x="435" y="143" font-family="IBM Plex Mono, monospace" font-size="13.5" font-weight="600" fill="#115E59" text-anchor="middle">Runtime.Anomaly</text>
+        <text x="435" y="166" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="12.5" fill="#475569" text-anchor="middle">共振 / 重力 / 地火 / 空投</text>
+
+        <rect x="526" y="114" width="158" height="72" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
+        <text x="605" y="143" font-family="IBM Plex Mono, monospace" font-size="13.5" font-weight="600" fill="#0F172A" text-anchor="middle">Runtime.Match</text>
+        <text x="605" y="166" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="12.5" fill="#475569" text-anchor="middle">模式规则 / 刷点 / 结算</text>
+
+        <!-- Down arrows 2 -->
+        <line x1="95" y1="186" x2="95" y2="212" stroke="#475569" stroke-width="1.2"/>
+        <polygon points="90,208 100,208 95,216" fill="#475569"/>
+        <line x1="265" y1="186" x2="265" y2="212" stroke="#475569" stroke-width="1.2"/>
+        <polygon points="260,208 270,208 265,216" fill="#475569"/>
+        <line x1="435" y1="186" x2="435" y2="212" stroke="#0F766E" stroke-width="1.2"/>
+        <polygon points="430,208 440,208 435,216" fill="#0F766E"/>
+        <line x1="605" y1="186" x2="605" y2="212" stroke="#475569" stroke-width="1.2"/>
+        <polygon points="600,208 610,208 605,216" fill="#475569"/>
+
+        <!-- Layer 3: Infrastructure & Networking -->
+        <rect x="16" y="218" width="328" height="62" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
+        <text x="32" y="244" font-family="IBM Plex Mono, monospace" font-size="13.5" font-weight="600" fill="#0F172A">Runtime.Networking (Fusion 2 适配层)</text>
+        <text x="32" y="266" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="12.5" fill="#475569">统一 INetworkSession / NetworkEntityId，隔绝 SDK</text>
+
+        <rect x="356" y="218" width="328" height="62" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
+        <text x="372" y="244" font-family="IBM Plex Mono, monospace" font-size="13.5" font-weight="600" fill="#0F172A">Runtime.Core &amp; Foundation</text>
+        <text x="372" y="266" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="12.5" fill="#475569">Addressables 预加载 / UniTask / EventBus / Input</text>
+
+        <!-- Down arrow 3 -->
+        <line x1="350" y1="280" x2="350" y2="306" stroke="#0F766E" stroke-width="1.5"/>
+        <polygon points="344,302 356,302 350,311" fill="#0F766E"/>
+
+        <!-- Layer 4: Pure C# Domain -->
+        <rect x="16" y="314" width="668" height="64" fill="#ECFDF5" stroke="#0F766E" stroke-width="1.8"/>
+        <text x="32" y="340" font-family="IBM Plex Mono, monospace" font-size="14.5" font-weight="700" fill="#115E59">Resonance.Domain (noEngineReferences: true · 零 Unity 依赖)</text>
+        <text x="32" y="362" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13" fill="#1E293B">轻量 GAS 属性与效果引擎 · 弹药/散布/伤害模型 · 共振规则表 · 对局状态机 · 100% EditMode 单测覆盖</text>
+      </svg>
+      <figcaption>VContainer 作用域对应关系：<code>RootScope</code>（配置、音频、资源、网络会话）→ <code>MatchScope</code>（对局、共振、AI 调度、UI Presenter）→ <code>ActorScope</code>（单名玩家/Bot 的移动、武器与属性实例）。</figcaption>
+    </figure>
+  </section>
+
+  <section class="sec">
+    <h2>核心玩法内核重写：轻量 GAS、组合武器与响应式流</h2>
+    <p class="measure">项目最具差异化的是“共振异常（重力/地火/陨石/空投/机器人）”与 4 大职业（<code>Vanguard / Pathfinder / Guardian / Artificer</code>）的联动。与其在移动、血量、武器之间互相打补丁，不如在内核层建立一套数据驱动的组合模型。</p>
+
+    <div class="cols-2">
+      <div class="col-strip">
+        <h3>轻量 GAS 统一角色属性与共振异常</h3>
+        <p>在 <code>Resonance.Domain</code> 中实现纯 C# 的 <code>AttributeSet</code>（移速、重力系数、受击倍率、护盾、射速）、<code>GameplayEffect</code>（瞬时/持续/周期）与 <code>GameplayTag</code> 互斥集合。</p>
+        <ul>
+          <li><strong>异常即效果</strong>：<code>GravityFacility</code> 施加低重力 Tag 与重力系数 Modifier；<code>GroundFire</code> 施加周期灼烧 Effect；出生保护与职业被动走同一管线。</li>
+          <li><strong>移动显式状态机</strong>：把 953 行的 <a href="https://drive.google.com/file/d/1eZX_Z0SHCHZTkEH5PVDZOgGLDBIZhvP3/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">PlayerLocomotionController.cs</a> 拆为 <code>Grounded / Airborne / Crouch / Slide / Ladder / LowGravity</code> 独立状态类，彻底消灭巨型 <code>switch (playerState)</code>。</li>
+          <li><strong>规则完全数据驱动</strong>：废弃 <a href="https://drive.google.com/file/d/1PoYlsPH9nWnRofxgVGlzVx81BTkjwg_u/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">ResonanceContributionRouter.cs</a> 中的字符串 Key 与枚举分支，改由 <code>ScriptableObject</code> 规则表配置，并由 <code>EnvironmentEffectManager.OnEnable</code> 主动注册以支持动态加载设施。</li>
+        </ul>
+      </div>
+
+      <div class="col-strip">
+        <h3>组合式武器管线 + UniTask / R3 异步响应式</h3>
+        <p>把 875 行的 <a href="https://drive.google.com/file/d/1vZGUX-Wc0roBhSy9Nin7_Os4CDjYGGHV/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">FirearmController.cs</a> 拆解为“纯数据资产 + 可插拔行为模块”，并淘汰易泄漏的 <code>IEnumerator</code> 协程与多轨事件回调。</p>
+        <ul>
+          <li><strong>武器五模块解耦</strong>：<code>WeaponDefinition</code>（纯数据 SO）驱动 <code>ITriggerModule</code>（全自动/点射/蓄力）、<code>IBallisticsModule</code>（射线/抛体/霰弹）、<code>IAmmoModule</code>、<code>IRecoilModule</code> 与 <code>IWeaponView</code>（音效/特效/动画），删除 <code>WeaponType</code> 分支。</li>
+          <li><strong>UniTask 替代业务协程</strong>：引入 <a href="https://github.com/cysharp/unitask" target="_blank" rel="noopener noreferrer">UniTask</a> 接管换弹、开火冷却、大厅连接与加载淡入淡出，全部绑定 <code>destroyCancellationToken</code> 杜绝切场景或死亡残留。</li>
+          <li><strong>R3 驱动纯视图 UI</strong>：引入 <a href="https://github.com/Cysharp/R3" target="_blank" rel="noopener noreferrer">R3</a> 暴露弹药、血量、共振值与倒计时的 <code>ReadOnlyReactiveProperty&lt;T&gt;</code>，UI 只订阅渲染，切断对 <code>RuntimeServices</code> 的反向依赖。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <h2>联机、资产与工具链同步换代，彻底清零历史技术债</h2>
+    <p class="measure">在骨架和玩法内核解耦后，底层联机引擎、资产加载流和编辑器工具可以一次性完成代际升级，不再受旧模板掣肘。</p>
+
+    <div class="cols-3">
+      <div class="col-strip">
+        <h3>PUN 2 → Photon Fusion 2</h3>
+        <p>用 <a href="https://doc.photonengine.com/fusion/v2/fusion-intro" target="_blank" rel="noopener noreferrer">Photon Fusion 2</a>（Host / Dedicated Server 模式）替换维护态 PUN 2，直接获得 Tick 级状态同步、客户端预测与延迟补偿（Lag Compensation）。</p>
+        <p>按 <a href="https://www.photonengine.com/fusion/pricing" target="_blank" rel="noopener noreferrer">Photon 官方定价</a>，开发与 <strong>100 CCU 以内上线完全免费</strong>（含 0.3 TB/月流量），500 CCU 为 $125/月；若未来要彻底避开按 CCU 计费且自建独立服，可在同一抽象层下切换至开源的 FishNet 或 Unity NGO。</p>
+      </div>
+
+      <div class="col-strip">
+        <h3>清空 Resources → 全量 Addressables</h3>
+        <p>项目已引入 <code>com.unity.addressables 1.22.3</code>，但最重的 <code>Player_TeamA.prefab</code>（6MB）、<code>Player_TeamB.prefab</code>（6MB）及全部 <code>AIBot_*.prefab</code> 仍留在 <code>Assets/Resources</code> 中。</p>
+        <p>将全部角色、AI、武器、特效与配置迁入 Addressables，改为强类型 <code>AssetReferenceT&lt;T&gt;</code>，配合 <code>UniTask</code> 实现进房前按地图/模式预加载、离场统一释放，降低常驻内存并为后续热更铺路。</p>
+      </div>
+
+      <div class="col-strip">
+        <h3>Input System + UI Toolkit</h3>
+        <p>将 <a href="https://drive.google.com/file/d/1_JA80xvyfML31bvRaHl2EqQghu_izL12/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">ProjectSettings.asset</a> 从 Legacy Input（<code>activeInputHandler: 0</code>）迁至 <code>com.unity.inputsystem</code>，在现有 <code>GameInput</code> 层下无缝承接键鼠、手柄与改键。</p>
+        <p>用 UI Toolkit（UXML/USS）重写 1,022 行的 <a href="https://drive.google.com/file/d/1a4eh9hm9IWDeW9nL7joQSwa9aSpliZDz/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">ConfigCenterWindow.cs</a>，修复 <code>GetUnityIcon("音频混音器")</code> 等误译，并内置一键资产校验（空引用、重复武器 ID、敏感明文检测）。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>分阶段实施路线与量化验收标准</h2>
+    <p class="measure">按 1–2 名核心程序全职投入估算，总周期约 <strong>10–14 周</strong>。每个阶段结束都要求主干可打包、可运行、通过自动化测试，避免陷入长达数月的“黑盒重写期”。</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>阶段与预估周期</th>
+            <th>核心改造任务</th>
+            <th>重点涉及文件 / 模块</th>
+            <th>量化验收标准（DoD）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>P0 止血与基线<br><span class="num">0.5–1 周</span></td>
+            <td>删除 <code>FactionRoster.asset</code> 明文密码；为 <code>EventBus</code> 增加静态重置；移除 <code>csc.rsp</code> 全局 <code>-nowarn:0649</code>；修复编辑器图标误译；引入 <code>.editorconfig</code>。</td>
+            <td><code>FactionRoster.asset</code>、<code>EventBus.cs</code>、<code>csc.rsp</code>、<code>ConfigCenterWindow.cs</code></td>
+            <td>零敏感凭证入库；开启关闭 Domain Reload 进 Play Mode 无脏订阅；编译零 CS0649 屏蔽。</td>
+          </tr>
+          <tr>
+            <td>Phase 1 骨架重塑<br><span class="num">2–3 周</span></td>
+            <td>共享枚举下沉 <code>Domain</code>；拆出 8 个子程序集；接入 <code>VContainer</code> 三级 Scope；清空 <code>Assets/Resources</code> 全量迁入 Addressables。</td>
+            <td><code>Resonance.Runtime.asmdef</code>、<code>MatchRulesConfig.cs</code>、<code>RuntimeServices.cs</code>、<code>Assets/Resources/*</code></td>
+            <td>编译期零跨层反向依赖；核心运行时 <code>.Instance</code> 调用减少 ≥80%；<code>Resources</code> 目录清零。</td>
+          </tr>
+          <tr>
+            <td>Phase 2 内核重写<br><span class="num">4–5 周</span></td>
+            <td>在 <code>Domain</code> 落地轻量 GAS；拆分 <code>FirearmController</code> 为五模块管线；拆分 <code>PlayerLocomotionController</code> 为状态机；接入 <code>UniTask</code> + <code>R3</code> 重写 UI 绑定；共振规则数据驱动化。</td>
+            <td><code>FirearmController.cs</code>、<code>PlayerLocomotionController.cs</code>、<code>PlayerHealthManager.cs</code>、<code>ResonanceManager.cs</code>、<code>ResonanceContributionRouter.cs</code></td>
+            <td>单文件不超过 350 行；<code>WeaponType</code>/<code>playerState</code> 巨型 <code>switch</code> 清零；<code>Domain</code> 单元测试覆盖战斗、GAS 与共振核心路径；业务协程清零。</td>
+          </tr>
+          <tr>
+            <td>Phase 3 联机与工具链换代<br><span class="num">3.5–5 周</span></td>
+            <td>以 <code>INetworkSession</code> 隔离并迁移至 Photon Fusion 2（Host 模式优先，保留 Dedicated Server 扩展）；迁移新 Input System；UI Toolkit 重写配置中心并补齐 PlayMode 联机回归测试。</td>
+            <td><code>Assets/Photon/*</code>、<code>NetworkWrapper.cs</code>、<code>MatchLobby.cs</code>、<code>MatchMessages.cs</code>、<code>GameInput.cs</code>、<code>Tests/PlayMode</code></td>
+            <td>4 人局（含 AI 与共振异常）在 150ms 模拟延迟下移动/射击无明显回扯；<code>MatchMessages</code> 零 Photon 类型引用；PlayMode 回归全绿。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>关键风险、缓解手段与回滚策略</h2>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>风险点</th>
+            <th>可能后果</th>
+            <th>工程缓解与回滚策略</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>字段重命名 / 拆结构体导致预制体丢数据</td>
+            <td>现有武器、角色预制体与场景 Inspector 数值被重置为默认值</td>
+            <td>所有序列化字段改名强制加 <code>[FormerlySerializedAs]</code>；在 Phase 1 先写 Editor 迁移脚本批量保存验证，并配合 Git 分支逐模块合入。</td>
+          </tr>
+          <tr>
+            <td>PUN 2 → Fusion 2 同步心智差异过大</td>
+            <td>武器开火、投掷物或共振触发出现预测回滚抖动、重复扣血</td>
+            <td>先在 <code>Test.unity</code> 独立沙盒场景跑通移动 + 射击 + 血量 + 共振最小闭环，再迁移 <code>MainMenu</code> 与 <code>OldQuarter</code>；Phase 3 开始前单独打稳定 Release Tag 留作回滚基线。</td>
+          </tr>
+          <tr>
+            <td>Addressables 句柄未释放引起内存泄漏</td>
+            <td>反复切换大厅与对局后内存持续上涨</td>
+            <td>禁止业务代码直接调用 <code>Addressables.LoadAssetAsync</code>，统一经由 <code>MatchScope</code> 托管的 <code>AssetPreloader</code> 申请并在 Scope Dispose 时集中释放。</td>
+          </tr>
+          <tr>
+            <td>并发超 100 CCU 后 Photon 云账单上涨</td>
+            <td>测试爆量或正式运营期超出免费额度</td>
+            <td>因网络层已收拢在 <code>Runtime.Networking</code>，100–200 CCU 可用 $95/年叠加包过渡；若明确走重度自建独立服，可在 Phase 3 评估直接切 FishNet / NGO。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <p>重构顺序决定成败：先锁编译边界与测试网，再拆战斗与异常内核，最后换联机引擎——任何阶段都必须保证主干可运行、可联机。</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>参考资料</h2>
+    <ol class="sources">
+      <li><a href="https://www.lovattostudio.com/en/shop/template/mfps-2-0/" target="_blank" rel="noopener noreferrer">MFPS 2.0 : Multiplayer First Person Shooter Kit — Lovatto Studio</a></li>
+      <li><a href="https://doc.photonengine.com/en-us/pun/v2" target="_blank" rel="noopener noreferrer">Photon Unity Networking 2 (PUN 2) Official Documentation</a></li>
+      <li><a href="https://doc.photonengine.com/fusion/v2/fusion-intro" target="_blank" rel="noopener noreferrer">Photon Fusion 2 Official Documentation</a></li>
+      <li><a href="https://www.photonengine.com/fusion/pricing" target="_blank" rel="noopener noreferrer">Photon Fusion Pricing — Free 100 CCU &amp; Cloud Plans</a></li>
+      <li><a href="https://vcontainer.hadashikick.jp/" target="_blank" rel="noopener noreferrer">VContainer — Fast Dependency Injection for Unity</a></li>
+      <li><a href="https://github.com/cysharp/unitask" target="_blank" rel="noopener noreferrer">Cysharp/UniTask — Allocation-free async/await for Unity</a></li>
+      <li><a href="https://github.com/Cysharp/R3" target="_blank" rel="noopener noreferrer">Cysharp/R3 — Reactive Extensions for .NET and Unity</a></li>
+      <li>项目源码与配置审计基线：<a href="https://drive.google.com/file/d/1zVSFlAsxtJJQ55xrILJO2q3PEkkeAylG/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Packages/manifest.json</a>、<a href="https://drive.google.com/file/d/1_JA80xvyfML31bvRaHl2EqQghu_izL12/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">ProjectSettings.asset</a>、<a href="https://drive.google.com/file/d/17_G_T6vr4n42lhSLXWylBsX1v5vLpUxy/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Resonance.Runtime.asmdef</a>、<a href="https://drive.google.com/file/d/1vZGUX-Wc0roBhSy9Nin7_Os4CDjYGGHV/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">FirearmController.cs</a>、<a href="https://drive.google.com/file/d/1eZX_Z0SHCHZTkEH5PVDZOgGLDBIZhvP3/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">PlayerLocomotionController.cs</a>、<a href="https://drive.google.com/file/d/1ffe9ldYCW7Z0aJAUG__QLS83lhgVNGLo/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">ResonanceManager.cs</a>。</li>
+    </ol>
+  </section>
+
+</main>
+</body>
+</html>
