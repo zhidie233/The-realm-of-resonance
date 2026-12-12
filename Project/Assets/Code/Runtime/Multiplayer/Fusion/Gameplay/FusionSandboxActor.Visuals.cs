@@ -24,6 +24,7 @@ namespace Resonance.Multiplayer.Fusion
         private Vector3 bodyOffset;
         private Vector3 lastBodyPosition;
         private Vector3 bodyVelocity;
+        internal Vector2 PlanarVelocity => new Vector2(bodyVelocity.x, bodyVelocity.z);
         private int visualTeam = -1;
         private Renderer[] bodyRenderers;
         private bool bodyHidden;
@@ -135,7 +136,7 @@ namespace Resonance.Multiplayer.Fusion
 
         private void UpdateBodyAnimator()
         {
-            float speed = new Vector2(bodyVelocity.x, bodyVelocity.z).magnitude;
+            float speed = PlanarVelocity.magnitude;
             float walk = Mathf.Max(0.1f, Arena.Movement.walk);
             var state = IsStealth && speed >= 0.15f ? PlayerState.Stealth : ResolveBodyState(MovementMode, speed, walk);
             bodyAnimator.SetFloat(VerticalParameter, Mathf.Clamp(bodyVelocity.z / walk, -1, 1));

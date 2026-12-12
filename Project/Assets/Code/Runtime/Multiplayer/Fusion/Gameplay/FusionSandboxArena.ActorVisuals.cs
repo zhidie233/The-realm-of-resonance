@@ -14,6 +14,8 @@ namespace Resonance.Multiplayer.Fusion
         [SerializeField] private Transform playerViewRoot;
         [SerializeField] private Animator weaponHeadAnimator;
         private FusionWeaponModels firstPersonRig;
+        private FusionStride stride;
+        private Quaternion strideRotation = Quaternion.identity;
         private int firstPersonTeam;
         private float hipFieldOfView;
         private float weaponFieldOfView;
@@ -75,6 +77,7 @@ namespace Resonance.Multiplayer.Fusion
                 if (prefab == null) return;
                 var rig = Instantiate(prefab, arenaCamera.transform, false);
                 firstPersonRig = rig.GetComponent<FusionWeaponModels>();
+                stride = rig.GetComponent<FusionStride>();
                 firstPersonTeam = actor.Team;
                 weaponViewCamera = rig.GetComponent<Camera>();
                 weaponViewCamera.enabled = weaponCameraVisible;
@@ -99,6 +102,7 @@ namespace Resonance.Multiplayer.Fusion
             firstPersonRig.PresentFirstPersonWeapon(weapon, aiming, actor.IsReloading, actor.PresentedShots,
                 actor.ThrowStarts, actor.IsQuickAction, actor.Magazine > 0, weaponHeadAnimator, actor.ReloadPhase);
             firstPersonRig.UpdateAim(weapon, aiming);
+            strideRotation = stride.Present(actor, aiming, LocalMenuOpen);
         }
     }
 }

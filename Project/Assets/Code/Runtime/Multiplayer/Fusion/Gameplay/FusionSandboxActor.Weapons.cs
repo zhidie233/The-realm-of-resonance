@@ -48,6 +48,7 @@ namespace Resonance.Multiplayer.Fusion
         [Networked] private int PreviousWeaponSlot { get; set; }
         [Networked] internal int ThrowStarts { get; private set; }
         internal bool IsQuickAction => QuickReturn.IsRunning;
+        internal bool IsFiring { get; private set; }
         [Networked] public int PlayerClassIndex { get; private set; }
         [Networked] public int WeaponSlot { get; private set; }
         [Networked, Capacity(SlotCount)] private NetworkArray<SlotAmmo> CachedAmmo => default;
@@ -273,11 +274,11 @@ namespace Resonance.Multiplayer.Fusion
             ChargeReleased = triggerState.ChargeReleased;
             if (Arena.UsesMap)
             {
-                bool firing = triggerMode == WeaponTrigger.Automatic
+                IsFiring = triggerMode == WeaponTrigger.Automatic
                     ? input.Fire && canFire && !IsReloading && Magazine > 0
                     : !SpreadPulse.ExpiredOrNotRunning(Runner);
                 PrepareSpread(weapon);
-                CurrentSpread = spread.Step(firing, MovementMode == LocomotionMode.Crouch,
+                CurrentSpread = spread.Step(IsFiring, MovementMode == LocomotionMode.Crouch,
                     weapon.SpreadGrowth, weapon.SpreadRecovery, 0);
             }
         }

@@ -42,8 +42,8 @@ namespace Resonance.Editor
             ConfigureMap("Assets/Scenes/OldQuarter.unity", config, teamOne);
             RestoreMapCamera("Assets/Scenes/Test.unity", rigOne.playerCamera);
             RestoreMapCamera("Assets/Scenes/OldQuarter.unity", rigOne.playerCamera);
-            RestoreWeaponCamera(FusionMapMigration.FirstPersonVisualPaths[0], rigOne.weaponCamera);
-            RestoreWeaponCamera(FusionMapMigration.FirstPersonVisualPaths[1], rigTwo.weaponCamera);
+            RestoreWeaponCamera(FusionMapMigration.FirstPersonVisualPaths[0], rigOne);
+            RestoreWeaponCamera(FusionMapMigration.FirstPersonVisualPaths[1], rigTwo);
             ConfigureLobby();
             ConfigureHud(AssetDatabase.GetAssetPath(config.matchContent.HudPrefab.editorAsset));
             AssetDatabase.SaveAssets();
@@ -114,11 +114,13 @@ namespace Resonance.Editor
             }
         }
 
-        private static void RestoreWeaponCamera(string path, Camera original)
+        private static void RestoreWeaponCamera(string path, PlayerRig player)
         {
             using var prefab = new PrefabUtility.EditPrefabContentsScope(path);
             var root = prefab.prefabContentsRoot;
+            var original = player.weaponCamera;
             RestoreCamera(original, root.GetComponent<Camera>());
+            BindStride(root, player);
             foreach (var gun in original.GetComponentsInChildren<FirearmController>(true))
             {
                 var rig = gun.WeaponAnimation;
@@ -140,6 +142,42 @@ namespace Resonance.Editor
                 BindHeldProjectiles(data, original.gameObject, root, gun);
                 data.ApplyModifiedPropertiesWithoutUndo();
             }
+        }
+
+        private static void BindStride(GameObject root, PlayerRig player)
+        {
+            var original = player.weaponCamera.gameObject;
+            var motor = player.PlayerLocomotionController;
+            var sway = player.weaponSway;
+            using var stride = new SerializedObject(root.GetComponent<FusionStride>());
+            SetReference(stride, "pivot", CloneReference(original, root, player.weaponBob.transform));
+            SetReference(stride, "settings", player.weaponBob.settings);
+            stride.FindProperty("headBob").vector2Value = new Vector2(motor.headVerticalBobMagnitude, motor.headBobMagnitude);
+            SetReference(stride, "arms", CloneReference(original, root, sway.transform));
+            stride.FindProperty("push").floatValue = sway.pushAmplitude;
+            stride.FindProperty("sideAngle").floatValue = sway.sideAngleAmplitude;
+            stride.FindProperty("aimMultiplier").floatValue = sway.aimMultiplier;
+            stride.FindProperty("pushSpeed").floatValue = sway.Smoothness;
+            stride.FindProperty("tiltSpeed").floatValue = sway.m_ReturnSpeed;
+            var presets = original.GetComponentsInChildren<SwayPreset>(true);
+            var poses = stride.FindProperty("sprintPoses");
+            poses.arraySize = presets.Length;
+            for (int i = 0; i < presets.Length; i++)
+            {
+                var source = presets[i];
+                var pose = poses.GetArrayElementAtIndex(i);
+                pose.FindPropertyRelative("visual").objectReferenceValue = CloneReference(original, root, source.transform);
+                pose.FindPropertyRelative("position").vector3Value = source.moveTo;
+                pose.FindPropertyRelative("rotation").vector3Value = source.rotateTo;
+                pose.FindPropertyRelative("reloadPosition").vector3Value = source.moveToReload;
+                pose.FindPropertyRelative("reloadRotation").vector3Value = source.rotateToReload;
+                pose.FindPropertyRelative("inSpeed").floatValue = source.InSpeed;
+                pose.FindPropertyRelative("outSpeed").floatValue = source.OutSpeed;
+                pose.FindPropertyRelative("rotationSpeed").floatValue = source.rotationSpeedMultiplier;
+                pose.FindPropertyRelative("acceleration").floatValue = source.accelerationMultiplier;
+                pose.FindPropertyRelative("curve").animationCurveValue = source.accelerationCurve;
+            }
+            stride.ApplyModifiedPropertiesWithoutUndo();
         }
 
         internal static void BindHeldProjectiles(SerializedObject data, GameObject original, GameObject root,
@@ -418,6 +456,7 @@ namespace Resonance.Editor
             data.FindProperty("showKillReport").boolValue = original.GetComponentInChildren<UIReferences>(true)
                 .UIMask.HasFlag(Resonance.Foundation.RoomUILayers.KillReport);
             var notifier = original.GetComponentInChildren<KillNotifier>(true);
+            ((GameObject)CloneReference(original, root, notifier.gameObject)).SetActive(notifier.gameObject.activeSelf);
             SetReference(data, "personalList", CloneReference(original, root, notifier.multipleNotifierRoot));
             SetReference(data, "personalPanel", CloneReference(original, root, notifier.panelRect));
             SetReference(data, "personalTemplate", BindPersonalNotice(notifier.notificationTemplate.GetComponent<KillNoticeUI>()));

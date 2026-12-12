@@ -566,8 +566,8 @@ namespace Resonance.Multiplayer.Fusion
             }
             renderingDeath = false;
             if (!hasActor || LocalIsSpectator) return;
-            RenderPlayerCamera(actor);
             UpdateFirstPersonRig(actor);
+            RenderPlayerCamera(actor);
         }
 
         private void UpdateLocalCameras(bool dead, bool spectating)
@@ -587,7 +587,7 @@ namespace Resonance.Multiplayer.Fusion
         {
             var viewTransform = playerViewRoot != null ? playerViewRoot : arenaCamera.transform;
             if (!hasLookDirection) lookYaw = actor.transform.eulerAngles.y;
-            var rotation = Quaternion.Euler(0, lookYaw, 0) * cameraMotion *
+            var rotation = Quaternion.Euler(0, lookYaw, 0) * cameraMotion * strideRotation *
                 Quaternion.Euler(lookPitch - actor.WeaponKick, 0, 0) *
                 Quaternion.Euler(blastCameraAngles + Vector3.forward * slideCameraRoll);
             viewTransform.SetPositionAndRotation(actor.EyePosition + Vector3.up * cameraHeightOffset, rotation);
