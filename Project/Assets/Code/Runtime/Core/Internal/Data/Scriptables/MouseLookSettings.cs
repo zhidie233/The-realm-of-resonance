@@ -12,6 +12,11 @@ namespace Resonance.Core
         [Tooltip("Relative：随玩家相机视野变化\nFixed：使用固定值")]
         public AimSensitivityAdjust aimSensitivityAdjust = AimSensitivityAdjust.Relative;
         public Texture2D customCursor;
+        [SerializeField] private bool clampPitch;
+        [SerializeField] private Vector2 pitchLimits;
+
+        public bool ClampPitch => clampPitch;
+        public Vector2 PitchLimits => pitchLimits;
 
         [System.Serializable]
         public enum AimSensitivityAdjust

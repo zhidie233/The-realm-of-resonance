@@ -1,4 +1,4 @@
-using System.Collections;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Events;
@@ -26,29 +26,25 @@ namespace Resonance.UI
         public Text optionText;
         public TextMeshProUGUI optionTextTMP;
 
-        private void Awake()
-        {
-        }
+        private SettingsManager Manager => GetComponentInParent<SettingsManager>(true);
 
-        IEnumerator Start()
+        private void Start() => InitializeAsync().Forget();
+
+        private async UniTask InitializeAsync()
         {
             if (string.IsNullOrEmpty(SettingKeyName))
             {
                 ApplyCurrentValue();
-                yield break;
+                return;
             }
 
-            while (!ProjectConfigRoot.isDataCached) yield return null;
+            await ProjectConfigRoot.LoadAsync(destroyCancellationToken);
             Load();
-        }
-
-        private void OnDestroy()
-        {
         }
 
         public void Load()
         {
-            var val = RuntimeServices.Settings.GetSettingOf(SettingKeyName);
+            var val = Manager.Profile.GetSettingOf(SettingKeyName);
             int v = 0;
             if (val is bool) { v = (bool)val == true ? 1 : 0; }
             else if (val is int)
@@ -88,12 +84,12 @@ namespace Resonance.UI
             onChange?.Invoke(currentOption);
             if (string.IsNullOrEmpty(SettingKeyName)) return;
 
-            //把修改后的设置值写入对应的设置组实例。
-            RuntimeServices.Settings.SetSettingOf(SettingKeyName, currentOption, SettingsManager.Instance.autoSaveSettings);
-            if (SettingsManager.Instance.applySettingsOnChange)
+            var manager = Manager;
+            var profile = manager.Profile;
+            profile.SetSettingOf(SettingKeyName, currentOption, manager.autoSaveSettings);
+            if (manager.applySettingsOnChange)
             {
-                //调用监听器在游戏中应用设置
-                RuntimeServices.Settings.ApplySettings(RuntimeSettingsProfile.ResolutionApplication.NoApply);
+                profile.ApplySettings(RuntimeSettingsProfile.ResolutionApplication.NoApply);
             }
         }
 
@@ -115,7 +111,7 @@ namespace Resonance.UI
 
         public void SaveValue()
         {
-            RuntimeServices.Settings.SaveSettings();
+            Manager.Profile.SaveSettings();
         }
 
         public void Revert()

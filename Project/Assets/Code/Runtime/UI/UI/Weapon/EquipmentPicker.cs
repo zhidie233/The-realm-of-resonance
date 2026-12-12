@@ -14,7 +14,7 @@ namespace Resonance.UI
             if (dropdown == null)
             {
                 dropdown = GetComponent<TMP_Dropdown>();
-                int lid = (int)PlayerClass.Vanguard.GetSavePlayerClass();
+                int lid = (int)PlayerClassSelection.Read();
                 dropdown.value = lid;
             }
         }
@@ -22,7 +22,7 @@ namespace Resonance.UI
         public void OnChanged(int value)
         {
             var preset = (PlayerClass)value;
-            preset.SavePlayerClass();
+            PlayerClassSelection.Save(preset);
             EventBus.Publish(new PlayerClassChangedEvent(preset));
         }
     }

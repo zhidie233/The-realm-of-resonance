@@ -1,11 +1,9 @@
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 namespace Resonance.Foundation
 {
 
-    /// <summary>
-    /// Lightweight strongly-typed publish/subscribe message bus replacing static Action/delegate hubs.
-    /// </summary>
     public static class EventBus
     {
         private static class Channel<T>
@@ -46,6 +44,9 @@ namespace Resonance.Foundation
                 }
             }
         }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetForPlayMode() => ClearAll();
 
         public static void ClearAll()
         {

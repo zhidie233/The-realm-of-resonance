@@ -1,37 +1,41 @@
-using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
-using Resonance.Multiplayer;
+using UnityEngine.SceneManagement;
+
 namespace Resonance.Actors
 {
-    /// Camera Identity 用于识别当前正在渲染的是哪个相机
-    /// 而不是用 Unity 的 Camera.current，它慢且不能在循环函数里使用
-    /// 想使用的相机都要挂上这个脚本。
-    /// 要获取当前正在渲染的相机，用：GameController.Instance.CameraRendered。
     public class CameraOwnerTag : MonoBehaviour
     {
-        private Camera m_Camera;
+        private static readonly List<Camera> activeCameras = new List<Camera>();
+        private Camera ownedCamera;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void Reset() => activeCameras.Clear();
 
         private void OnEnable()
         {
-            StartCoroutine(Set());
+            ownedCamera = GetComponent<Camera>();
+            if (ownedCamera != null) activeCameras.Add(ownedCamera);
         }
 
-        private void OnDisable()
-        {
-            StopAllCoroutines();
-        }
+        private void OnDisable() => activeCameras.Remove(ownedCamera);
 
-        IEnumerator Set()
+        public static Camera CurrentCamera => Resolve(SceneManager.GetActiveScene());
+
+        internal static Camera Resolve(Scene scene)
         {
-            yield return new WaitForSeconds(0.5f);
-            if (m_Camera == null)
+            Camera selected = null;
+            foreach (var camera in activeCameras)
             {
-                m_Camera = GetComponent<Camera>();
+                if (camera == null || !camera.isActiveAndEnabled || camera.gameObject.scene != scene) continue;
+                if (selected == null || camera.depth > selected.depth) selected = camera;
             }
-            if (m_Camera != null)
-                GameController.Instance.CameraRendered = m_Camera;
-        }
 
-        public static Camera CurrentCamera => GameController.Instance.CameraRendered;
+            if (selected != null) return selected;
+            var current = Camera.current;
+            if (current != null && current.gameObject.scene == scene) return current;
+            var main = Camera.main;
+            return main != null && main.gameObject.scene == scene ? main : null;
+        }
     }
 }

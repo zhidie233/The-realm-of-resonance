@@ -1,0 +1,32 @@
+{
+  "name": "Resonance.Legacy.MatchAssets",
+  "rootNamespace": "Resonance",
+  "references": [
+    "Resonance.Runtime",
+    "Resonance.UI",
+    "Resonance.Foundation",
+    "Resonance.Domain",
+    "Resonance.Runtime.Actors",
+    "Resonance.Runtime.Anomaly",
+    "Resonance.Runtime.Combat",
+    "Resonance.Runtime.Configuration",
+    "Resonance.Runtime.Match",
+    "Resonance.Runtime.MatchSimulation",
+    "Resonance.Runtime.Input",
+    "Resonance.Runtime.Networking",
+    "VContainer",
+    "PhotonUnityNetworking",
+    "PhotonRealtime",
+    "UniTask",
+    "Unity.Addressables",
+    "Unity.ResourceManager",
+    "Unity.InputSystem",
+    "Unity.RenderPipelines.Universal.Runtime",
+    "Unity.RenderPipelines.Core.Runtime",
+    "Unity.AI.Navigation",
+    "Unity.TextMeshPro",
+    "UnityEngine.UI"
+  ],
+  "defineConstraints": ["UNITY_EDITOR"],
+  "autoReferenced": false
+}

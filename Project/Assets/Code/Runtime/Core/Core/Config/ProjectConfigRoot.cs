@@ -1,5 +1,6 @@
 using System;
-using System.Collections;
+using System.Threading;
+using Cysharp.Threading.Tasks;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
@@ -7,10 +8,10 @@ using UnityEngine.ResourceManagement.AsyncOperations;
 using Resonance.Foundation;
 using Resonance.Combat;
 using Resonance.Actors;
-using Resonance.Bots;
 using Resonance.Multiplayer;
 using Resonance.Anomaly;
 using Resonance.UI;
+using Resonance.Domain.Match;
 namespace Resonance.Core
 {
 
@@ -22,7 +23,11 @@ namespace Resonance.Core
         public WeaponCatalogConfig weapons;
         public ArenaCatalogConfig arenas;
         public FactionRosterConfig factions;
+        public MatchContentCatalog matchContent;
         public ResonanceSuiteConfig resonance;
+        [SerializeField] private InputBindings inputBindings;
+
+        public InputBindings InputBindings => inputBindings;
 
         [Header("基础设置")]
         [ScriptableDrawer, SerializeField] private RuntimeSettingsProfile defaultSettings;
@@ -35,7 +40,6 @@ namespace Resonance.Core
         [HideInInspector] public int channelId = 2;
         [HideInInspector] public string sessionTicket = "";
 
-        private static NetworkWrapper PhotonGameInstance = null;
         public static bool isDataCached = false;
         private static bool isCaching = false;
         private static ProjectConfigRoot m_instance;
@@ -46,7 +50,6 @@ namespace Resonance.Core
         private const string EditorAssetPath = "Assets/Config/ProjectConfigRoot.asset";
     #endif
 
-        // Domain forwarding properties
         public bool directConnectMode => rules.flow.directConnectMode;
         public bool guardDuplicateSessions => rules.flow.guardDuplicateSessions;
         public bool lobbyChatEnabled => rules.flow.lobbyChatEnabled;
@@ -77,10 +80,10 @@ namespace Resonance.Core
         public AmmunitionType AmmoType => rules.combat.AmmoType;
         public KillReportWeaponShowMode deathFeedWeaponDisplay => rules.feedback.deathFeedWeaponDisplay;
         public LobbyAccess lobbyAccess => rules.flow.lobbyAccess;
-        public DeathCam.DeathCamType deathReplayMode => rules.flow.deathReplayMode;
-        public KillNotifier.KillNotice personalKillFeedDisplay => rules.feedback.personalKillFeedDisplay;
-        public FirearmInventory.SwapOnPickup swapOnPickupMode => rules.combat.swapOnPickupMode;
-        public ObserverMode.LeaveSpectatorModeAction onLeaveSpectatorMode => rules.flow.onLeaveSpectatorMode;
+        public DeathCamType deathReplayMode => rules.flow.deathReplayMode;
+        public KillNotice personalKillFeedDisplay => rules.feedback.personalKillFeedDisplay;
+        public SwapOnPickup swapOnPickupMode => rules.combat.swapOnPickupMode;
+        public LeaveSpectatorModeAction onLeaveSpectatorMode => rules.flow.onLeaveSpectatorMode;
         public BotKillPolicy botKillCredit => rules.flow.botKillCredit;
         public MatchRulesConfig.ScoreScale matchScore => rules.matchScore;
         public string buildVersion => rules.flow.buildVersion;
@@ -109,12 +112,22 @@ namespace Resonance.Core
         public Color Team1Color => factions.Team1Color;
         public string Team2Name => factions.Team2Name;
         public Color Team2Color => factions.Team2Color;
-        public PlayerNetworkHandler Team1PlayerPrefab => factions.Team1PlayerPrefab;
-        public PlayerNetworkHandler Team2PlayerPrefab => factions.Team2PlayerPrefab;
-        public AIBotCore BotTeam1 => factions.BotTeam1;
-        public AIBotCore BotTeam2 => factions.BotTeam2;
-        public AIBotCore BotTeam3 => factions.BotTeam3;
+        public GameObject Team1PlayerPrefab => ResolvePrefab(factions.Team1PlayerPrefab);
+        public GameObject Team2PlayerPrefab => ResolvePrefab(factions.Team2PlayerPrefab);
+        public GameObject BotTeam1 => ResolvePrefab(factions.BotTeam1);
+        public GameObject BotTeam2 => ResolvePrefab(factions.BotTeam2);
+        public GameObject BotTeam3 => ResolvePrefab(factions.BotTeam3);
         public List<FactionRosterConfig.GameTeamInfo> GameTeam => factions.GameTeam;
+
+        private static GameObject ResolvePrefab(AssetReferenceGameObject reference)
+        {
+            if (reference == null) return null;
+#if UNITY_EDITOR
+            if (!Application.isPlaying) return reference.editorAsset as GameObject;
+#endif
+            return reference.Asset as GameObject;
+        }
+
 
         public bool resonanceEnabled => resonance.resonanceEnabled;
         public ResonanceConfig resonanceConfig => resonance.resonanceConfig;
@@ -124,31 +137,12 @@ namespace Resonance.Core
         public RobotConfig robotConfig => resonance.robotConfig;
         public SupplyConfig supplyConfig => resonance.supplyConfig;
 
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
-        private static void OnRuntimeInit()
-        {
-            if (PhotonGameInstance == null && Application.isPlaying)
-            {
-                PhotonGameInstance = NetworkWrapper.Instance;
-                if (PhotonGameInstance == null)
-                {
-                    try
-                    {
-                        var pgo = new GameObject("PhotonGame");
-                        PhotonGameInstance = pgo.AddComponent<NetworkWrapper>();
-                    }
-                    catch (Exception) { }
-                }
-            }
-        }
-
         private static void OnDataCached()
         {
-            if (Instance == null || Instance.mouseLookSettings == null) return;
-            if (!CommonUtil.isMobile && Instance.mouseLookSettings.customCursor != null)
-            {
-                Cursor.SetCursor(Instance.mouseLookSettings.customCursor, Vector2.zero, CursorMode.ForceSoftware);
-            }
+            if (GameCursor.IsMobile) return;
+
+            var cursor = m_instance.mouseLookSettings?.customCursor;
+            if (cursor != null) RuntimeScope.Root.GetComponent<GamePointer>().SetImage(cursor);
         }
 
         void OnDisable()
@@ -162,8 +156,10 @@ namespace Resonance.Core
             m_settingProfile = null;
             m_tagsAndLayerSettings = null;
             isDataCached = false;
+            isCaching = false;
             if (m_handle.IsValid())
             {
+                m_handle.Completed -= FinishLoading;
                 Addressables.Release(m_handle);
                 m_handle = default;
             }
@@ -187,11 +183,17 @@ namespace Resonance.Core
 
         public bool CheckPasswordUse(string PName, string Pass)
         {
+            if (string.IsNullOrEmpty(PName) || string.IsNullOrEmpty(Pass)) return false;
+
             for (int i = 0; i < GameTeam.Count; i++)
             {
-                if (PName == GameTeam[i].UserName && Pass == GameTeam[i].Password)
+                var teamUser = GameTeam[i];
+                if (!string.Equals(PName, teamUser.UserName, StringComparison.Ordinal)) continue;
+
+                var password = Environment.GetEnvironmentVariable("RESONANCE_STAFF_PASSWORD_" + teamUser.UserName);
+                if (!string.IsNullOrEmpty(password) && string.Equals(Pass, password, StringComparison.Ordinal))
                 {
-                    CurrentTeamUser = GameTeam[i];
+                    CurrentTeamUser = teamUser;
                     return true;
                 }
             }
@@ -260,37 +262,41 @@ namespace Resonance.Core
             }
         }
 
-        public static IEnumerator AsyncLoadData()
+        public static async UniTask LoadAsync(CancellationToken cancellationToken)
         {
-            if (m_instance == null)
+            cancellationToken.ThrowIfCancellationRequested();
+            if (m_instance != null) return;
+#if UNITY_EDITOR
+            if (!Application.isPlaying)
+            {
+                m_instance = UnityEditor.AssetDatabase.LoadAssetAtPath<ProjectConfigRoot>(EditorAssetPath);
+                isDataCached = m_instance != null;
+                return;
+            }
+#endif
+            if (!isCaching)
             {
                 isCaching = true;
-    #if UNITY_EDITOR
-                if (!Application.isPlaying)
-                {
-                    m_instance = UnityEditor.AssetDatabase.LoadAssetAtPath<ProjectConfigRoot>(EditorAssetPath);
-                    isCaching = false;
-                    isDataCached = true;
-                    yield break;
-                }
-    #endif
                 m_handle = Addressables.LoadAssetAsync<ProjectConfigRoot>(DataAddress);
-                yield return m_handle;
-                if (m_handle.Status == AsyncOperationStatus.Succeeded)
-                {
-                    m_instance = m_handle.Result;
-                }
-                else
-                {
-                    Debug.LogError($"配置资产加载失败：{DataAddress}");
-                    m_instance = null;
-                    Addressables.Release(m_handle);
-                    m_handle = default;
-                }
-                isCaching = false;
-                if (m_instance != null) OnDataCached();
+                m_handle.Completed += FinishLoading;
             }
-            isDataCached = true;
+            await UniTask.WaitUntil(() => !isCaching, cancellationToken: cancellationToken);
+        }
+
+        private static void FinishLoading(AsyncOperationHandle<ProjectConfigRoot> handle)
+        {
+            isCaching = false;
+            if (handle.Status == AsyncOperationStatus.Succeeded)
+            {
+                m_instance = handle.Result;
+                isDataCached = m_instance != null;
+                if (isDataCached) OnDataCached();
+                return;
+            }
+
+            Debug.LogError($"配置资产加载失败：{DataAddress}");
+            Addressables.Release(handle);
+            m_handle = default;
         }
     }
 }

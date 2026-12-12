@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
 using Resonance.Foundation;
 using Resonance.Combat;
 namespace Resonance.Core
@@ -11,6 +12,7 @@ namespace Resonance.Core
         [Header("Info")]
         public string Name;
         public FirearmType Type = FirearmType.Machinegun;
+        public WeaponDefinition Definition;
         [GameToggle] public bool Active = true;
 
         [Header("Settings")]
@@ -22,7 +24,8 @@ namespace Resonance.Core
         [Range(0, 4)] public float Weight;
 
         [Header("References")]
-        public FirearmPickUp WorldPrefab;
+        public AssetReferenceGameObject WorldPrefabReference;
+        [HideInInspector] public Component WorldPrefab;
         [SpritePreview(30, true)] public Sprite WeaponIcon;
     }
 }

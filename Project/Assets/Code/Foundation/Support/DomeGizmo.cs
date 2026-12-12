@@ -2,7 +2,6 @@
 using UnityEngine;
 namespace Resonance.Foundation
 {
-    /// 绘制 SpawnLocation 的圆顶形出生区域。
     public class DomeGizmo
     {
         const int ArcCount = 8;

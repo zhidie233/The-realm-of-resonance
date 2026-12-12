@@ -1,7 +1,6 @@
-using Photon.Pun;
-using Photon.Realtime;
 using System;
-using System.Collections;
+using System.Threading;
+using Cysharp.Threading.Tasks;
 using System.Collections.Generic;
 using TMPro;
 using UnityEditor;
@@ -9,12 +8,11 @@ using UnityEngine;
 using UnityEngine.UI;
 using Resonance.Foundation;
 using Resonance.Core;
-using Resonance.Multiplayer;
-using Resonance.World;
+using VContainer;
 namespace Resonance.UI
 {
 
-    public class LobbyUI : MonoBehaviour
+    public partial class LobbyUI : MonoBehaviour
     {
         public string MainWindowName = "room list";
         public List<WindowUI> windows = new List<WindowUI>();
@@ -40,34 +38,42 @@ namespace Resonance.UI
         public CanvasGroupFader blackScreenFader;
 
         private string currentWindow = "";
-        private int requestedRegionID = -1;
+        private CancellationTokenSource windowTransition;
+        private FusionLobbyPanel fusion;
+        private ILegacyLobby legacy;
 
-        public void InitialSetup()
+        internal void InitializeLegacy(ILegacyLobby controller)
         {
+            legacy = controller;
             EventBus.Subscribe<GameSettingsChangedEvent>(OnEvt_onGameSettingsChange_ApplyRuntimeSettings);
             windows.ForEach(x => { if (x.UIRoot != null) { x.UIRoot.SetActive(false); } });
-            if (PhotonStatisticsUI != null) { PhotonStatisticsUI.SetActive(MatchLobby.Instance.ShowPhotonStatistics); }
+            if (PhotonStatisticsUI != null) { PhotonStatisticsUI.SetActive(legacy.ShowStatistics); }
             blackScreenFader.SetAlpha(1);
-        }
-
-        private void OnEnable()
-        {
         }
 
         void OnDisable()
         {
+            windowTransition?.Cancel();
             EventBus.Unsubscribe<GameSettingsChangedEvent>(OnEvt_onGameSettingsChange_ApplyRuntimeSettings);
         }
 
         public void ChangeWindow(string window)
         {
+            if (window == "quit" && fusion != null)
+            {
+                Quit();
+                return;
+            }
             if (window == currentWindow) return;
             WindowUI w = windows.Find(x => x.Name == window);
             if (w == null) return;
 
-            StopCoroutine("DoChangeWindow");
-            StartCoroutine("DoChangeWindow", w);
+            windowTransition?.Cancel();
+            var operation = CancellationTokenSource.CreateLinkedTokenSource(destroyCancellationToken);
+            windowTransition = operation;
+            ChangeWindowAsync(w, operation).Forget();
             currentWindow = window;
+            fusion?.SetRoomListVisible(window == "room list");
         }
 
         public void SetEnableWindow(string windowName, bool active)
@@ -79,12 +85,33 @@ namespace Resonance.UI
             if (w.MenuButton != null) w.MenuButton.interactable = !active;
         }
 
-        public void Home() { ChangeWindow(MainWindowName); MatchLobby.Instance.onShowMenu?.Invoke(); }
-        public void HideAll() { currentWindow = ""; windows.ForEach(x => { if (x.UIRoot != null) { x.UIRoot.SetActive(false); } }); }
-
-        IEnumerator DoChangeWindow(WindowUI window)
+        public void Home()
         {
-            //现在切换窗口
+            ChangeWindow(MainWindowName);
+            legacy?.ShowMenu();
+        }
+        public void HideAll()
+        {
+            windowTransition?.Cancel();
+            currentWindow = "";
+            windows.ForEach(item => { if (item.UIRoot != null) item.UIRoot.SetActive(false); });
+        }
+
+        private async UniTask ChangeWindowAsync(WindowUI window, CancellationTokenSource operation)
+        {
+            try
+            {
+                await ApplyWindowAsync(window, operation.Token);
+            }
+            finally
+            {
+                if (ReferenceEquals(windowTransition, operation)) windowTransition = null;
+                operation.Dispose();
+            }
+        }
+
+        private async UniTask ApplyWindowAsync(WindowUI window, CancellationToken cancellationToken)
+        {
             for (int i = 0; i < windows.Count; i++)
             {
                 WindowUI w = windows[i];
@@ -109,13 +136,7 @@ namespace Resonance.UI
 
             if (window.playFadeInOut)
             {
-                float d = 0;
-                while (d < 1)
-                {
-                    d += Time.deltaTime * 2;
-                    FadeAlpha.alpha = d;
-                    yield return null;
-                }
+                await CanvasGroupFader.AnimateAlphaAsync(FadeAlpha, 0, 1, 0.5f, cancellationToken);
             }
         }
 
@@ -127,17 +148,10 @@ namespace Resonance.UI
             w.Window.SetActive(true);
         }
 
-        private void Update()
-        {
-            if (NetworkWrapper.IsConnected && ProjectConfigRoot.isDataCached)
-            {
-                PlayerNameText.text = RuntimeServices.LocalPlayer.FullNickName();
-            }
-        }
-
         public void SignOut()
         {
-            MatchLobby.Instance.SignOut();
+            if (fusion != null) fusion.SignOut();
+            else legacy.SignOut();
         }
 
         public void Setup()
@@ -149,127 +163,35 @@ namespace Resonance.UI
         public void LoadSettings()
         {
             ApplyRuntimeSettings();
-
-            if (NetworkWrapper.Instance.hasPingKick) { ShowPopUpWindow("ping kick"); NetworkWrapper.Instance.hasPingKick = false; }
-            MatchLobby.Instance.rememberMe = !string.IsNullOrEmpty(PlayerPrefs.GetString(NetProtocol.GetUniqueKey("remembernick"), string.Empty));
-            if (NetworkWrapper.Instance.hasAFKKick) { ShowPopUpWindow("afk kick"); NetworkWrapper.Instance.hasAFKKick = false; }
+            legacy?.ApplySavedLobbyState();
 
             InputHandler.Initialize();
-            InputHandler.CheckGamePadRequired();
         }
 
-        void ApplyRuntimeSettings()
+        private void ApplyRuntimeSettings()
         {
-            if (RuntimeServices.Settings != null)
-            {
-                var apm = ResolutionSettings.ResolutionHandler == null ? RuntimeSettingsProfile.ResolutionApplication.ApplyCurrent : RuntimeSettingsProfile.ResolutionApplication.NoApply;
-                RuntimeServices.Settings.ApplySettings(apm, false);
-                Application.targetFrameRate = RuntimeServices.Settings.RefreshRates[(int)RuntimeServices.Settings.GetSettingOf("帧率上限")];
-                RuntimeServices.MusicVolume = (float)RuntimeServices.Settings.GetSettingOf("音乐音量");
-                AudioManager.Instance.ForceStopAllFades();
-                AudioManager.Instance.BackgroundVolume = RuntimeServices.MusicVolume;
-                AudioManager.Instance.MaxBackgroundVolume = RuntimeServices.MusicVolume;
-            }
+            var settings = RuntimeScope.Root.Container.Resolve<ProjectConfigRoot>().RuntimeSettings;
+            if (settings == null) return;
+
+            var resolution = DisplayResolutions.Current == null
+                ? RuntimeSettingsProfile.ResolutionApplication.ApplyCurrent
+                : RuntimeSettingsProfile.ResolutionApplication.NoApply;
+            settings.ApplySettings(resolution, false);
+            Application.targetFrameRate = settings.RefreshRates[(int)settings.GetSettingOf("帧率上限")];
+            legacy?.ApplyBackgroundVolume((float)settings.GetSettingOf("音乐音量"));
         }
 
         public void FullSetUp()
         {
             if (LevelIcon != null) LevelIcon.gameObject.SetActive(false);
 
-            SetRegionDropdown();
+            legacy?.SetRegionDropdown();
         }
 
         public void ResetSettings()
         {
             LoadSettings();
             FullSetUp();
-        }
-
-        void SetRegionDropdown()
-        {
-            //当使用 Photon Server 时
-            if (!PhotonNetwork.PhotonServerSettings.AppSettings.UseNameServer)
-            {
-                //禁用下拉框的服务器选择，因为它与 Photon Server 不兼容。
-                ServersDropdown.gameObject.SetActive(false);
-                return;
-            }
-            string key = PlayerPrefs.GetString(NetProtocol.GetUniqueKey("preferredregion"), MatchLobby.Instance.DefaultServer.ToString());
-            string[] Regions = Enum.GetNames(typeof(ServerRegionCode));
-            for (int i = 0; i < Regions.Length; i++)
-            {
-                if (key == Regions[i])
-                {
-                    int id = i;
-                    if (id > 4) { id--; }
-                    ServersDropdown.value = id;
-                    MatchLobby.Instance.ServerRegionID = id;
-                    break;
-                }
-            }
-            ServersDropdown.RefreshShownValue();
-            // 下拉框设置完成后再绑定回调，避免意外触发监听。
-            ServersDropdown.onValueChanged.AddListener(ChangeServerCloud);
-        }
-
-        public void EnterName(TMP_InputField field = null)
-        {
-            if (field == null || string.IsNullOrEmpty(field.text))
-                return;
-
-            int check = ProjectConfigRoot.Instance.CheckPlayerName(field.text);
-            if (check == 1)
-            {
-                MatchLobby.Instance.CachePlayerName = field.text;
-                SetEnableWindow("user password", true);
-                return;
-            }
-            else if (check == 2)
-            {
-                field.text = string.Empty;
-                return;
-            }
-            MatchLobby.Instance.SetPlayerName(field.text);
-        }
-
-        public void EnterPassword(TMP_InputField field = null)
-        {
-            if (field == null || string.IsNullOrEmpty(field.text))
-                return;
-
-            string pass = field.text;
-            if (!MatchLobby.Instance.EnterPassword(pass))
-            {
-                field.text = string.Empty;
-            }
-        }
-
-        public void CheckRoomPassword(RoomInfo room)
-        {
-            EnterPasswordUI.SetActive(true);
-            MatchLobby.Instance.CheckRoomPassword(room);
-        }
-
-        public void OnEnterPassword(TMP_InputField pass)
-        {
-            if (!MatchLobby.Instance.SetRoomPassword(pass.text))
-            {
-                PasswordLogText.text = "Wrong room password";
-            }
-        }
-
-        public void ChangeServerCloud(int id)
-        {
-            requestedRegionID = id;
-            confirmationWindow.AskConfirmation(GameTexts.ChangeRegionAsk, () =>
-             {
-                 MatchLobby.Instance.ConnectToServerRegion(id);
-             });
-        }
-
-        public void LoadLocalLevel(string level)
-        {
-            MatchLobby.Instance.LoadLocalLevel(level);
         }
 
         public void Quit()
@@ -350,9 +272,11 @@ namespace Resonance.UI
         public static void ShowOverAllMessage(string text) => Instance.messageWindow?.ShowMessage(text);
         public static void ShowConfirmationWindow(string text, Action onAccept, Action onCancel = null) => Instance.confirmationWindow?.AskConfirmation(text, onAccept, onCancel);
 
-        public void AutoMatch() { MatchLobby.Instance.AutoMatch(); }
-        public void CreateRoom() { MatchLobby.Instance.CreateRoom(); }
-        public void SetRememberMe(bool value) { MatchLobby.Instance.SetRememberMe(value); }
+        public void SetRememberMe(bool value)
+        {
+            if (fusion != null) fusion.SetRememberNickname(value);
+            else legacy.SetRememberMe(value);
+        }
 
         [System.Serializable]
         public class WindowUI

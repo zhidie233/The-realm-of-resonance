@@ -3,7 +3,6 @@ using UnityEditor;
 using UnityEngine;
 namespace Resonance.Foundation
 {
-    /// 项目编辑器工具共用的样式。
     public static class ResonanceRealmEditorStyles
     {
         public delegate void OnCreateStyleOp(ref GUIStyle style);
@@ -12,7 +11,6 @@ namespace Resonance.Foundation
         const string EditorSkinResource = "content/ResonanceRealmEditorSkin";
 
         static GUISkin m_EditorSkin;
-        /// 自定义编辑器窗口用的皮肤。
         public static GUISkin EditorSkin
         {
             get
@@ -40,32 +38,23 @@ namespace Resonance.Foundation
             if (index < 0 || index >= skin.customStyles.Length) { return fallback; }
             return skin.customStyles[index] != null ? skin.customStyles[index] : fallback;
         }
-        /// 给可折叠标题描边用的方框样式。
         public static GUIStyle OutlineButtonStyle { get { return SkinStyle(7, EditorStyles.helpBox); } }
-        /// 折叠标题样式。
         public static GUIStyle HeaderFoldoutStyle { get { return SkinStyle(6, EditorStyles.foldout); } }
-        /// 武器卡片用的滑杆样式。
         public static GUIStyle HorizontalSliderStyle { get { return SkinStyle(9, EditorStyles.label); } }
-        /// 武器卡片用的滑杆滑块样式。
         public static GUIStyle HorizontalSliderThumbStyle { get { return SkinStyle(10, EditorStyles.label); } }
-        /// 自定义编辑器窗口用的按钮样式。
         public static GUIStyle WindowButtonStyle { get { return SkinStyle(11, EditorStyles.toolbarButton); } }
-        /// 在给定矩形里画一个带标签的开关。
         public static bool FeatureToggle(Rect rect, bool value, string label)
         {
             return string.IsNullOrEmpty(label) ? EditorGUI.Toggle(rect, value) : EditorGUI.Toggle(rect, label, value);
         }
-        /// 用来展开和收起分节的折叠标题。
         public static bool ContainerHeaderFoldout(string title, bool expanded)
         {
             return EditorGUILayout.Foldout(expanded, title, true, HeaderFoldoutStyle);
         }
-        /// 在当前布局里画一个描边按钮。
         public static bool ButtonOutline(string label)
         {
             return GUILayout.Button(label, OutlineButtonStyle);
         }
-        /// 解析十六进制颜色，带不带前缀 # 都可以。
         public static Color GetColorFromHex(string hex)
         {
             if (string.IsNullOrEmpty(hex)) { return Color.white; }
@@ -73,7 +62,6 @@ namespace Resonance.Foundation
             Color color;
             return ColorUtility.TryParseHtmlString(hex, out color) ? color : Color.white;
         }
-        /// 克隆最接近的内置样式，把副本交给调用方调整。
         public static GUIStyle GetUnityStyle(string name, OnCreateStyleOp onCreate, string overlap = "")
         {
             var style = new GUIStyle(BaseStyle(name, overlap));
@@ -122,7 +110,6 @@ namespace Resonance.Foundation
             skin.customStyles = styles;
             return skin;
         }
-        /// 自定义编辑器窗口用的颜色。
         public static class EditorPalette
         {
             public static Color GetBackgroundColor()

@@ -1,0 +1,22 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:editor="UnityEditor.UIElements">
+    <ui:VisualElement class="config-center">
+        <editor:Toolbar class="config-center__toolbar">
+            <ui:Button name="managers" text="管理器" />
+            <ui:Button name="weapons" text="武器" />
+            <ui:Button name="equipment" text="装备配置" />
+            <ui:Button name="game-modes" text="游戏模式" />
+            <ui:VisualElement class="config-center__spacer" />
+            <ui:Button name="validate" text="校验资产" />
+        </editor:Toolbar>
+        <ui:VisualElement class="config-center__body">
+            <ui:VisualElement class="config-center__sidebar">
+                <editor:ToolbarSearchField name="panel-search" tooltip="搜索管理器或武器" />
+                <ui:ScrollView name="panel-list" class="config-center__list" />
+            </ui:VisualElement>
+            <ui:VisualElement class="config-center__main">
+                <ui:Label name="content-title" class="config-center__title" />
+                <ui:ScrollView name="content-panel" class="config-center__content" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

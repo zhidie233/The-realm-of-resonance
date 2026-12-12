@@ -17,8 +17,8 @@ namespace Resonance.Core
         public float limitRange = 50f;
 
         [Header("Height Perception")]
-        public float maxHeightDifference = 500.0f; // 最大可跨越高度差
-        public float stepHeight = 0.5f; // 台阶高度
-        public float slopeLimit = 45f; // 最大坡度
+        public float maxHeightDifference = 500.0f;
+        public float stepHeight = 0.5f;
+        public float slopeLimit = 45f;
     }
 }

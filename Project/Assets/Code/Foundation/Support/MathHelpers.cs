@@ -6,7 +6,6 @@ namespace Resonance.Foundation
     public static class MathHelpers
     {
         public static Vector3 Gravity => Physics.gravity;
-        /// 返回两个向量之间的归一化交点值
         public static float InverseLerp(Vector3 a, Vector3 b, Vector3 value)
         {
             Vector3 AB = b - a;
@@ -43,7 +42,6 @@ namespace Resonance.Foundation
             Vector3 v = new Vector3(from.x - to.x, from.y - to.y, from.z - to.z);
             return Mathf.Sqrt((v.x * v.x + v.y * v.y + v.z * v.z));
         }
-        /// 把角度限制在 0-360，最小值可以大于最大值
         public static float Clamp360Angle(float angle, float min, float max)
         {
             if (angle <= min)
@@ -76,7 +74,6 @@ namespace Resonance.Foundation
             }
             return angle;
         }
-        /// 返回 min 与 max 中距 val 较近的那个值
         public static float GetNearestBetweenTwo(float val, float min, float max)
         {
             float v1 = min - val;
@@ -84,7 +81,6 @@ namespace Resonance.Foundation
             if (Mathf.Abs(v1) < Mathf.Abs(v2)) return min;
             return max;
         }
-        /// 获取 ClampAngle
         public static float ClampAngle(float ang, float min, float max)
         {
             if (ang < -360f)
@@ -106,15 +102,11 @@ namespace Resonance.Foundation
 
             return angle;
         }
-        /// dirA 与 dirB 绕 axis 的角度
         public static float AngleAroundAxis(Vector3 dirA, Vector3 dirB, Vector3 axis)
         {
-            // 把 A 和 B 投影到与目标轴正交的平面
             dirA = dirA - Vector3.Project(dirA, axis);
             dirB = dirB - Vector3.Project(dirB, axis);
-            // 求 A 与 B 之间的（正）夹角
             float angle = Vector3.Angle(dirA, dirB);
-            // 返回乘以 1 或 -1 后的角度
             return angle * (Vector3.Dot(axis, Vector3.Cross(dirA, dirB)) < 0 ? -1 : 1);
         }
 
@@ -127,16 +119,12 @@ namespace Resonance.Foundation
         {
             return Mathf.Abs(a - b) < tolerance;
         }
-    	/// 返回朝向向量与目标位置之间的角度。
-    	/// 可用于各种瞄准逻辑
     	public static float LookAtAngle(Vector3 fromPosition, Vector3 fromForward, Vector3 toPosition)
         {
             return (Vector3.Cross(fromForward, (toPosition - fromPosition).normalized).y < 0.0f) ?
                     -Vector3.Angle(fromForward, (toPosition - fromPosition).normalized) :
                     Vector3.Angle(fromForward, (toPosition - fromPosition).normalized);
         }
-        /// 返回俯视视角下朝向向量与目标位置之间的角度，
-        /// 按四正方向计算。适用于 GUI 指示箭头
         public static float LookAtAngleHorizontal(Vector3 fromPosition, Vector3 fromForward, Vector3 toPosition)
         {
             return LookAtAngle(
@@ -144,19 +132,16 @@ namespace Resonance.Foundation
                 HorizontalVector(fromForward),
                 HorizontalVector(toPosition));
         }
-    	/// 把 Vector3 的 y 分量置零，适用于需要
-    	/// 做 2D 物理计算的场合。
     	public static Vector3 HorizontalVector(Vector3 value)
         {
             value.y = 0.0f;
             return value;
         }
-        /// 计算子弹的阻力加速度
         public static Vector3 CalculateDrag(Vector3 velocityVec)
         {
             float m = 0.2f;
             float C_d = 0.5f;
-            float A = Mathf.PI * 0.05f * 0.05f; // m^2
+            float A = Mathf.PI * 0.05f * 0.05f;
             float rho = 1.225f;
 
             float k = 0.5f * C_d * rho * A;
@@ -164,19 +149,16 @@ namespace Resonance.Foundation
             float vSqr = velocityVec.sqrMagnitude;
 
             float aDrag = (k * vSqr) / m;
-            //方向必须与子弹速度向量相反
             Vector3 dragVec = aDrag * velocityVec.normalized * -1f;
 
             return dragVec;
         }
-        /// 使用弹簧/抖动效果插值两个数值
         public static float Spring(float from, float to, float time)
         {
             time = Mathf.Clamp01(time);
             time = (Mathf.Sin(time * Mathf.PI * (.2f + 2.5f * time * time * time)) * Mathf.Pow(1f - time, 2.2f) + time) * (1f + (1.2f * (1f - time)));
             return from + (to - from) * time;
         }
-        /// 使用弹簧/抖动效果插值两个向量
         public static Vector3 Spring(Vector3 from, Vector3 to, float time)
         {
             return new Vector3(Spring(from.x, to.x, time), Spring(from.y, to.y, time), Spring(from.z, to.z, time));

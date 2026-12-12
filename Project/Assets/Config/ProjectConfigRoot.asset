@@ -16,7 +16,9 @@ MonoBehaviour:
   weapons: {fileID: 11400000, guid: 77e9a1bbd8244241a791157197f948d8, type: 2}
   arenas: {fileID: 11400000, guid: af9c769fc0fa44f0a28074637873abd9, type: 2}
   factions: {fileID: 11400000, guid: 43485376f82c4904a0490ecfadafa6f9, type: 2}
+  matchContent: {fileID: 11400000, guid: bd14aca47573b704c9de0419a40f49bd, type: 2}
   resonance: {fileID: 11400000, guid: 4fa8754aa02e4a6dbe82ca6f2277c687, type: 2}
+  inputBindings: {fileID: 11400000, guid: ee77819bb42748b4aa424d25c9a258c1, type: 2}
   defaultSettings: {fileID: 11400000, guid: 5fadfa78dabe7f6429f21e8ed3cc747b, type: 2}
   mouseLookSettings: {fileID: 11400000, guid: 68ddc6624e6fafd41b8349be7933fcc9, type: 2}
   tagsAndLayersSettings: {fileID: 11400000, guid: a4bcf2e6bc508bb4b914bd8659a80b09, type: 2}

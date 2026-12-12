@@ -1,0 +1,23 @@
+{
+  "name": "Resonance.UI",
+  "rootNamespace": "Resonance.UI",
+  "references": [
+    "Resonance.Runtime",
+    "Resonance.Foundation",
+    "Resonance.Domain",
+    "Resonance.Runtime.Actors",
+    "Resonance.Runtime.Combat",
+    "Resonance.Runtime.Configuration",
+    "Resonance.Runtime.Input",
+    "Resonance.Runtime.Match",
+    "Resonance.Runtime.MatchSimulation",
+    "Resonance.Runtime.Networking",
+    "UniTask",
+    "Unity.InputSystem",
+    "Unity.TextMeshPro",
+    "UnityEngine.UI",
+    "Unity.RenderPipelines.Core.Runtime",
+    "Unity.RenderPipelines.Universal.Runtime",
+    "VContainer"
+  ]
+}

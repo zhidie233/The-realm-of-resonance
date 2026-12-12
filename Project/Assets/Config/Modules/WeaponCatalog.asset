@@ -15,6 +15,7 @@ MonoBehaviour:
   WeaponTable:
   - Name: Rifle
     Type: 1
+    Definition: {fileID: 11400000, guid: 2a67155865ae0a6489776e2d3dce1aef, type: 2}
     Active: 1
     Damage: 25
     FireRate: 0.09
@@ -22,10 +23,16 @@ MonoBehaviour:
     Range: 700
     Accuracy: 1
     Weight: 2
-    WorldPrefab: {fileID: 114276421530720698, guid: 24d483153274cb044b6356f4faf914ee, type: 3}
+    WorldPrefabReference:
+      m_AssetGUID: 24d483153274cb044b6356f4faf914ee
+      m_SubObjectName:
+      m_SubObjectType:
+      m_EditorAssetChanged: 0
+    WorldPrefab: {fileID: 0}
     WeaponIcon: {fileID: 21300000, guid: 59c560ab0d189a94ebc9a73b29d258fc, type: 3}
   - Name: Pistol
     Type: 3
+    Definition: {fileID: 11400000, guid: 67affe948bfbb0f49a41380005469e77, type: 2}
     Active: 1
     Damage: 25
     FireRate: 0.25
@@ -33,10 +40,16 @@ MonoBehaviour:
     Range: 300
     Accuracy: 3
     Weight: 1.95
-    WorldPrefab: {fileID: 114377898252377658, guid: 9b70bddae83a2624c8b2647cc2bb2bde, type: 3}
+    WorldPrefabReference:
+      m_AssetGUID: 9b70bddae83a2624c8b2647cc2bb2bde
+      m_SubObjectName:
+      m_SubObjectType:
+      m_EditorAssetChanged: 0
+    WorldPrefab: {fileID: 0}
     WeaponIcon: {fileID: 21300000, guid: 67817f6c38715a64a8074a1940d6b966, type: 3}
   - Name: Shotgun
     Type: 0
+    Definition: {fileID: 11400000, guid: 245adf1564d571b4f9f01580a2f05f56, type: 2}
     Active: 1
     Damage: 50
     FireRate: 1.25
@@ -44,10 +57,16 @@ MonoBehaviour:
     Range: 100
     Accuracy: 1
     Weight: 2.2
-    WorldPrefab: {fileID: 114903181447801438, guid: 0148ce739c367f5499c6a9e5dea9d23a, type: 3}
+    WorldPrefabReference:
+      m_AssetGUID: 0148ce739c367f5499c6a9e5dea9d23a
+      m_SubObjectName:
+      m_SubObjectType:
+      m_EditorAssetChanged: 0
+    WorldPrefab: {fileID: 0}
     WeaponIcon: {fileID: 21300000, guid: f46bf914a29644c46a4d817ec77246cb, type: 3}
   - Name: Grenade
     Type: 5
+    Definition: {fileID: 11400000, guid: 1ca26de17d3e98a49a1f361ff7fd946b, type: 2}
     Active: 1
     Damage: 80
     FireRate: 2
@@ -55,10 +74,16 @@ MonoBehaviour:
     Range: 125
     Accuracy: 1
     Weight: 1.7
-    WorldPrefab: {fileID: 114503052674967646, guid: c9fa96b788fed1e49b45acc2aedb0823, type: 3}
+    WorldPrefabReference:
+      m_AssetGUID: c9fa96b788fed1e49b45acc2aedb0823
+      m_SubObjectName:
+      m_SubObjectType:
+      m_EditorAssetChanged: 0
+    WorldPrefab: {fileID: 0}
     WeaponIcon: {fileID: 21300000, guid: 5888e24ba146f2141b5c01400fd2c24c, type: 3}
   - Name: Sniper
     Type: 2
+    Definition: {fileID: 11400000, guid: c278ea7ff895a214eaaa1649482cf703, type: 2}
     Active: 1
     Damage: 100
     FireRate: 1.8
@@ -66,10 +91,16 @@ MonoBehaviour:
     Range: 700
     Accuracy: 5
     Weight: 2.2
-    WorldPrefab: {fileID: 114458066640939220, guid: b5e79ed4cf51fa84a9ced1a35c59c9b9, type: 3}
+    WorldPrefabReference:
+      m_AssetGUID: b5e79ed4cf51fa84a9ced1a35c59c9b9
+      m_SubObjectName:
+      m_SubObjectType:
+      m_EditorAssetChanged: 0
+    WorldPrefab: {fileID: 0}
     WeaponIcon: {fileID: 21300000, guid: 8fc34eb714f6fa64f928bbad3049b5d8, type: 3}
   - Name: Knife
     Type: 6
+    Definition: {fileID: 11400000, guid: 81d38c5f2c66e7a4984d5841aba76006, type: 2}
     Active: 1
     Damage: 60
     FireRate: 0.7
@@ -77,10 +108,16 @@ MonoBehaviour:
     Range: 2
     Accuracy: 1
     Weight: 1.6
-    WorldPrefab: {fileID: 114908929425986968, guid: ccd5832d51ac4b044946fef0edec51ce, type: 3}
+    WorldPrefabReference:
+      m_AssetGUID: ccd5832d51ac4b044946fef0edec51ce
+      m_SubObjectName:
+      m_SubObjectType:
+      m_EditorAssetChanged: 0
+    WorldPrefab: {fileID: 0}
     WeaponIcon: {fileID: 21300000, guid: 38349530c3a41fd4a8ecc2df82a57e3a, type: 3}
   - Name: Molotov
     Type: 5
+    Definition: {fileID: 11400000, guid: 87fc9267be27300458f0ff1214dbdd87, type: 2}
     Active: 1
     Damage: 20
     FireRate: 1
@@ -88,10 +125,16 @@ MonoBehaviour:
     Range: 300
     Accuracy: 2
     Weight: 0
-    WorldPrefab: {fileID: 114685265083659480, guid: d537af36ed22be84faa601876ab96857, type: 3}
+    WorldPrefabReference:
+      m_AssetGUID: d537af36ed22be84faa601876ab96857
+      m_SubObjectName:
+      m_SubObjectType:
+      m_EditorAssetChanged: 0
+    WorldPrefab: {fileID: 0}
     WeaponIcon: {fileID: 21300000, guid: 2fd72e2aa4d7cc14f993fa22e6f2ff19, type: 3}
   - Name: Grenade Launcher
     Type: 7
+    Definition: {fileID: 11400000, guid: 765679e89efc57b44ad78f91e806bedb, type: 2}
     Active: 1
     Damage: 75
     FireRate: 2
@@ -99,6 +142,11 @@ MonoBehaviour:
     Range: 100
     Accuracy: 1
     Weight: 2.5
-    WorldPrefab: {fileID: 9043734865955749252, guid: e5267eb24b2bb3e44b7e5b2b4961a28c, type: 3}
+    WorldPrefabReference:
+      m_AssetGUID: e5267eb24b2bb3e44b7e5b2b4961a28c
+      m_SubObjectName:
+      m_SubObjectType:
+      m_EditorAssetChanged: 0
+    WorldPrefab: {fileID: 0}
     WeaponIcon: {fileID: 21300000, guid: f22b479294de3414e987ba1cb0e2e81f, type: 3}
   weaponSlotGuide: {fileID: 11400000, guid: 08554bfc9f078a24088357ad2e7b0050, type: 2}

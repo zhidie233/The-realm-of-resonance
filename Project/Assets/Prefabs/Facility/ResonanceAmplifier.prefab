@@ -253,7 +253,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 344ab2871cf75b442803cc38f0150666, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  resonanceKey: Amplifier
+  trigger: 3
 --- !u!1 &5096009435021196539
 GameObject:
   m_ObjectHideFlags: 0

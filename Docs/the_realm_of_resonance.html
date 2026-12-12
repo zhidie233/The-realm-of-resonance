@@ -551,7 +551,7 @@ ol.sources li {
 
       <div class="col-strip">
         <h3>Input System + UI Toolkit</h3>
-        <p>将 <a href="https://drive.google.com/file/d/1_JA80xvyfML31bvRaHl2EqQghu_izL12/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">ProjectSettings.asset</a> 从 Legacy Input（<code>activeInputHandler: 0</code>）迁至 <code>com.unity.inputsystem</code>，在现有 <code>GameInput</code> 层下无缝承接键鼠、手柄与改键。</p>
+        <p>将 <a href="https://drive.google.com/file/d/1_JA80xvyfML31bvRaHl2EqQghu_izL12/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">ProjectSettings.asset</a> 从 Legacy Input（<code>activeInputHandler: 0</code>）迁至 <code>com.unity.inputsystem</code>，通过现有 <code>GameInput</code> 输入层处理 PC 键鼠操作和按键重绑。</p>
         <p>用 UI Toolkit（UXML/USS）重写 1,022 行的 <a href="https://drive.google.com/file/d/1a4eh9hm9IWDeW9nL7joQSwa9aSpliZDz/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">ConfigCenterWindow.cs</a>，修复 <code>GetUnityIcon("音频混音器")</code> 等误译，并内置一键资产校验（空引用、重复武器 ID、敏感明文检测）。</p>
       </div>
     </div>
@@ -592,7 +592,7 @@ ol.sources li {
           </tr>
           <tr>
             <td>Phase 3 联机与工具链换代<br><span class="num">3.5–5 周</span></td>
-            <td>以 <code>INetworkSession</code> 隔离并迁移至 Photon Fusion 2（Host 模式优先，保留 Dedicated Server 扩展）；迁移新 Input System；UI Toolkit 重写配置中心并补齐 PlayMode 联机回归测试。</td>
+            <td>以 <code>INetworkSession</code> 隔离并迁移至 Photon Fusion 2（Host 模式优先，保留 Dedicated Server 扩展）；将 PC 键鼠操作和按键重绑迁移至 Input System；UI Toolkit 重写配置中心并补齐 PlayMode 联机回归测试。</td>
             <td><code>Assets/Photon/*</code>、<code>NetworkWrapper.cs</code>、<code>MatchLobby.cs</code>、<code>MatchMessages.cs</code>、<code>GameInput.cs</code>、<code>Tests/PlayMode</code></td>
             <td>4 人局（含 AI 与共振异常）在 150ms 模拟延迟下移动/射击无明显回扯；<code>MatchMessages</code> 零 Photon 类型引用；PlayMode 回归全绿。</td>
           </tr>

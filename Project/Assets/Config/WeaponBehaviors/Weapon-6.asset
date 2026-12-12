@@ -1,0 +1,93 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11ba981f877665a4daf3aa501cb891e8, type: 3}
+  m_Name: Weapon-6
+  m_EditorClassIdentifier: 
+  trigger: 0
+  selectableFireMode: 0
+  canAuto: 1
+  canBurst: 1
+  canSingle: 1
+  burstShotCount: 3
+  chargeSeconds: 0.5
+  ballistics: 3
+  damage: 20
+  range: 300
+  fireInterval: 1
+  reloadSeconds: 1.2
+  autoReload: 1
+  canBeTakenWhenEmpty: 0
+  emptyReloadDelay: 1.25
+  magazineCapacity: 1
+  reserveAmmunition: 2
+  maximumClips: 2
+  pellets: 10
+  projectileSpeed: 20
+  projectileVisual:
+    m_AssetGUID: 1a0f82ec2e2823540a4f9828cc56c271
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
+  projectile:
+    releaseDelay: 0.9
+    fuse: 0
+    trailDelay: 0.2
+    effect: {fileID: 1583883678385836, guid: 34f8ee36757911044a0735a1dad1c40f, type: 3}
+    effectDuration: 15.714286
+    blastRadius: 0
+    blastLayers:
+      serializedVersion: 2
+      m_Bits: 0
+    blastShake: {fileID: 0}
+    fireDamage: 5
+    fireEmission: 12
+    fadeAfter: 10
+  fireAudio: {fileID: 0}
+  equipAudio: {fileID: 8300000, guid: c83dde09243fd824490bda86374ca336, type: 3}
+  dryFireAudio: {fileID: 0}
+  reloadAudio: []
+  reloadAudioByAnimation: 1
+  impactAudio: {fileID: 8300000, guid: fbdb230a4ee7b8649a48bd340aca1197, type: 3}
+  drawAnimation: {fileID: 7400000, guid: 9b461d74ff2988a43806c2954742a449, type: 2}
+  reloadAnimation: {fileID: 7400000, guid: 9b461d74ff2988a43806c2954742a449, type: 2}
+  startReloadAnimation: {fileID: 0}
+  insertReloadAnimation: {fileID: 0}
+  finishReloadAnimation: {fileID: 0}
+  insertReloadSeconds: 1
+  aimFireAnimation: {fileID: 7400000, guid: 1a5cc1bb4beccb047b53d29c69c66f71, type: 2}
+  quickFireAnimation: {fileID: 7400000, guid: 1a5cc1bb4beccb047b53d29c69c66f71, type: 2}
+  fireAnimations:
+  - {fileID: 7400000, guid: 1a5cc1bb4beccb047b53d29c69c66f71, type: 2}
+  drawAnimationSpeed: 1.2
+  fireAnimationSpeed: 0.8
+  presentationId: 6
+  bodyAnimationId: 5
+  recoil: 5
+  recoilSpeed: 2
+  maximumRecoil: 5
+  standingShotHeight: 1.7
+  crouchedShotHeight: 1.1
+  muzzlePosition: {x: 0.011024475, y: -0.054999948, z: 0.6496353}
+  aimedMuzzlePosition: {x: -0.10299873, y: 0.05399978, z: 0.069000244}
+  aimFieldOfView: 50
+  aimSpeed: 7
+  smoothAim: 1
+  blockAimFieldOfView: 0
+  aimPosition: {x: 0, y: 0, z: 0}
+  aimRotation: {x: 0, y: 0, z: 0}
+  aimSpreadMultiplier: 0.5
+  spreadRange: {x: 1, y: 3}
+  initialSpread: 0
+  spreadGrowth: 0
+  spreadRecovery: 0
+  bulletSpeed: 20
+  bulletDropFactor: 1

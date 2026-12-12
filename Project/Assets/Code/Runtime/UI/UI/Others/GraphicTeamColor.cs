@@ -5,8 +5,6 @@ using Resonance.Foundation;
 using Resonance.Core;
 namespace Resonance.UI
 {
-    /// 自动为 UI 元素应用队伍颜色
-    /// 或为 UI 文本设置队伍名称
     public class GraphicTeamColor : MonoBehaviour
     {
         public Team team = Team.All;

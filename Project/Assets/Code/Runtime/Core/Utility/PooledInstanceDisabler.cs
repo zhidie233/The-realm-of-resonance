@@ -7,6 +7,7 @@ namespace Resonance.Core
 
         public bool Pooled = true;
         public float lifeTime = 5.0f;
+        internal Transform PoolOwner { get; set; }
 
     	void OnEnable()
         {
@@ -20,9 +21,9 @@ namespace Resonance.Core
 
         void Disable()
         {
-            if (Pooled)
+            if (Pooled && PoolOwner != null)
             {
-                transform.parent = ObjectRecycler.Instance.transform;
+                transform.SetParent(PoolOwner);
                 gameObject.SetActive(false);
             }
             else

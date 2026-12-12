@@ -2,9 +2,6 @@ using System;
 
 namespace Resonance.Domain.Actors
 {
-    /// <summary>
-    /// Pure C# locomotion speed, sprint FOV, and jump modifier calculations.
-    /// </summary>
     public static class LocomotionSpeedCalculator
     {
         public const float DefaultMinSpeed = 1.75f;

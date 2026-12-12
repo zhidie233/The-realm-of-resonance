@@ -1,0 +1,16 @@
+{
+  "name": "Resonance.Runtime.MatchSimulation",
+  "rootNamespace": "Resonance.Multiplayer.Fusion",
+  "references": [
+    "Resonance.Domain",
+    "Resonance.Foundation",
+    "Resonance.Runtime.Anomaly",
+    "Resonance.Runtime.Configuration",
+    "Resonance.Runtime.Networking",
+    "Fusion.Unity",
+    "UniTask",
+    "Unity.Addressables",
+    "Unity.InputSystem",
+    "Unity.RenderPipelines.Universal.Runtime"
+  ]
+}

@@ -17,8 +17,203 @@ MonoBehaviour:
     m_SerializedData: []
   m_GUID: 206b6cb67785b6f43a1c95eda239f418
   m_SerializeEntries:
+  - m_GUID: 00dac47ce574f4440865fdf97897a90a
+    m_Address: Assets/Config/AI/AI_Behavior.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1ca26de17d3e98a49a1f361ff7fd946b
+    m_Address: Assets/Config/WeaponBehaviors/Grenade.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 245adf1564d571b4f9f01580a2f05f56
+    m_Address: Assets/Config/WeaponBehaviors/Shotgun.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 269e68467058807429eec4167697dadb
+    m_Address: Assets/Config/Camera/ImpactFeedback/CameraShake_Scatter.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 29378ef374afdda4997808cca6533c28
+    m_Address: Assets/Config/Scene/WorldSceneLoader.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2a67155865ae0a6489776e2d3dce1aef
+    m_Address: Assets/Config/WeaponBehaviors/Machinegun.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 39060d36b0df18e4fa878d4df1ef84d6
+    m_Address: Assets/Config/AI/AI_Unit.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 43485376f82c4904a0490ecfadafa6f9
+    m_Address: Assets/Config/Modules/FactionRoster.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4909e98ee44077a4b970080c4cd8f02d
+    m_Address: Assets/Config/Player/ArmsMaterial.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4a592d5ecbecc5d47884e07eb4400558
+    m_Address: Assets/Config/Resonance/RobotConfig.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4bbda917187b14248a2cb04e766a0831
+    m_Address: Assets/Config/Audio/RoomAudioBank.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4fa8754aa02e4a6dbe82ca6f2277c687
+    m_Address: Assets/Config/Modules/ResonanceSuite.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5f59949658d48a345b114904e1c0f2e5
+    m_Address: Assets/Config/World/DoorSettings.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5fadfa78dabe7f6429f21e8ed3cc747b
+    m_Address: Assets/Config/Player/DefaultGraphics.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 67affe948bfbb0f49a41380005469e77
+    m_Address: Assets/Config/WeaponBehaviors/Pistol.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6817feaeaf9d89d469af2fa8f2494fb5
+    m_Address: Assets/Config/Resonance/GroundFireConfig.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 68ddc6624e6fafd41b8349be7933fcc9
+    m_Address: Assets/Config/Camera/MouseProfile.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 765679e89efc57b44ad78f91e806bedb
+    m_Address: Assets/Config/WeaponBehaviors/Launcher.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 77e9a1bbd8244241a791157197f948d8
+    m_Address: Assets/Config/Modules/WeaponCatalog.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 78b419f4c752421e8e0749f151e7c670
     m_Address: ProjectConfigRoot
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 79c5dfce64664f3cb239361d65a7c1d6
+    m_Address: Assets/Config/Modules/MatchRules.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7b88b59570ca07f4abd15843c08a5a15
+    m_Address: Assets/Config/Camera/ImpactFeedback/CameraShake_Hit.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 81d38c5f2c66e7a4984d5841aba76006
+    m_Address: Assets/Config/WeaponBehaviors/Knife.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 83e5654f2a1f2134a88600ce28e48fdd
+    m_Address: Assets/Config/Camera/CameraMotion.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 87380dd138918434ea0fe0c802e09272
+    m_Address: Assets/Config/Camera/ImpactFeedback/CameraShake_Sidearm.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 87fc9267be27300458f0ff1214dbdd87
+    m_Address: Assets/Config/WeaponBehaviors/Weapon-6.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a3d25cc2cbea1664bb8ecef7524410fe
+    m_Address: Assets/Config/Camera/ImpactFeedback/CameraShake_Auto.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a4bcf2e6bc508bb4b914bd8659a80b09
+    m_Address: Assets/Config/TagsAndLayers.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: af9c769fc0fa44f0a28074637873abd9
+    m_Address: Assets/Config/Modules/ArenaCatalog.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b08820c1490408d45b387a90c01d9db1
+    m_Address: Assets/Config/Resonance/MeteoriteConfig.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b78439da22b87f349a9a277adc8d76ca
+    m_Address: Assets/Config/Resonance/GravityConfig.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bb2d37786e0298648aca3b74c18e594a
+    m_Address: Assets/Config/Camera/ImpactFeedback/CameraShake_Blast.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bd14aca47573b704c9de0419a40f49bd
+    m_Address: Assets/Config/Modules/MatchContent.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c2038a0a5e023914db2c64e488dccef7
+    m_Address: Assets/Config/Audio/FootstepLibrary.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c278ea7ff895a214eaaa1649482cf703
+    m_Address: Assets/Config/WeaponBehaviors/Sniper.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d657b415119b3e4468b932e640667e0f
+    m_Address: Assets/Config/Camera/ImpactFeedback/CameraShake_LongRange.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e323ad59069fd384794ac769020c8c0c
+    m_Address: Assets/Config/Resonance/ResonanceConfig.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: eb3312f684374a14b976faa622b1719a
+    m_Address: Assets/Config/Input/Input_Keyboard.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ee77819bb42748b4aa424d25c9a258c1
+    m_Address: InputManager
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f2fd13b5a00e4a444af72bc4dddb1b87
+    m_Address: Assets/Config/Resonance/SupplyConfig.asset
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

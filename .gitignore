@@ -113,3 +113,10 @@ InitTestScene*.unity*
 .agents
 .dsh
 .vsconfig
+# Unity MCP build-generated linker rules
+/Project/[Aa]ssets/packages-merged-link/
+/Project/[Aa]ssets/packages-merged-link.meta
+
+/tmp/
+.editorconfig
+.codex

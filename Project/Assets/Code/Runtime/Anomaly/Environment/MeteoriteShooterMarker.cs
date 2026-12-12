@@ -1,31 +1,29 @@
 using UnityEngine;
-using Resonance.Core;
+using Resonance.Actors;
 
 namespace Resonance.Anomaly
 {
     public class MeteoriteShooterMarker : MonoBehaviour
     {
-        private GamePlayer targetPlayer;
+        private Transform target;
         private float displayTime;
         private float timer;
-        private Camera _cachedCamera;
-
-        public void Initialize(GamePlayer player, float time)
+        public void Initialize(Transform actor, float time)
         {
-            targetPlayer = player;
+            target = actor;
             displayTime = time;
             timer = 0f;
 
-            if (player.Actor != null)
+            if (target != null)
             {
-                transform.SetParent(player.Actor);
+                transform.SetParent(target);
                 transform.localPosition = Vector3.up * 3f;
             }
         }
 
         private void Update()
         {
-            if (targetPlayer == null || targetPlayer.Actor == null)
+            if (target == null)
             {
                 Destroy(gameObject);
                 return;
@@ -38,7 +36,7 @@ namespace Resonance.Anomaly
                 return;
             }
 
-            Camera cam = ResolveActiveCamera();
+            Camera cam = CameraOwnerTag.Resolve(gameObject.scene);
             if (cam != null)
             {
                 transform.LookAt(cam.transform);
@@ -46,15 +44,5 @@ namespace Resonance.Anomaly
             }
         }
 
-        private Camera ResolveActiveCamera()
-        {
-            if (RuntimeServices.LocalPlayerReferences != null && RuntimeServices.LocalPlayerReferences.playerCamera != null)
-                return RuntimeServices.LocalPlayerReferences.playerCamera;
-
-            if (_cachedCamera == null)
-                _cachedCamera = Camera.main;
-
-            return _cachedCamera;
-        }
     }
 }

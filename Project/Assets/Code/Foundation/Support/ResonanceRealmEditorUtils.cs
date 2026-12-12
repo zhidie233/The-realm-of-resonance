@@ -3,12 +3,10 @@ using UnityEditor;
 using UnityEngine;
 namespace Resonance.Foundation
 {
-    /// 项目编辑器工具共用的贴图与绘制辅助。
     public static class ResonanceRealmEditorUtils
     {
         static Texture2D m_RemoveButton;
         static Texture2D m_GrabHandle;
-        /// 列表 Inspector 用的移除按钮图标。
         public static Texture2D texRemoveButton
         {
             get
@@ -17,7 +15,6 @@ namespace Resonance.Foundation
                 return m_RemoveButton;
             }
         }
-        /// 列表 Inspector 用的拖拽手柄图标。
         public static Texture2D texGrabHandle
         {
             get

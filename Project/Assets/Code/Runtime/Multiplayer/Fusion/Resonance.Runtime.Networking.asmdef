@@ -1,0 +1,10 @@
+{
+  "name": "Resonance.Runtime.Networking",
+  "rootNamespace": "Resonance.Multiplayer.Fusion",
+  "references": [
+    "Resonance.Domain",
+    "Resonance.Runtime.Configuration",
+    "Fusion.Unity",
+    "Photon.Realtime"
+  ]
+}

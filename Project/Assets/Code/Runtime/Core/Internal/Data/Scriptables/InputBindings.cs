@@ -9,57 +9,47 @@ namespace Resonance.Core
 
         [SerializeField, ScriptableDrawer] private ButtonMapped Mapped = null;
         public string inputVersion = "1.0.0";
-        [GameToggle] public bool useGamePadNavigation = false;
         [GameToggle] public bool runWithButton = false;
-
-        [Header("References")]
-        public GameObject GamePadInputModule;
-        public GameObject GamePadPointerPrefab;
-
-        [Header("Mapped Options")]
-        public ButtonMapped[] mappedOptions;
 
         public ButtonMapped mappedInstance { get; set; }
         private Dictionary<string, ButtonData> cachedKeys = new Dictionary<string, ButtonData>();
         public const string KEYS = "resonancerealm.input.bindings";
 
-        public InputType inputType
-        {
-            get
-            {
-                if (Mapped != null) return Mapped.inputType;
-                return InputType.Keyboard;
-            }
-        }
-
-        public void Initialize()
-        {
-            cachedKeys.Clear();
-            mappedInstance = null;
-            LoadMapped();
-        }
+        public void Initialize() => LoadMapped();
 
         void LoadMapped()
         {
+            cachedKeys.Clear();
+            mappedInstance = Instantiate(Mapped);
             if (PlayerPrefs.HasKey(MappedBindingKey))
             {
                 string json = PlayerPrefs.GetString(MappedBindingKey);
-                mappedInstance = Instantiate(Mapped);
                 mappedInstance.mapped = JsonUtility.FromJson<Mapped>(json);
-            }
-            else
-            {
-                mappedInstance = Instantiate(Mapped);
+                RestoreUnsupportedBindings();
             }
         }
 
-        public void ChangeMapped(int mappedID)
+        private void RestoreUnsupportedBindings()
         {
-            Mapped = mappedOptions[mappedID];
-            Initialize();
-            if(Mapped.inputType != InputType.Keyboard)
+            foreach (var binding in mappedInstance.ButtonMap)
             {
-                Cursor.SetCursor(null, Vector2.zero, CursorMode.Auto);
+                var original = Mapped.ButtonMap.Find(item => item.KeyName == binding.KeyName);
+                if (binding.PrimaryIsAxis ? !GameInputDevices.IsKeyboardOrMouseAxis(binding.PrimaryAxis)
+                    : !GameInputDevices.IsKeyboardOrMouseKey(binding.PrimaryKey))
+                {
+                    binding.PrimaryKey = original?.PrimaryKey ?? KeyCode.None;
+                    binding.PrimaryAxis = original?.PrimaryAxis ?? "";
+                    binding.PrimaryIsAxis = original?.PrimaryIsAxis ?? false;
+                    binding.AxisValue = original?.AxisValue ?? binding.AxisValue;
+                }
+                if (binding.AlternativeIsAxis ? !GameInputDevices.IsKeyboardOrMouseAxis(binding.AlternativeAxis)
+                    : !GameInputDevices.IsKeyboardOrMouseKey(binding.AlternativeKey))
+                {
+                    binding.AlternativeKey = original?.AlternativeKey ?? KeyCode.None;
+                    binding.AlternativeAxis = original?.AlternativeAxis ?? "";
+                    binding.AlternativeIsAxis = original?.AlternativeIsAxis ?? false;
+                    binding.AxisValue = original?.AxisValue ?? binding.AxisValue;
+                }
             }
         }
 
@@ -80,7 +70,6 @@ namespace Resonance.Core
             if (!IsCached(key)) return false;
             return cachedKeys[key].isButtonUp();
         }
-        /// 获取主按键名称
         public string GetButtonName(string key)
         {
             if (!IsCached(key)) return "None";
@@ -116,17 +105,5 @@ namespace Resonance.Core
         public string MappedBindingKey => Mapped == null ? KEYS : $"{KEYS}.{(short)Mapped.inputType}.{inputVersion}";
         public ButtonMapped DefaultMapped => Mapped;
 
-        private static InputBindings m_Data;
-        public static InputBindings Instance
-        {
-            get
-            {
-                if (m_Data == null)
-                {
-                    m_Data = Resources.Load("InputManager", typeof(InputBindings)) as InputBindings;
-                }
-                return m_Data;
-            }
-        }
     }
 }

@@ -10,9 +10,6 @@ namespace Resonance.Domain.Combat
         FireAiming = 9
     }
 
-    /// <summary>
-    /// Pure C# resolver for first-person upper-body animation state.
-    /// </summary>
     public static class UpperBodyStateResolver
     {
         public static UpperBodyActionState Resolve(bool isFiring, bool isAiming, bool isReloading, bool isRunning)

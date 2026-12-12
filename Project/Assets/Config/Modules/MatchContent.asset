@@ -1,0 +1,397 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77d906f7e286972499e28dbe7ca13a71, type: 3}
+  m_Name: MatchContent
+  m_EditorClassIdentifier: 
+  entries:
+  - prefab:
+      m_AssetGUID: 02a509a7fa70ed740ba4197e20c5d32d
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    scene: 
+    modes: 
+  - prefab:
+      m_AssetGUID: 338f49ce947743a4c9b27bbeb801d862
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    scene: 
+    modes: 
+  - prefab:
+      m_AssetGUID: 4edabb1c0dde62743b137378c7d22980
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    scene: 
+    modes: 
+  - prefab:
+      m_AssetGUID: 52ca83b95dc8b5b46a9fdcee03d0a3bd
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    scene: 
+    modes: 
+  - prefab:
+      m_AssetGUID: a475880e7da0e9548aa05cb7933752cd
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    scene: 
+    modes: 
+  - prefab:
+      m_AssetGUID: ade36a11ee1bbd044a3c4b90aa0517dd
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    scene: 
+    modes: 
+  - prefab:
+      m_AssetGUID: b0d95aa6051618848addd190ef56a864
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    scene: 
+    modes: 
+  - prefab:
+      m_AssetGUID: b737f0cb1fd60364ba81d1e6149cd26f
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    scene: 
+    modes: 
+  - prefab:
+      m_AssetGUID: beb3acff7ab73944fb8f470f24d74ed3
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    scene: 
+    modes: 
+  - prefab:
+      m_AssetGUID: cc0ed5c90f000224d9121d5a47d39960
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    scene: 
+    modes: 
+  - prefab:
+      m_AssetGUID: d073e1333dec6c443bc43bff574fc1ae
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    scene: 
+    modes: 
+  - prefab:
+      m_AssetGUID: fa0fcfe8ebba6cc41b7415678d5e6e61
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    scene: 
+    modes: 
+  - prefab:
+      m_AssetGUID: 9dbd80ae504f2ee45be41fab367846ac
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    scene: 
+    modes: 
+  - prefab:
+      m_AssetGUID: 0814aba0a5f87494cb000251ab82361f
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    scene: 
+    modes: 
+  - prefab:
+      m_AssetGUID: 2d4b3f950f6dbe441b64f781c4ee71f3
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    scene: 
+    modes: 
+  - prefab:
+      m_AssetGUID: 4273a81dc43af174999f1c7b7b6d7e10
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    scene: 
+    modes: 
+  - prefab:
+      m_AssetGUID: d991871896fda664f98ce8e925ad9e86
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    scene: 
+    modes: 
+  - prefab:
+      m_AssetGUID: 042ed11f210221f45bf3388460367122
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    scene: 
+    modes: 
+  - prefab:
+      m_AssetGUID: 1a43968a636c4f04493b8f1ef28d2bd8
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    scene: 
+    modes: 
+  - prefab:
+      m_AssetGUID: 2a6f060e95abbe8458fc25d2faba35c9
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    scene: 
+    modes: 
+  - prefab:
+      m_AssetGUID: 3a4235819af3d3041a2470eaf1e53478
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    scene: 
+    modes: 
+  - prefab:
+      m_AssetGUID: 52a9f57ce999fc940b00fa9e7ca67375
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    scene: 
+    modes: 
+  - prefab:
+      m_AssetGUID: 6ef2af6952e361f4693794a7a6be1266
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    scene: 
+    modes: 
+  - prefab:
+      m_AssetGUID: 8cdd56d83e55fbb498e833a35af3cd2b
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    scene: 
+    modes: 
+  - prefab:
+      m_AssetGUID: 945737957b3b2ec409cdd884424eabce
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    scene: 
+    modes: 
+  - prefab:
+      m_AssetGUID: d3f799419cbaea940892de03d7b4df58
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    scene: 
+    modes: 
+  - prefab:
+      m_AssetGUID: 13cfb0c7533405a4e95389158a7e30ac
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    scene: 
+    modes: 
+  - prefab:
+      m_AssetGUID: 74ffd720eb80e294caf658a2be250902
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    scene: 
+    modes: 
+  - prefab:
+      m_AssetGUID: 4131d2e794ef0a24b9fa3467ace7d1f0
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    scene: 
+    modes: 
+  - prefab:
+      m_AssetGUID: 1355285b0f7e104449c5ccdb398808f7
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    scene: 
+    modes: 
+  - prefab:
+      m_AssetGUID: cd64b5bd812cbc94ca8ba273c1593ec5
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    scene: 
+    modes: 
+  - prefab:
+      m_AssetGUID: 841f9660846be714081f22e9114f29d5
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    scene: 
+    modes: 
+  - prefab:
+      m_AssetGUID: 41db5472b1968c44a9745c5643193ca2
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    scene: 
+    modes: 
+  configurations:
+  - m_AssetGUID: e323ad59069fd384794ac769020c8c0c
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
+  - m_AssetGUID: b78439da22b87f349a9a277adc8d76ca
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
+  - m_AssetGUID: 6817feaeaf9d89d469af2fa8f2494fb5
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
+  - m_AssetGUID: 4a592d5ecbecc5d47884e07eb4400558
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
+  - m_AssetGUID: f2fd13b5a00e4a444af72bc4dddb1b87
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
+  - m_AssetGUID: b08820c1490408d45b387a90c01d9db1
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
+  - m_AssetGUID: 2a67155865ae0a6489776e2d3dce1aef
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
+  - m_AssetGUID: 67affe948bfbb0f49a41380005469e77
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
+  - m_AssetGUID: 245adf1564d571b4f9f01580a2f05f56
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
+  - m_AssetGUID: 1ca26de17d3e98a49a1f361ff7fd946b
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
+  - m_AssetGUID: c278ea7ff895a214eaaa1649482cf703
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
+  - m_AssetGUID: 81d38c5f2c66e7a4984d5841aba76006
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
+  - m_AssetGUID: 87fc9267be27300458f0ff1214dbdd87
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
+  - m_AssetGUID: 765679e89efc57b44ad78f91e806bedb
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
+  hudPrefab:
+    m_AssetGUID: 61d8a0d323e565446aa682ac1ae57fae
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
+  roundEffects:
+    tracer:
+      m_AssetGUID: 83c2f1113cb82f4458ed92f89bb90803
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    impacts:
+    - prefab:
+        m_AssetGUID: 4edabb1c0dde62743b137378c7d22980
+        m_SubObjectName: 
+        m_SubObjectType: 
+        m_EditorAssetChanged: 0
+      capacity: 40
+    - prefab:
+        m_AssetGUID: 4edabb1c0dde62743b137378c7d22980
+        m_SubObjectName: 
+        m_SubObjectType: 
+        m_EditorAssetChanged: 0
+      capacity: 25
+    - prefab:
+        m_AssetGUID: beb3acff7ab73944fb8f470f24d74ed3
+        m_SubObjectName: 
+        m_SubObjectType: 
+        m_EditorAssetChanged: 0
+      capacity: 25
+    - prefab:
+        m_AssetGUID: 02a509a7fa70ed740ba4197e20c5d32d
+        m_SubObjectName: 
+        m_SubObjectType: 
+        m_EditorAssetChanged: 0
+      capacity: 25
+    - prefab:
+        m_AssetGUID: a475880e7da0e9548aa05cb7933752cd
+        m_SubObjectName: 
+        m_SubObjectType: 
+        m_EditorAssetChanged: 0
+      capacity: 25
+    - prefab:
+        m_AssetGUID: cc0ed5c90f000224d9121d5a47d39960
+        m_SubObjectName: 
+        m_SubObjectType: 
+        m_EditorAssetChanged: 0
+      capacity: 25
+    - prefab:
+        m_AssetGUID: 338f49ce947743a4c9b27bbeb801d862
+        m_SubObjectName: 
+        m_SubObjectType: 
+        m_EditorAssetChanged: 0
+      capacity: 25
+    mark:
+      m_AssetGUID: 52ca83b95dc8b5b46a9fdcee03d0a3bd
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    marksBySurface:
+      m_AssetGUID: 6dd0c10ae245390429721c9e5402d13a
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    markCapacity: 100
+  weaponPickups:
+    throwForce: 350
+    lifetime: 15
+    layers:
+      serializedVersion: 2
+      m_Bits: 513
+    range: 3
+    halfExtents: {x: 0.12, y: 0.12, z: 0.1}
+    scanFrames: 25
+    switchDelay: 0.25
+    teamOneDropOffset: {x: -0.29558182, y: 1.2738205, z: 0.43835258}
+    teamTwoDropOffset: {x: 0.021015167, y: 1.8682839, z: -0.3640108}
+  legacyEffects:
+  - m_AssetGUID: 2276b6d5d0a1dfa488c1d325275bec93
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
+  - m_AssetGUID: 3c0fb8b353537b9469c5fef13421be3d
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
+  - m_AssetGUID: 83c2f1113cb82f4458ed92f89bb90803
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
+  - m_AssetGUID: cfb107710cfe695428bf302006964119
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0

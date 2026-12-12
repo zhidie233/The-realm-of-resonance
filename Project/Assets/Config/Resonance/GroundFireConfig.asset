@@ -37,5 +37,15 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  fireEffectPrefab: {fileID: 1776588712481692, guid: cfb107710cfe695428bf302006964119, type: 3}
+  fireEffectPrefabReference:
+    m_AssetGUID: cfb107710cfe695428bf302006964119
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
+  fireVisualReference:
+    m_AssetGUID: 8cdd56d83e55fbb498e833a35af3cd2b
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
+  fireEffectPrefab: {fileID: 0}
   effectScaleMultiplier: 0.5

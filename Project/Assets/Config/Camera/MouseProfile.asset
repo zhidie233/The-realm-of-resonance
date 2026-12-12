@@ -18,3 +18,5 @@ MonoBehaviour:
   smoothTime: 5
   aimSensitivityAdjust: 0
   customCursor: {fileID: 2800000, guid: 4bd3deef93da9d14698e2eaeea058ad8, type: 3}
+  clampPitch: 1
+  pitchLimits: {x: -65, y: 70}

@@ -1,13 +1,24 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using System.Text.RegularExpressions;
-using System.Collections;
+using Cysharp.Threading.Tasks;
 using Resonance.Foundation;
 using Resonance.Core;
-using Resonance.World;
 namespace Resonance.UI
 {
+    internal readonly struct InputBindingFocusChangedEvent
+    {
+        internal InputBindingFocusChangedEvent(Scene scene, bool isCapturing)
+        {
+            Scene = scene;
+            IsCapturing = isCapturing;
+        }
+
+        internal Scene Scene { get; }
+        internal bool IsCapturing { get; }
+    }
 
     public class InputUI : MonoBehaviour
     {
@@ -23,11 +34,9 @@ namespace Resonance.UI
             get => m_isFetching;
             set
             {
+                if (m_isFetching == value) return;
                 m_isFetching = value;
-                if(LobbyMenu.Instance != null)
-                {
-                    LobbyMenu.Instance.CurrentControlFocus = m_isFetching ? LobbyMenu.ControlFocus.InputBinding : LobbyMenu.ControlFocus.None;
-                }
+                EventBus.Publish(new InputBindingFocusChangedEvent(gameObject.scene, value));
             }
         } 
 
@@ -36,25 +45,27 @@ namespace Resonance.UI
         private Array keyCodeList;
         private ButtonData pendingResetButton;
         private List<InputBindingUI> cachedBindings = new List<InputBindingUI>();
-        private PendingButton pendingButton;
+        private KeyCode pendingKey;
         private string confirmMessage; 
 
         void Awake()
         {
-            if (CommonUtil.isMobile && autoHideOnMobile)
+            if (GameCursor.IsMobile && autoHideOnMobile)
             {
                 gameObject.SetActive(false);
             }
         }
 
-        IEnumerator Start()
+        private void Start() => InitializeAsync().Forget();
+
+        private async UniTask InitializeAsync()
         {
             keyCodeList = Enum.GetValues(typeof(KeyCode));
             KeyBindingTemplate.SetActive(false);
             if (ApplyButton != null) ApplyButton.SetActive(false);
            if(RevertButton!= null) RevertButton.SetActive(false);
 
-            while (!ProjectConfigRoot.isDataCached) { yield return null; }
+            await ProjectConfigRoot.LoadAsync(destroyCancellationToken);
 
             if (!initialized)
             {
@@ -64,7 +75,12 @@ namespace Resonance.UI
 
         private void OnDisable()
         {
-            //关闭窗口时未保存修改
+            if (isFetchingKey)
+            {
+                currentFetchInput?.CancelChange();
+                isFetchingKey = false;
+            }
+
             if (ApplyButton != null && ApplyButton.activeSelf)
             {
                 RevertChanges();
@@ -73,11 +89,12 @@ namespace Resonance.UI
 
         void InstanceKeys()
         {
-            InputBindings.Instance.Initialize();
-            if (InputBindings.Instance.mappedInstance == null) {  return; }
+            var input = InputHandler.InputData;
+            input.Initialize();
+            if (input.mappedInstance == null) { return; }
             cachedBindings.ForEach(x => { Destroy(x.gameObject); });
             cachedBindings.Clear();
-            List<ButtonData> buttons = InputBindings.Instance.mappedInstance.ButtonMap;
+            List<ButtonData> buttons = input.mappedInstance.ButtonMap;
             GameObject template;
             for (int i = 0; i < buttons.Count; i++)
             {
@@ -109,25 +126,20 @@ namespace Resonance.UI
         {
             if (!isFetchingKey) return;
 
-            //检测到一次按键按下时
-            if (Input.anyKeyDown)
+            if (GameInputDevices.AnyKeyDown)
             {
                 foreach (KeyCode vKey in keyCodeList)
                 {
-                    if (Input.GetKeyDown(vKey))
+                    if (GameInputDevices.GetKeyDown(vKey))
                     {
-                        if (vKey == KeyCode.Escape || vKey == KeyCode.JoystickButton6)
+                        if (vKey == KeyCode.Escape)
                         {
                             currentFetchInput.CancelChange();
                             isFetchingKey = false;
                             break;
                         }
 
-                        pendingButton = new PendingButton()
-                        {
-                            isAKey = true,
-                            Key = vKey,
-                        };
+                        pendingKey = vKey;
                         if (isKeyUsed(vKey))
                         {
                             confirmationWindow.AskConfirmation(confirmMessage, () => { ConfirmChange(true); }, () => { ConfirmChange(false); });
@@ -141,51 +153,25 @@ namespace Resonance.UI
                 }
             }
 
-            ///检查摇杆轴
-            for (int i = 0; i < GamePadButtonsNames.TriggerAxis.Length; i++)
-            {
-                if (Input.GetAxis(GamePadButtonsNames.TriggerAxis[i]) != 0)
-                {
-                    pendingButton = new PendingButton()
-                    {
-                        isAKey = false,
-                        Axis = GamePadButtonsNames.TriggerAxis[i],
-                    };
-                    if (isAxisUsed(GamePadButtonsNames.TriggerAxis[i]))
-                    {
-                        confirmationWindow.AskConfirmation(confirmMessage, () => { ConfirmChange(true); }, () => { ConfirmChange(false); });
-                        isFetchingKey = false;
-                        break;
-                    }
-
-                    OnDetect();
-                    break;
-                }
-            }
         }
 
         void OnDetect()
         {
-            currentFetchInput.OnChanged(pendingButton);
+            currentFetchInput.OnChanged(pendingKey);
             isFetchingKey = false;
             if (ApplyButton != null) ApplyButton.SetActive(true);
             if (RevertButton != null) RevertButton.SetActive(true);
         }
-        /// 该按键已被其他按键绑定占用时确认修改
         public void ConfirmChange(bool confirm)
         {
             if (confirm)
             {
                 OnDetect();
-                //把按键恢复到之前绑定的位置
                 cachedBindings.ForEach(x =>
                 {
                     if (x.CachedData.KeyName.Equals(pendingResetButton.KeyName))
                     {
-                        if(pendingButton.isAKey)
-                        x.ResetKey(pendingButton.Key);
-                        else
-                        x.ResetAxis(pendingButton.Axis);
+                        x.ResetKey(pendingKey);
                     }
                 });
             }
@@ -198,7 +184,7 @@ namespace Resonance.UI
 
         public void ApplyChanges()
         {
-            InputBindings.Instance.SaveMappedInstance();
+            InputHandler.InputData.SaveMappedInstance();
             if(ApplyButton != null)
             ApplyButton.SetActive(false);
             if (RevertButton != null) RevertButton.SetActive(false);
@@ -206,44 +192,15 @@ namespace Resonance.UI
 
         public void RevertChanges()
         {
-            InputBindings.Instance.RevertMappedInstance();
+            InputHandler.InputData.RevertMappedInstance();
             InstanceKeys();
             if (ApplyButton != null) ApplyButton.SetActive(false);
             if (RevertButton != null) RevertButton.SetActive(false);
         }
 
-        public void ChangeInputDevice(int id)
-        {
-            InputBindings.Instance.ChangeMapped(id);
-            InstanceKeys();
-            SetActivePointer(InputHandler.isGamePad);
-        }
-
-        void SetActivePointer(bool active)
-        {
-            if (active)
-            {
-                if(GamePadPointer.Instance == null)
-                {
-                    InputHandler.CheckGamePadRequired();
-                }
-            }
-            else
-            {
-                if (GamePadPointer.Instance != null)
-                {
-                    Destroy(GamePadPointer.Instance.gameObject);
-                }
-                if (GamePadPointerModuleHandler.Instance != null)
-                {
-                    Destroy(GamePadPointerModuleHandler.Instance.gameObject);
-                }
-            }
-        }
-
         bool isKeyUsed(KeyCode key)
         {
-            foreach (var data in InputBindings.Instance.mappedInstance.ButtonMap)
+            foreach (var data in InputHandler.InputData.mappedInstance.ButtonMap)
             {
                 if (data.PrimaryKey == key || data.AlternativeKey == key)
                 {
@@ -258,28 +215,5 @@ namespace Resonance.UI
             return false;
         }
 
-        bool isAxisUsed(string axis)
-        {
-            foreach (var data in InputBindings.Instance.mappedInstance.ButtonMap)
-            {
-                if (data.PrimaryAxis == axis)
-                {
-                    if (data.KeyName.Equals(currentFetchInput.CachedData.KeyName)) continue;
-
-                    confirmMessage = $"The key <b>{axis}</b> is already used for <b>{data.Description}</b>, you want to change it anyway?";
-                    pendingResetButton = data;
-                    return true;
-                }
-            }
-            return false;
-        }
-
-        public class PendingButton
-        {
-            public string Axis;
-            public KeyCode Key;
-            public bool isPrimary = true;
-            public bool isAKey = true;
-        }
     }
 }

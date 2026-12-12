@@ -13,3 +13,179 @@ MonoBehaviour:
   m_Name: RobotConfig
   m_EditorClassIdentifier: 
   robotSpawnInterval: 1000
+  botSearchRange: 35
+  botLimitRange: 75
+  botCloseRange: 12
+  botWalkSpeed: 4.5
+  botRunSpeed: 6.5
+  botCrouchSpeed: 2
+  botTurnSpeed: 6
+  coverCooldown: 15
+  maxCoverTime: 10
+  weaponAccuracy: 2
+  behavior: 1
+  outOfRangeBehavior: 0
+  randomTargetOnStart: 1
+  checkCloserTargets: 1
+  roomWeapons:
+  - definition:
+      m_AssetGUID: 2a67155865ae0a6489776e2d3dce1aef
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    magazine: 30
+    pellets: 1
+    shotsBeforePause: 5
+    muzzle: {x: -0.6961599, y: -0.6770942, z: -0.124973595}
+    fire: {fileID: 8300000, guid: 2074940a12c3cd045ab87fcabd0b869f, type: 3}
+    reload:
+    - {fileID: 8300000, guid: eca27ecb2c59863489b98778aa2d3f29, type: 3}
+    - {fileID: 8300000, guid: 839d35f4f05fdde409bf7896ef657339, type: 3}
+  - definition:
+      m_AssetGUID: 67affe948bfbb0f49a41380005469e77
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    magazine: 22
+    pellets: 1
+    shotsBeforePause: 3
+    muzzle: {x: -0.57202643, y: -0.47233677, z: -0.097911}
+    fire: {fileID: 8300000, guid: c454080b1684cb94cb3c0d8901daeb90, type: 3}
+    reload:
+    - {fileID: 8300000, guid: fd6770c2da41cbe43bcd5ca39189b017, type: 3}
+    - {fileID: 8300000, guid: ea70b8ce1050ed442995ea6a60e9e7f6, type: 3}
+    - {fileID: 8300000, guid: a0ce9c5d40f16da48bcce9b174130e70, type: 3}
+  - definition:
+      m_AssetGUID: 245adf1564d571b4f9f01580a2f05f56
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    magazine: 5
+    pellets: 4
+    shotsBeforePause: 1
+    muzzle: {x: -0.94528353, y: -1.1247647, z: -0.1309874}
+    fire: {fileID: 8300000, guid: 110e780bfe912694b90a55b5f0f17344, type: 3}
+    reload:
+    - {fileID: 8300000, guid: 6e28555106a46384b85f4c75c6a68614, type: 3}
+    - {fileID: 8300000, guid: c707bb1d3b39b6348b345760328c1d5b, type: 3}
+  neutralWeapons:
+  - definition:
+      m_AssetGUID: 2a67155865ae0a6489776e2d3dce1aef
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    magazine: 30
+    pellets: 1
+    shotsBeforePause: 5
+    muzzle: {x: 1.1876245, y: -0.5244336, z: 0.046818733}
+    fire: {fileID: 8300000, guid: 2074940a12c3cd045ab87fcabd0b869f, type: 3}
+    reload:
+    - {fileID: 8300000, guid: eca27ecb2c59863489b98778aa2d3f29, type: 3}
+    - {fileID: 8300000, guid: 839d35f4f05fdde409bf7896ef657339, type: 3}
+  coverMaps:
+  - scene: Test
+    maxDistance: 50
+    usageTime: 10
+    singleUser: 1
+    spots:
+    - position: {x: -2.9559193, y: 0.09999943, z: 12.909631}
+      crouch: 0
+      neighbors: 
+    - position: {x: 3.0160847, y: 0.10000038, z: -12.620373}
+      crouch: 0
+      neighbors: 
+  - scene: OldQuarter
+    maxDistance: 50
+    usageTime: 10
+    singleUser: 1
+    spots:
+    - position: {x: -50.255917, y: 2.87677, z: -13.940372}
+      crouch: 0
+      neighbors: 0d0000000c0000000b00000006000000050000000400000002000000
+    - position: {x: 3.0160828, y: 0.17474174, z: -12.620371}
+      crouch: 0
+      neighbors: 
+    - position: {x: -74.05592, y: 2.87677, z: -11.300371}
+      crouch: 0
+      neighbors: 00000000
+    - position: {x: -70.54591, y: 2.87677, z: -36.940372}
+      crouch: 0
+      neighbors: 04000000
+    - position: {x: -59.64592, y: 2.87677, z: -33.58037}
+      crouch: 0
+      neighbors: 0700000006000000050000000300000000000000
+    - position: {x: -44.25592, y: 2.87677, z: -33.58037}
+      crouch: 0
+      neighbors: 070000000d0000000c00000008000000060000000400000000000000
+    - position: {x: -44.25592, y: 2.87677, z: -37.480373}
+      crouch: 0
+      neighbors: 0700000008000000050000000400000000000000
+    - position: {x: -44.25592, y: 2.87677, z: -39.350372}
+      crouch: 0
+      neighbors: 08000000060000000500000004000000
+    - position: {x: -25.705917, y: 2.87677, z: -37.480373}
+      crouch: 0
+      neighbors: 070000000d0000000c000000090000000600000005000000
+    - position: {x: -8.975917, y: 2.87677, z: -35.300373}
+      crouch: 0
+      neighbors: 0e00000008000000
+    - position: {x: -19.455915, y: 2.87677, z: -11.070372}
+      crouch: 0
+      neighbors: 0d0000000c0000000b0000000e000000
+    - position: {x: -29.215921, y: 2.87677, z: -9.110371}
+      crouch: 0
+      neighbors: 0d0000000c0000000a00000000000000
+    - position: {x: -29.215921, y: 2.87677, z: -13.640371}
+      crouch: 0
+      neighbors: 0d0000000b0000000a000000080000000500000000000000
+    - position: {x: -29.215921, y: 2.87677, z: -15.470372}
+      crouch: 0
+      neighbors: 0c0000000b0000000a000000080000000500000000000000
+    - position: {x: -0.66591835, y: 2.87677, z: -12.660371}
+      crouch: 0
+      neighbors: 0a00000009000000
+    - position: {x: -23.059402, y: 2.87677, z: -95.652855}
+      crouch: 0
+      neighbors: 1c0000001b0000001a00000015000000140000001300000011000000
+    - position: {x: -76.306625, y: 0.17474174, z: -97.74724}
+      crouch: 0
+      neighbors: 
+    - position: {x: 0.7764931, y: 2.87677, z: -97.94662}
+      crouch: 0
+      neighbors: 0f000000
+    - position: {x: -3.105918, y: 2.87677, z: -72.36037}
+      crouch: 0
+      neighbors: 13000000
+    - position: {x: -13.955943, y: 2.87677, z: -75.87843}
+      crouch: 0
+      neighbors: 160000001500000014000000120000000f000000
+    - position: {x: -29.344261, y: 2.87677, z: -76.1022}
+      crouch: 0
+      neighbors: 160000001c0000001b0000001700000015000000130000000f000000
+    - position: {x: -29.400986, y: 2.87677, z: -72.20262}
+      crouch: 0
+      neighbors: 160000001700000014000000130000000f000000
+    - position: {x: -29.428207, y: 2.87677, z: -70.3328}
+      crouch: 0
+      neighbors: 17000000150000001400000013000000
+    - position: {x: -47.949, y: 2.87677, z: -72.4723}
+      crouch: 0
+      neighbors: 160000001c0000001b000000180000001500000014000000
+    - position: {x: -64.64552, y: 2.87677, z: -74.89526}
+      crouch: 0
+      neighbors: 1d00000017000000
+    - position: {x: -53.814457, y: 2.87677, z: -98.97033}
+      crouch: 0
+      neighbors: 1c0000001b0000001a0000001d000000
+    - position: {x: -44.026936, y: 2.87677, z: -100.78826}
+      crouch: 0
+      neighbors: 1c0000001b000000190000000f000000
+    - position: {x: -44.092804, y: 2.87677, z: -96.25871}
+      crouch: 0
+      neighbors: 1c0000001a0000001900000017000000140000000f000000
+    - position: {x: -44.119423, y: 2.87677, z: -94.428925}
+      crouch: 0
+      neighbors: 1b0000001a0000001900000017000000140000000f000000
+    - position: {x: -72.62561, y: 2.87677, z: -97.65376}
+      crouch: 0
+      neighbors: 1900000018000000

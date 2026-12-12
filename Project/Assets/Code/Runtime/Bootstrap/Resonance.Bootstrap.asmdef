@@ -1,0 +1,13 @@
+{
+  "name": "Resonance.Bootstrap",
+  "rootNamespace": "Resonance",
+  "references": [
+    "Resonance.Runtime",
+    "Resonance.Domain",
+    "Resonance.UI",
+    "Resonance.Runtime.Match",
+    "Resonance.Runtime.Networking",
+    "UniTask",
+    "VContainer"
+  ]
+}

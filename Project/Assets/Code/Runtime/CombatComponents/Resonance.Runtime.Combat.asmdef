@@ -1,0 +1,9 @@
+{
+  "name": "Resonance.Runtime.Combat",
+  "rootNamespace": "Resonance.Combat",
+  "references": [
+    "Resonance.Domain",
+    "Resonance.Foundation",
+    "Resonance.Runtime.Configuration"
+  ]
+}

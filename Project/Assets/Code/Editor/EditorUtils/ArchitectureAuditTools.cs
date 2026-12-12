@@ -7,9 +7,6 @@ using Resonance.Core;
 
 namespace Resonance.Editor
 {
-    /// <summary>
-    /// Editor audit utilities for Missing Scripts, FirearmController serialization, and Resonance config integrity.
-    /// </summary>
     public static class ArchitectureAuditTools
     {
         [MenuItem("工具/架构校验/检查全部 Prefab 与场景 Missing Script")]

@@ -1,8 +1,5 @@
 namespace Resonance.Domain.Combat
 {
-    /// <summary>
-    /// Pure C# weapon spread and inaccuracy calculator.
-    /// </summary>
     public sealed class SpreadRecoilModel
     {
         public float BaseMin { get; private set; }

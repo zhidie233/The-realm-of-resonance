@@ -24,10 +24,7 @@ namespace Resonance.Domain.Combat
         }
     }
 
-    /// <summary>
-    /// Pure C# ammunition inventory model governing magazine, reserve, reload, and pickup rules.
-    /// </summary>
-    public sealed class AmmoInventoryModel
+    public sealed class AmmoInventoryModel : IAmmoModule
     {
         public AmmoStorageMode StorageMode { get; private set; }
         public int CurrentMagazine { get; set; }

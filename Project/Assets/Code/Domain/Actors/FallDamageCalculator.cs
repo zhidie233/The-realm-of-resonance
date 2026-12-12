@@ -78,9 +78,6 @@ namespace Resonance.Domain.Actors
         }
     }
 
-    /// <summary>
-    /// Pure C# fall distance and damage evaluator.
-    /// </summary>
     public static class FallDamageCalculator
     {
         private const float EarlyLandingThresholdSeconds = 0.4f;

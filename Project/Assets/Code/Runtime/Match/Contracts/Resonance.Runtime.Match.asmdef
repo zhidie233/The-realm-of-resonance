@@ -1,0 +1,10 @@
+{
+  "name": "Resonance.Runtime.Match",
+  "rootNamespace": "Resonance.Match",
+  "references": [
+    "Resonance.Foundation",
+    "Resonance.Domain",
+    "Resonance.Runtime.Actors",
+    "Resonance.Runtime.Combat"
+  ]
+}

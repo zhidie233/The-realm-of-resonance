@@ -83,7 +83,6 @@ namespace Resonance.Core
         public const string LeaveRoomConfirmation = "您确定要离开这个房间吗？";
         public const string EnterAsSpectator = "您确定要以旁观者身份进入吗？";
 
-        // 游戏结算
         public static string Kills = "击杀数";
         public static string Deaths = "死亡数";
         public static string Score = "得分";

@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using Resonance.Core;
+using VContainer;
 namespace Resonance.UI
 {
 
@@ -18,12 +19,13 @@ namespace Resonance.UI
         public TextMeshProUGUI titleText;
 
         private int currentWindow = -1;
+        internal RuntimeSettingsProfile Profile =>
+            RuntimeScope.Root.Container.Resolve<ProjectConfigRoot>().RuntimeSettings;
 
         private void Awake()
         {
             ChangeWindow(defaultWindow);
         }
-        /// 切换设置 UI 窗口
         public void ChangeWindow(int id)
         {
             if (currentWindow == id) return;
@@ -63,8 +65,9 @@ namespace Resonance.UI
 
         public void ApplySettings()
         {
-            RuntimeServices.Settings.SaveSettings();
-            RuntimeServices.Settings.ApplySettings(RuntimeSettingsProfile.ResolutionApplication.ApplyUserSelected);
+            var profile = Profile;
+            profile.SaveSettings();
+            profile.ApplySettings(RuntimeSettingsProfile.ResolutionApplication.ApplyUserSelected);
 
             var im = transform.GetComponentInChildren<InputUI>();
             if (im != null)
@@ -86,14 +89,5 @@ namespace Resonance.UI
             }
         }
 
-        private static SettingsManager _instance = null;
-        public static SettingsManager Instance
-        {
-            get
-            {
-                if (_instance == null) { _instance = FindObjectOfType<SettingsManager>(); }
-                return _instance;
-            }
-        }
     }
 }

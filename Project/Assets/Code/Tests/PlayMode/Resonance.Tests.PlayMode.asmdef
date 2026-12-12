@@ -1,0 +1,36 @@
+{
+  "name": "Resonance.Tests.PlayMode",
+  "rootNamespace": "Resonance.Tests.PlayMode",
+  "references": [
+    "Resonance.Runtime",
+    "Resonance.UI",
+    "Resonance.Legacy.MatchAssets",
+    "Resonance.Runtime.Input",
+    "Resonance.Runtime.Configuration",
+    "Resonance.Runtime.Actors",
+    "Resonance.Runtime.Combat",
+    "PhotonUnityNetworking",
+    "Unity.Addressables",
+    "VContainer",
+    "Resonance.Domain",
+    "Resonance.Runtime.Networking",
+    "Resonance.Runtime.MatchSimulation",
+    "Resonance.Runtime.Match",
+    "Fusion.Unity",
+    "Resonance.Foundation",
+    "Unity.InputSystem",
+    "Unity.TextMeshPro",
+    "Resonance.Runtime.Anomaly"
+  ],
+  "autoReferenced": false,
+  "defineConstraints": ["UNITY_EDITOR"],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "Fusion.Runtime.dll",
+    "Fusion.Common.dll",
+    "nunit.framework.dll"
+  ]
+}

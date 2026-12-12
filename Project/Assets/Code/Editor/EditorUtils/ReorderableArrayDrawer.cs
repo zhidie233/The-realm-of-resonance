@@ -12,7 +12,7 @@ namespace Resonance.Editor
 
     [CustomEditor(typeof(Object), true, isFallback = true)]
     [CanEditMultipleObjects]
-    public class ReorderableArrayInspector : UnityEditor.Editor
+    public partial class ReorderableArrayInspector : UnityEditor.Editor
     {
         protected static string GetGrandParentPath(SerializedProperty property)
         {
@@ -35,8 +35,6 @@ namespace Resonance.Editor
         }
 
         private static GUIStyle styleHighlight;
-        /// 内部类，为每个可重排的 SerializedProperty 管理 ReorderableList
-        /// 该 SerializedProperty 位于 SerializedObject 的直接子级
         protected class SortableListData
         {
             public string Parent { get; private set; }
@@ -53,7 +51,6 @@ namespace Resonance.Editor
 
             public void AddProperty(SerializedProperty property)
             {
-                //检查这个属性是否真的属于同一个直接子级
                 if (GetGrandParentPath(property).Equals(Parent) == false)
                     return;
 
@@ -75,14 +72,12 @@ namespace Resonance.Editor
                     if (targetElement.hasVisibleChildren)
                         rect.xMin += 10;
 
-                    //交给 Unity 绘制每个元素
                     GUIContent propHeader = new GUIContent(targetElement.displayName);
                     if (ElementHeaderCallback != null)
                         propHeader.text = ElementHeaderCallback(index);
                     EditorGUI.PropertyField(rect, targetElement, propHeader, isExpanded);
                 };
 
-                // 元素高度不一，逐项计算
                 propList.elementHeightCallback = index => ElementHeightCallback(property, index);
 
                 propList.drawElementBackgroundCallback = (rect, index, active, focused) =>
@@ -112,14 +107,11 @@ namespace Resonance.Editor
                 if (propIndex.ContainsKey(property.propertyPath) == false)
                     return false;
 
-                //绘制表头
                 string headerText = string.Format("{0} [{1}]", property.displayName, property.arraySize);
                 EditorGUILayout.PropertyField(property, new GUIContent(headerText), false);
 
-                //保存表头区域，用于处理拖放
                 Rect dropRect = GUILayoutUtility.GetLastRect();
 
-                //为这个属性绘制可重排列表
                 if (property.isExpanded)
                 {
                     int newArraySize = EditorGUILayout.IntField("Size", property.arraySize);
@@ -128,7 +120,6 @@ namespace Resonance.Editor
                     propIndex[property.propertyPath].DoLayoutList();
                 }
 
-                //处理拖放到表头
                 Event evt = Event.current;
                 if (evt == null)
                     return true;
@@ -246,8 +237,6 @@ namespace Resonance.Editor
             editableIndex.Clear();
             Type typeScriptable = typeof(ScriptableObject);
             SerializedProperty iterProp = serializedObject.GetIterator();
-            //这个迭代器遍历所有子级序列化属性，寻找
-            //带有 SortableArray 特性的属性
             if (iterProp.NextVisible(true))
             {
                 do
@@ -294,271 +283,6 @@ namespace Resonance.Editor
             {
                 listIndex.Clear();
             }
-        }
-        private void CreateListData(SerializedProperty property)
-        {
-            string parent = GetGrandParentPath(property);
-            //尝试在 SortableListData 中查找祖父级
-            SortableListData data = listIndex.Find(listData => listData.Parent.Equals(parent));
-            if (data == null)
-            {
-                data = new SortableListData(parent);
-                listIndex.Add(data);
-            }
-            data.AddProperty(property);
-            object[] attr = property.GetAttributes<ReorderableAttribute>();
-            if (attr != null && attr.Length == 1)
-            {
-                ReorderableAttribute arrayAttr = (ReorderableAttribute)attr[0];
-                if (arrayAttr != null)
-                {
-                    HandleReorderableOptions(arrayAttr, property, data);
-                }
-            }
-        }
-        private void HandleReorderableOptions(ReorderableAttribute arrayAttr, SerializedProperty property, SortableListData data)
-        {
-            //自定义元素表头
-            if (string.IsNullOrEmpty(arrayAttr.ElementHeader) == false)
-            {
-                data.ElementHeaderCallback = i => string.Format("{0} {1}", arrayAttr.ElementHeader, (arrayAttr.HeaderZeroIndex ? i : i + 1));
-            }
-            //按单行绘制属性
-            if (arrayAttr.ElementSingleLine)
-            {
-                var list = data.GetPropertyList(property);
-                list.elementHeightCallback = index => EditorGUIUtility.singleLineHeight + 6;
-                list.drawElementBackgroundCallback = (rect, index, active, focused) =>
-                {
-                    if (focused == false)
-                        return;
-                    if (styleHighlight == null)
-                        styleHighlight = GUI.skin.FindStyle("MeTransitionSelectHead");
-                    GUI.Box(rect, GUIContent.none, styleHighlight);
-                };
-                list.drawElementCallback = (rect, index, active, focused) =>
-                {
-                    var element = property.GetArrayElementAtIndex(index);
-                    element.isExpanded = false;
-                    int childCount = data.GetElementCount(property);
-                    if (childCount < 1)
-                        return;
-                    rect.y += 3;
-                    rect.height -= 6;
-                    if (element.NextVisible(true))
-                    {
-                        float restoreWidth = EditorGUIUtility.labelWidth;
-                        EditorGUIUtility.labelWidth /= childCount;
-                        float padding = 5f;
-                        float width = rect.width - padding * (childCount - 1);
-                        width /= childCount;
-                        Rect childRect = new Rect(rect) { width = width };
-                        int depth = element.Copy().depth;
-                        do
-                        {
-                            if (element.depth != depth)
-                                break;
-                            if (childCount <= 2)
-                                EditorGUI.PropertyField(childRect, element, false);
-                            else
-                                EditorGUI.PropertyField(childRect, element, GUIContent.none, false);
-                            childRect.x += width + padding;
-                        } while (element.NextVisible(false));
-                        EditorGUIUtility.labelWidth = restoreWidth;
-                    }
-                };
-            }
-        }
-        /// 给定一个 SerializedProperty，返回分配给它的自动 ReorderableList（如果有）
-        protected ReorderableList GetSortableList(SerializedProperty property)
-        {
-            if (listIndex.Count == 0)
-                return null;
-            string parent = GetGrandParentPath(property);
-            SortableListData data = listIndex.Find(listData => listData.Parent.Equals(parent));
-            if (data == null)
-                return null;
-            return data.GetPropertyList(property);
-        }
-        /// 在 SerializedObject 的 ReorderableList 上设置拖放处理函数（如果有）
-        protected bool SetDragDropHandler(SerializedProperty property, Action<SerializedProperty, Object[]> handler)
-        {
-            if (listIndex.Count == 0)
-                return false;
-            string parent = GetGrandParentPath(property);
-            SortableListData data = listIndex.Find(listData => listData.Parent.Equals(parent));
-            if (data == null)
-                return false;
-            data.SetDropHandler(property, handler);
-            return true;
-        }
-        protected bool InspectorGUIStart(bool force = false)
-        {
-            //未初始化，尝试初始化
-            if (hasSortableArrays && listIndex.Count == 0)
-                InitInspector();
-            if (hasEditable && editableIndex.Count == 0)
-                InitInspector();
-            //没有可排序数组或列表索引未初始化
-            bool cannotDrawOrderable = (hasSortableArrays == false || listIndex.Count == 0);
-            bool cannotDrawEditable = (hasEditable == false || editableIndex.Count == 0);
-            if (cannotDrawOrderable && cannotDrawEditable && force == false)
-            {
-                if (isSubEditor)
-                    DrawPropertiesExcluding(serializedObject, "m_Script");
-                else
-                    base.OnInspectorGUI();
-                return false;
-            }
-            serializedObject.Update();
-            return true;
-        }
-        protected virtual void DrawInspector()
-        {
-            DrawPropertiesAll();
-        }
-        public override void OnInspectorGUI()
-        {
-            if (InspectorGUIStart(alwaysDrawInspector) == false)
-                return;
-            EditorGUI.BeginChangeCheck();
-            DrawInspector();
-            if (EditorGUI.EndChangeCheck())
-            {
-                serializedObject.ApplyModifiedProperties();
-                InitInspector(true);
-            }
-        }
-        protected enum IterControl
-        {
-            Draw,
-            Continue,
-            Break
-        }
-        protected void IterateDrawProperty(SerializedProperty property, Func<IterControl> filter = null)
-        {
-            if (property.NextVisible(true))
-            {
-                //记住迭代开始时的深度
-                int depth = property.Copy().depth;
-                do
-                {
-                    //如果比迭代深度更深，就退出
-                    if (property.depth != depth)
-                        break;
-                    if (isSubEditor && property.name.Equals("m_Script"))
-                        continue;
-                    if (filter != null)
-                    {
-                        var filterResult = filter();
-                        if (filterResult == IterControl.Break)
-                            break;
-                        if (filterResult == IterControl.Continue)
-                            continue;
-                    }
-                    DrawPropertySortableArray(property);
-                } while (property.NextVisible(false));
-            }
-        }
-        /// 如果初始化时找到了，就把 SerializedProperty 绘制成 ReorderableList
-        /// 否则用 EditorGUILayout.PropertyField
-        protected void DrawPropertySortableArray(SerializedProperty property)
-        {
-            //尝试获取该属性所属的可排序列表
-            SortableListData listData = null;
-            if (listIndex.Count > 0)
-                listData = listIndex.Find(data => property.propertyPath.StartsWith(data.Parent));
-            //有 ReorderableList
-            if (listData != null)
-            {
-                //尝试显示该列表
-                if (listData.DoLayoutProperty(property) == false)
-                {
-                    EditorGUILayout.PropertyField(property, false);
-                    if (property.isExpanded)
-                    {
-                        EditorGUI.indentLevel++;
-                        SerializedProperty targetProp = serializedObject.FindProperty(property.propertyPath);
-                        IterateDrawProperty(targetProp);
-                        EditorGUI.indentLevel--;
-                    }
-                }
-            }
-            else
-            {
-                SerializedProperty targetProp = serializedObject.FindProperty(property.propertyPath);
-                bool isStartProp = targetProp.propertyPath.StartsWith("m_");
-                using (new EditorGUI.DisabledScope(isStartProp))
-                {
-                    EditorGUILayout.PropertyField(targetProp, true);
-                }
-            }
-        }
-        /// 绘制默认 inspector，并带上可排序数组
-        public void DrawPropertiesAll()
-        {
-            SerializedProperty iterProp = serializedObject.GetIterator();
-            IterateDrawProperty(iterProp);
-        }
-        /// 绘制默认 inspector，但跳过给定的属性名
-        public void DrawPropertiesExcept(params string[] propertyNames)
-        {
-            SerializedProperty iterProp = serializedObject.GetIterator();
-            IterateDrawProperty(iterProp,
-                filter: () =>
-                {
-                    if (propertyNames.Contains(iterProp.name))
-                        return IterControl.Continue;
-                    return IterControl.Draw;
-                });
-        }
-        /// 绘制默认 inspector，从给定属性开始
-        /// <param name="propertyStart">起始属性名</param>
-        public void DrawPropertiesFrom(string propertyStart)
-        {
-            bool canDraw = false;
-            SerializedProperty iterProp = serializedObject.GetIterator();
-            IterateDrawProperty(iterProp,
-                filter: () =>
-                {
-                    if (iterProp.name.Equals(propertyStart))
-                        canDraw = true;
-                    if (canDraw)
-                        return IterControl.Draw;
-                    return IterControl.Continue;
-                });
-        }
-        /// 绘制默认 inspector，到给定属性为止
-        /// <param name="propertyStop">结束属性名</param>
-        public void DrawPropertiesUpTo(string propertyStop)
-        {
-            SerializedProperty iterProp = serializedObject.GetIterator();
-            IterateDrawProperty(iterProp,
-                filter: () =>
-                {
-                    if (iterProp.name.Equals(propertyStop))
-                        return IterControl.Break;
-                    return IterControl.Draw;
-                });
-        }
-        /// 绘制默认 inspector，从起始属性到结束属性
-        /// <param name="propertyStart">起始属性名</param>
-        /// <param name="propertyStop">结束属性名</param>
-        public void DrawPropertiesFromUpTo(string propertyStart, string propertyStop)
-        {
-            bool canDraw = false;
-            SerializedProperty iterProp = serializedObject.GetIterator();
-            IterateDrawProperty(iterProp,
-                filter: () =>
-                {
-                    if (iterProp.name.Equals(propertyStop))
-                        return IterControl.Break;
-                    if (iterProp.name.Equals(propertyStart))
-                        canDraw = true;
-                    if (canDraw == false)
-                        return IterControl.Continue;
-                    return IterControl.Draw;
-                });
         }
     }
 }

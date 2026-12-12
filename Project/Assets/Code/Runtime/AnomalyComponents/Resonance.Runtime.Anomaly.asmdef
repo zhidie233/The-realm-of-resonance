@@ -1,0 +1,9 @@
+{
+  "name": "Resonance.Runtime.Anomaly",
+  "rootNamespace": "Resonance.Anomaly",
+  "references": [
+    "Resonance.Domain",
+    "Resonance.Foundation",
+    "Unity.Addressables"
+  ]
+}

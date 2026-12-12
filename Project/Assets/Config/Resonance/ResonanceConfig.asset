@@ -13,19 +13,27 @@ MonoBehaviour:
   m_Name: ResonanceConfig
   m_EditorClassIdentifier: 
   resonanceChanges:
-  - key: Teammate
+  - trigger: 1
     magnification: -1
-  - key: Enemy
+    authorityOnly: 0
+  - trigger: 2
     magnification: 1
-  - key: Amplifier
+    authorityOnly: 0
+  - trigger: 3
     magnification: 2
-  - key: Suppressor
+    authorityOnly: 0
+  - trigger: 4
     magnification: -2
-  - key: Meteorite
+    authorityOnly: 0
+  - trigger: 5
     magnification: 0
-  - key: FlagPickUp
+    authorityOnly: 0
+  - trigger: 6
     magnification: 10
-  - key: FlagCapture
+    authorityOnly: 1
+  - trigger: 7
     magnification: 20
-  - key: FlagRecover
+    authorityOnly: 1
+  - trigger: 8
     magnification: -5
+    authorityOnly: 1

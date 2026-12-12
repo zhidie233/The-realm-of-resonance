@@ -16,7 +16,6 @@ namespace Resonance.Core
         private List<GameObject> poolList;
         public int Current { get; set; } = 0;
         public bool IsInitialize => poolList != null && poolList.Count > 0;
-        /// 按需初始化处理器
         public void Initialize()
         {
             if (IsInitialize) return;
@@ -35,7 +34,6 @@ namespace Resonance.Core
 
             Prefab.SetActive(false);
         }
-        /// 从池中获取一个可用对象
         public GameObject Instantiate()
         {
             GameObject go = null;
@@ -57,7 +55,6 @@ namespace Resonance.Core
             Current = (Current + 1) % PoolCount;
             return go;
         }
-        /// 获取池中下一个可用对象，并返回其上挂载的指定组件。
         public T InstantiateAndGet<T>()
         {
             var go = Instantiate();

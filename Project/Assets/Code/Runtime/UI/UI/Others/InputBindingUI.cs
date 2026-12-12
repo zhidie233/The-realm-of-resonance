@@ -83,37 +83,19 @@ namespace Resonance.UI
             }
         }
 
-        public void OnChanged(InputUI.PendingButton button)
+        public void OnChanged(KeyCode key)
         {
             if (waitingFor == 1)
             {
-                if (button.isAKey)
-                {
-                    CachedData.PrimaryIsAxis = false;
-                    CachedData.PrimaryKey = button.Key;
-                    CachedData.PrimaryAxis = "";
-                }
-                else
-                {
-                    CachedData.PrimaryIsAxis = true;
-                    CachedData.PrimaryAxis = button.Axis;
-                    CachedData.PrimaryKey = KeyCode.None;
-                }
+                CachedData.PrimaryIsAxis = false;
+                CachedData.PrimaryKey = key;
+                CachedData.PrimaryAxis = "";
             }
             else if (waitingFor == 2)
             {
-                if (button.isAKey)
-                {
-                    CachedData.AlternativeIsAxis = false;
-                    CachedData.AlternativeKey = button.Key;
-                    CachedData.AlternativeAxis = "";
-                }
-                else
-                {
-                    CachedData.AlternativeIsAxis = true;
-                    CachedData.AlternativeAxis = button.Axis;
-                    CachedData.AlternativeKey = KeyCode.None;
-                }
+                CachedData.AlternativeIsAxis = false;
+                CachedData.AlternativeKey = key;
+                CachedData.AlternativeAxis = "";
             }
 
             ApplyUI();

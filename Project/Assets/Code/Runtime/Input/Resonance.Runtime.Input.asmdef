@@ -1,0 +1,10 @@
+{
+  "name": "Resonance.Runtime.Input",
+  "rootNamespace": "Resonance.Core",
+  "references": [
+    "Resonance.Foundation",
+    "Resonance.Domain",
+    "Unity.InputSystem",
+    "UnityEngine.UI"
+  ]
+}

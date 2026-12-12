@@ -35,6 +35,42 @@ namespace Resonance.Tests.EditMode
         }
 
         [Test]
+        public void FallDistanceIsTrackedInTheAirBeforeLandingCanApplyDamage()
+        {
+            var input = new FallEvaluationInput(0f, 10f, 10f, 1, true, true, false, false, 5f, 1f, 3f, 20f);
+            var result = FallDamageCalculator.Evaluate(in input);
+            Assert.That(result.FallDistance, Is.EqualTo(10));
+            Assert.That(result.LandingSoundVolume, Is.EqualTo(1));
+            Assert.That(result.ShouldApplyDamage, Is.False);
+            Assert.That(result.ShouldUpdateFallingTime, Is.False);
+        }
+
+        [TestCase(false, true)]
+        [TestCase(true, false)]
+        public void DisabledDamageOrMissingGroundContactPreventsLandingDamage(bool enabled, bool touchedGround)
+        {
+            var input = new FallEvaluationInput(0f, 10f, 10f, 1, enabled, touchedGround, true, false, 5f, 1f, 3f, 20f);
+
+            var result = FallDamageCalculator.Evaluate(in input);
+
+            Assert.That(result.ShouldApplyDamage, Is.False);
+            Assert.That(result.Damage, Is.Zero);
+        }
+
+        [TestCase(0.05f, 1.2f, false)]
+        [TestCase(3f, 5f, true)]
+        public void LandingAtImpactOrDamageThresholdDoesNotTriggerIt(float distance, float time, bool updateTime)
+        {
+            var input = new FallEvaluationInput(0f, distance, distance, 1, true, true, true, false, time, 1f, 3f, 20f);
+
+            var result = FallDamageCalculator.Evaluate(in input);
+
+            Assert.That(result.ShouldDispatchEarlyLandImpact, Is.False);
+            Assert.That(result.ShouldApplyDamage, Is.False);
+            Assert.That(result.ShouldUpdateFallingTime, Is.EqualTo(updateTime));
+        }
+
+        [Test]
         public void Evaluate_ConsumesJumpImmunityAndHandlesEarlyLandingCooldown()
         {
             var immune = new FallEvaluationInput(0f, 10f, 10f, 1, true, true, true, true, 5f, 1f, 3f, 15f);

@@ -53,6 +53,11 @@ namespace Resonance.Tests.EditMode
             _spread.ComputeInaccuracy(true, true, out float adsSpread, out float adsMax);
             Assert.AreEqual(2f, adsSpread, 0.001f);
             Assert.AreEqual(2.5f, adsMax, 0.001f);
+
+            _spread.ApplyAimState(false, 0.5f);
+            _spread.ComputeInaccuracy(false, false, out float rifleSpread, out float rifleMax);
+            Assert.AreEqual(2f, rifleSpread, 0.001f);
+            Assert.AreEqual(5f, rifleMax, 0.001f);
         }
     }
 }

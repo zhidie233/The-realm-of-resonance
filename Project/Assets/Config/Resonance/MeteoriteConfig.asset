@@ -13,9 +13,22 @@ MonoBehaviour:
   m_Name: MeteoriteConfig
   m_EditorClassIdentifier: 
   triggerProbability: 1
-  meteoritePrefab: {fileID: 1338248142525780293, guid: 2276b6d5d0a1dfa488c1d325275bec93, type: 3}
+  meteoritePrefabReference:
+    m_AssetGUID: 2276b6d5d0a1dfa488c1d325275bec93
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
+  meteoriteVisualReference:
+    m_AssetGUID: d991871896fda664f98ce8e925ad9e86
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
+  meteoritePrefab: {fileID: 0}
   meteoriteCountdown: 0.5
   meteoriteFallSpeed: 20
+  launchVisual: {fileID: 1338248142525780293, guid: 2276b6d5d0a1dfa488c1d325275bec93, type: 3}
+  impactVisual: {fileID: 1577321590075106, guid: 3c0fb8b353537b9469c5fef13421be3d, type: 3}
+  impactVisualSeconds: 2
   damageCurve:
     serializedVersion: 2
     m_Curve:
@@ -41,5 +54,10 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   baseDamage: 50
-  arrowMarkerPrefab: {fileID: 265523947708552412, guid: 9dbd80ae504f2ee45be41fab367846ac, type: 3}
+  arrowMarkerPrefabReference:
+    m_AssetGUID: 9dbd80ae504f2ee45be41fab367846ac
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
+  arrowMarkerPrefab: {fileID: 0}
   markerDisplayTime: 5

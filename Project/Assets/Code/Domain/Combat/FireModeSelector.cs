@@ -7,9 +7,6 @@ namespace Resonance.Domain.Combat
         Single = 2
     }
 
-    /// <summary>
-    /// Pure C# fire-mode fallback and cycling rules.
-    /// </summary>
     public static class FireModeSelector
     {
         public static FireModeOption ResolveInitialMode(FireModeOption preferred, bool canAuto, bool canBurst, bool canSingle)

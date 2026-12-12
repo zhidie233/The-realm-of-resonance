@@ -1,6 +1,4 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 using Resonance.Foundation;
 using Resonance.Core;
@@ -15,65 +13,9 @@ namespace Resonance.UI
             Resolution,
         }
 
-        public class ResolutionData
-        {
-            public int Index;
-            public string Name;
-            public Resolution resolution;
-        }
-
-        public class ResolutionHandlerData
-        {
-            public ResolutionData[] resolutions;
-            public int CurrentResolutionAbsoluteID = 0;
-            public int CurrentResolutionRelativeID = 0;
-
-            public Resolution GetResolution(int resolutionID)
-            {
-                int index = resolutions.ToList().FindIndex(x => x.Index == resolutionID);
-                if (index < 0) return resolutions[0].resolution;
-
-                return resolutions[index].resolution;
-            }
-
-            public Resolution GetRelativeResolution()
-            {
-                return resolutions[CurrentResolutionRelativeID].resolution;
-            }
-
-            public Resolution GetRelativeResolution(int resolutionID)
-            {
-                return resolutions[resolutionID].resolution;
-            }
-
-            public Resolution GetResolution()
-            {
-                return Screen.resolutions[CurrentResolutionAbsoluteID];
-            }
-
-            public ResolutionData GetCurrentResolutionData()
-            {
-                var currentRest = Screen.currentResolution;
-                for (int i = 0; i < resolutions.Length; i++)
-                {
-                    if (resolutions[i].resolution.width == currentRest.width && resolutions[i].resolution.height == currentRest.height)
-                    {
-                        return resolutions[i];
-                    }
-                }
-                return null;
-            }
-
-            public string[] GetResolutionNames()
-            {
-                return resolutions.Select(x => x.Name).ToArray();
-            }
-        }
-
         public SettingType settingType = SettingType.DisplayMode;
         public SingleSettingsBinding settingsBinding;
-
-        public static ResolutionHandlerData ResolutionHandler;
+        private SettingsManager Manager => GetComponentInParent<SettingsManager>(true);
 
         private void Start()
         {
@@ -99,7 +41,7 @@ namespace Resonance.UI
 
             settingsBinding.SetOptions(names, false);
 
-            int displayModeID = (int)RuntimeServices.Settings.GetSettingOf("Display Mode");
+            int displayModeID = (int)Manager.Profile.GetSettingOf("Display Mode");
             if (displayModeID == -1)
             {
                 settingsBinding.currentOption = (int)Screen.fullScreenMode;
@@ -116,64 +58,28 @@ namespace Resonance.UI
         {
             if (settingType != SettingType.Resolution) return;
 
-            FetchResolutions();
+            DisplayResolutions.Refresh(Manager.Profile);
 
-            var nameList = ResolutionHandler.GetResolutionNames();
+            var nameList = DisplayResolutions.Current.GetResolutionNames();
 
-            settingsBinding.SetOptions(nameList.ToArray(), false);
-            settingsBinding.currentOption = ResolutionHandler.CurrentResolutionRelativeID;
+            settingsBinding.SetOptions(nameList, false);
+            settingsBinding.currentOption = DisplayResolutions.Current.CurrentResolutionRelativeID;
         }
 
         public void OnChangeDisplayMode(int id)
         {
-            RuntimeServices.Settings.SetSettingOf("Display Mode", id, SettingsManager.Instance.autoSaveSettings);
+            var manager = Manager;
+            manager.Profile.SetSettingOf("Display Mode", id, manager.autoSaveSettings);
         }
 
         public void OnChangeResolution(int id)
         {
-            if (ResolutionHandler == null) return;
+            if (DisplayResolutions.Current == null) return;
 
-            ResolutionHandler.CurrentResolutionRelativeID = id;
-            ResolutionHandler.CurrentResolutionAbsoluteID = ResolutionHandler.resolutions[id].Index;
-            RuntimeServices.Settings.SetSettingOf("Resolution", ResolutionHandler.CurrentResolutionAbsoluteID, SettingsManager.Instance.autoSaveSettings);
-        }
-
-        public static void FetchResolutions()
-        {
-            var resolutions = Screen.resolutions;
-            var list = new List<ResolutionData>();
-            var currentRes = Screen.currentResolution;
-
-            if (RuntimeServices.Settings.HasSettingDefinedFor("Resolution"))
-            {
-                int crid = (int)RuntimeServices.Settings.GetSettingOf("Resolution");
-                if (crid != -1 && crid <= resolutions.Length - 1)
-                {
-                    currentRes = resolutions[crid];
-                }
-            }
-
-            ResolutionHandler = new ResolutionHandlerData();
-
-            for (int i = resolutions.Length-1; i >0; i--)
-            {
-                var cr = resolutions[i];
-                if (!list.Exists(x => x.resolution.width == cr.width && x.resolution.height == cr.height))
-                {
-                    list.Add(new ResolutionData()
-                    {
-                        Index = i,
-                        resolution = cr,
-                        Name = $"{cr.width} X {cr.height}"
-                    });
-                    if (currentRes.width == cr.width && currentRes.height == cr.height)
-                    {
-                        ResolutionHandler.CurrentResolutionAbsoluteID = i;
-                        ResolutionHandler.CurrentResolutionRelativeID = list.Count - 1;
-                    }
-                }
-            }
-            ResolutionHandler.resolutions = list.ToArray();
+            DisplayResolutions.Current.CurrentResolutionRelativeID = id;
+            DisplayResolutions.Current.CurrentResolutionAbsoluteID = DisplayResolutions.Current.resolutions[id].Index;
+            var manager = Manager;
+            manager.Profile.SetSettingOf("Resolution", DisplayResolutions.Current.CurrentResolutionAbsoluteID, manager.autoSaveSettings);
         }
     }
 }

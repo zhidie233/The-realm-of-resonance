@@ -1,9 +1,10 @@
-using System.Collections;
+using System;
+using System.Threading;
+using Cysharp.Threading.Tasks;
 using TMPro;
 using UnityEngine;
 namespace Resonance.UI
 {
-    /// 默认的大厅连接加载界面
     public class LobbyLoadingScreen : MonoBehaviour
     {
         private static LobbyLoadingScreen _instance;
@@ -23,11 +24,14 @@ namespace Resonance.UI
         public TextMeshProUGUI loadingText;
         public CanvasGroup canvasGroup;
         public Animator bottomAnimator;
+        private CancellationTokenSource hideOperation;
 
         public LobbyLoadingScreen HideIn(float delay, bool faded)
         {
-            StopAllCoroutines();
-            StartCoroutine(Hide(delay, faded));
+            hideOperation?.Cancel();
+            var operation = CancellationTokenSource.CreateLinkedTokenSource(destroyCancellationToken);
+            hideOperation = operation;
+            HideAsync(delay, faded, operation).Forget();
             return this;
         }
 
@@ -36,6 +40,7 @@ namespace Resonance.UI
             content.SetActive(active);
             if (active)
             {
+                hideOperation?.Cancel();
                 if (bottomAnimator != null)
                 {
                     bottomAnimator.SetBool("show", true);
@@ -51,21 +56,32 @@ namespace Resonance.UI
             return this;
         }
 
-        IEnumerator Hide(float delay, bool faded)
+        private async UniTask HideAsync(float delay, bool faded, CancellationTokenSource operation)
         {
-            yield return new WaitForSeconds(delay);
-            if(faded)
+            try
             {
-                float d = 1;
-                bottomAnimator.SetBool("show", false);
-                while (d > 0)
+                await UniTask.Delay(TimeSpan.FromSeconds(Mathf.Max(0, delay)), cancellationToken: operation.Token);
+                if (faded)
                 {
-                    d -= Time.deltaTime / 0.5f;
-                    canvasGroup.alpha = LobbyUI.Instance.blackScreenFader.fadeCurve.Evaluate(d);
-                    yield return null;
+                    float remaining = 1;
+                    if (bottomAnimator != null) bottomAnimator.SetBool("show", false);
+                    while (remaining > 0)
+                    {
+                        remaining -= Time.deltaTime / 0.5f;
+                        if (canvasGroup != null)
+                            canvasGroup.alpha = LobbyUI.Instance.blackScreenFader.fadeCurve.Evaluate(remaining);
+                        await UniTask.Yield(PlayerLoopTiming.Update, operation.Token);
+                    }
                 }
+            }
+            finally
+            {
+                if (ReferenceEquals(hideOperation, operation)) hideOperation = null;
+                operation.Dispose();
             }
             SetActive(false);
         }
+
+        private void OnDisable() => hideOperation?.Cancel();
     }
 }

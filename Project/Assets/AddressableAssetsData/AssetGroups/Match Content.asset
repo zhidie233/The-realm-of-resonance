@@ -1,0 +1,260 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Match Content
+  m_EditorClassIdentifier: 
+  m_GroupName: Match Content
+  m_Data:
+    m_SerializedData: []
+  m_GUID: d72a519d107097f4bbf9ee6f60368408
+  m_SerializeEntries:
+  - m_GUID: 0148ce739c367f5499c6a9e5dea9d23a
+    m_Address: Assets/Prefabs/Weapons/PickUp/Shotgun.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 02a509a7fa70ed740ba4197e20c5d32d
+    m_Address: Assets/Prefabs/Level/Particles/Prefabs/Impacts/FxImpactMetal.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 042ed11f210221f45bf3388460367122
+    m_Address: Assets/Prefabs/Weapons/Fusion/Sniper.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0814aba0a5f87494cb000251ab82361f
+    m_Address: Assets/Art/Robot_Soldier/Prefabs/Robot_Soldier_White.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1355285b0f7e104449c5ccdb398808f7
+    m_Address: Assets/Prefabs/Network/Actors/Presentation/Team B Body.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 13cfb0c7533405a4e95389158a7e30ac
+    m_Address: Assets/Prefabs/Network/Actors/Presentation/Neutral Robot Body.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1a0f82ec2e2823540a4f9828cc56c271
+    m_Address: Assets/Prefabs/Weapons/Projectiles/Molotov.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1a43968a636c4f04493b8f1ef28d2bd8
+    m_Address: Assets/Prefabs/Weapons/Fusion/Launcher.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 24d483153274cb044b6356f4faf914ee
+    m_Address: Assets/Prefabs/Weapons/PickUp/Rifle.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2a6f060e95abbe8458fc25d2faba35c9
+    m_Address: Assets/Prefabs/Weapons/Fusion/Rifle.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2d4b3f950f6dbe441b64f781c4ee71f3
+    m_Address: Assets/Models/Soldier/Prefabs/Soldier.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 338f49ce947743a4c9b27bbeb801d862
+    m_Address: Assets/Prefabs/Level/Particles/Prefabs/Impacts/BloodFast.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3a4235819af3d3041a2470eaf1e53478
+    m_Address: Assets/Prefabs/Weapons/Fusion/Knife.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4131d2e794ef0a24b9fa3467ace7d1f0
+    m_Address: Assets/Prefabs/Network/Actors/Presentation/Team A Weapon Camera.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 41db5472b1968c44a9745c5643193ca2
+    m_Address: Assets/Prefabs/Level/Items/Ammunition.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4273a81dc43af174999f1c7b7b6d7e10
+    m_Address: Assets/Models/Soldier/Prefabs/Soldier2.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4edabb1c0dde62743b137378c7d22980
+    m_Address: Assets/Prefabs/Level/Particles/Prefabs/Impacts/FxImpactStone.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 52a9f57ce999fc940b00fa9e7ca67375
+    m_Address: Assets/Prefabs/Weapons/Fusion/Molotov.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 52ca83b95dc8b5b46a9fdcee03d0a3bd
+    m_Address: Assets/Prefabs/Weapons/Decal/BulletMark.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 61d8a0d323e565446aa682ac1ae57fae
+    m_Address: Assets/Prefabs/UI/Fusion/Fusion Match HUD.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6dd0c10ae245390429721c9e5402d13a
+    m_Address: Assets/Prefabs/Weapons/Decal/Bullet Decal List.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6ef2af6952e361f4693794a7a6be1266
+    m_Address: Assets/Prefabs/Weapons/Fusion/Shotgun.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 74ffd720eb80e294caf658a2be250902
+    m_Address: Assets/Prefabs/Network/Actors/Presentation/Team A Body.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 777f73c848e71ff42b7f4d1cad99ad3d
+    m_Address: Assets/Prefabs/Weapons/Projectiles/Grenade.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 83c2f1113cb82f4458ed92f89bb90803
+    m_Address: Assets/Prefabs/Weapons/Projectiles/Bullet.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 841f9660846be714081f22e9114f29d5
+    m_Address: Assets/Prefabs/Level/Items/Health.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8cdd56d83e55fbb498e833a35af3cd2b
+    m_Address: Assets/Prefabs/Facility/Fusion/Flames.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 945737957b3b2ec409cdd884424eabce
+    m_Address: Assets/Prefabs/Weapons/Fusion/Pistol.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9b70bddae83a2624c8b2647cc2bb2bde
+    m_Address: Assets/Prefabs/Weapons/PickUp/Pistol.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9dbd80ae504f2ee45be41fab367846ac
+    m_Address: Assets/Prefabs/Marker.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9f7247cdad860cb46be5b3c83e2b5407
+    m_Address: Assets/Prefabs/Weapons/Projectiles/Launcher Projectile.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a475880e7da0e9548aa05cb7933752cd
+    m_Address: Assets/Prefabs/Level/Particles/Prefabs/Impacts/FxImpactSand.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ade36a11ee1bbd044a3c4b90aa0517dd
+    m_Address: Assets/Prefabs/Facility/ResonanceSuppressor.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b0d95aa6051618848addd190ef56a864
+    m_Address: Assets/Prefabs/Level/Particles/Prefabs/Explosions/dark smoke.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b5e79ed4cf51fa84a9ced1a35c59c9b9
+    m_Address: Assets/Prefabs/Weapons/PickUp/Sniper.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b737f0cb1fd60364ba81d1e6149cd26f
+    m_Address: Assets/Prefabs/Facility/ResonanceAmplifier.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: beb3acff7ab73944fb8f470f24d74ed3
+    m_Address: Assets/Prefabs/Level/Particles/Prefabs/Impacts/FxImpactWood.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c9fa96b788fed1e49b45acc2aedb0823
+    m_Address: Assets/Prefabs/Weapons/PickUp/Grenade.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cc0ed5c90f000224d9121d5a47d39960
+    m_Address: Assets/Prefabs/Level/Particles/Prefabs/Impacts/FxImpactWater.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ccd5832d51ac4b044946fef0edec51ce
+    m_Address: Assets/Prefabs/Weapons/PickUp/Knife.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cd64b5bd812cbc94ca8ba273c1593ec5
+    m_Address: Assets/Prefabs/Network/Actors/Presentation/Team B Weapon Camera.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d073e1333dec6c443bc43bff574fc1ae
+    m_Address: Assets/Prefabs/Facility/GroundFires.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d3f799419cbaea940892de03d7b4df58
+    m_Address: Assets/Prefabs/Weapons/Fusion/Grenade.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d537af36ed22be84faa601876ab96857
+    m_Address: Assets/Prefabs/Weapons/PickUp/Molotov.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d991871896fda664f98ce8e925ad9e86
+    m_Address: Assets/Prefabs/Facility/Fusion/Meteorite.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e5267eb24b2bb3e44b7e5b2b4961a28c
+    m_Address: Assets/Prefabs/Weapons/PickUp/Launcher.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fa0fcfe8ebba6cc41b7415678d5e6e61
+    m_Address: Assets/Prefabs/UI/Instances/DeathIcon.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: a99b16afeaa09a9429089c467f878182, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 5851ee5e60574794bb69ae97dfd4c3a3, type: 2}
+    - {fileID: 11400000, guid: 24a9f996bc936ff4fbfeadbaab362fbd, type: 2}

@@ -22,6 +22,17 @@ namespace Resonance.Tests.EditMode
         }
 
         [Test]
+        public void ResetMakesTheFirstMilestoneAvailableInTheNextRound()
+        {
+            var tracker = new ThresholdIntervalTracker();
+            Assert.That(tracker.TryConsumeNextMilestone(50, 50), Is.True);
+            Assert.That(tracker.TryConsumeNextMilestone(50, 50), Is.False);
+            tracker.Reset();
+            Assert.That(tracker.LastTriggeredMultiple, Is.EqualTo(-1));
+            Assert.That(tracker.TryConsumeNextMilestone(50, 50), Is.True);
+        }
+
+        [Test]
         public void GuardsAgainstNonPositiveInterval()
         {
             var tracker = new ThresholdIntervalTracker();

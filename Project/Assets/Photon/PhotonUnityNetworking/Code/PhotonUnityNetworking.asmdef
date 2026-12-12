@@ -6,5 +6,6 @@
     "optionalUnityReferences": [],
     "includePlatforms": [],
     "excludePlatforms": [],
+    "defineConstraints": ["UNITY_EDITOR"],
     "allowUnsafeCode": false
 }

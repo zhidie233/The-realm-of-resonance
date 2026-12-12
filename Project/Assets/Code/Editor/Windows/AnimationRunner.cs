@@ -5,7 +5,6 @@ using UnityEditor.Animations;
 using UnityEngine;
 namespace Resonance.Editor
 {
-    /// 编辑器里预览 Animator 的动作：挑一个状态，逐帧拖或连续播放。
     public class AnimationRunner : EditorWindow
     {
         class StateEntry
@@ -48,7 +47,6 @@ namespace Resonance.Editor
             onFinish = null;
             if (callback != null) { callback(); }
         }
-        /// 指定要预览的 Animator，可选一个窗口关闭时执行的回调。
         public void SetAnim(Animator target, Action callback = null, bool autoPlay = false)
         {
             animator = target;

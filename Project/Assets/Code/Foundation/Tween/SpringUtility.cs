@@ -27,9 +27,6 @@ namespace Resonance.Foundation
             startValue = start;
             endValue = end;
         }
-        /// 运动过程中更新目标值。
-        /// 会复用当前速度，之后平滑插值到新值。
-        /// <param name="value">目标值</param>
         public void UpdateEndValue(float value, float velocity)
         {
             startValue = currentValue;
@@ -37,9 +34,6 @@ namespace Resonance.Foundation
             initialVelocity = velocity;
             springTime = 0f;
         }
-        /// 按 deltaTime（秒）推进一步。
-        /// <param name="deltaTime">距上一帧的时间间隔</param>
-        /// <returns>计算出的值</returns>
         public float Evaluate(float deltaTime)
         {
             springTime += deltaTime;

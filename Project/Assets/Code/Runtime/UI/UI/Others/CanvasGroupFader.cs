@@ -1,72 +1,79 @@
 using System;
-using System.Collections;
+using System.Threading;
+using Cysharp.Threading.Tasks;
+using DG.Tweening;
 using UnityEngine;
+
 namespace Resonance.UI
 {
-
     public class CanvasGroupFader : MonoBehaviour
     {
         [Range(0.1f, 3)] public float duration = 0.75f;
         public AnimationCurve fadeCurve = AnimationCurve.EaseInOut(0, 0, 1, 1);
 
-        private CanvasGroup m_canvasGroup;
-        private CanvasGroup canvasGroup
-        {
-            get
-            {
-                if (m_canvasGroup == null) m_canvasGroup = GetComponent<CanvasGroup>();
-                return m_canvasGroup;
-            }
-        }
+        private CanvasGroup cachedGroup;
+        private CancellationTokenSource activeFade;
+        private CanvasGroup Group => cachedGroup != null ? cachedGroup : cachedGroup = GetComponent<CanvasGroup>();
 
         public void SetAlpha(float alpha)
         {
-            canvasGroup.alpha = alpha; if(alpha > 0) gameObject.SetActive(true);
+            Group.alpha = alpha;
+            if (alpha > 0) gameObject.SetActive(true);
         }
 
-        public Coroutine FadeIn(float length = 0, Action onFinish = null)
+        public void FadeIn(float length = 0, Action onFinish = null) =>
+            FadeAsync(true, length, onFinish).Forget();
+
+        public void FadeOut(float length = 0, Action onFinish = null) =>
+            FadeAsync(false, length, onFinish).Forget();
+
+        public UniTask FadeInAsync(float length, CancellationToken cancellationToken) =>
+            FadeAsync(true, length, cancellationToken: cancellationToken);
+
+        public UniTask FadeOutAsync(float length, CancellationToken cancellationToken) =>
+            FadeAsync(false, length, cancellationToken: cancellationToken);
+
+        private async UniTask FadeAsync(bool fadeIn, float length, Action onFinish = null,
+            CancellationToken cancellationToken = default)
         {
-            StopAllCoroutines();
+            cancellationToken.ThrowIfCancellationRequested();
+            activeFade?.Cancel();
             gameObject.SetActive(true);
-            return StartCoroutine(DoFadeIn(length, onFinish));
-        }
-
-        public Coroutine FadeOut(float length = 0, Action onFinish = null)
-        {
-            StopAllCoroutines();
-            gameObject.SetActive(true);
-            return StartCoroutine(DoFadeOut(length, onFinish));
-        }
-
-        IEnumerator DoFadeIn(float length = 0, Action onFinish = null)
-        {
-            float d = 0;
-            float t = 0;
-            float dur = length <= 0 ? duration : length;
-            while (d < 1)
+            var fade = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, destroyCancellationToken);
+            activeFade = fade;
+            try
             {
-                d += Time.deltaTime / dur;
-                t = fadeCurve.Evaluate(d);
-                canvasGroup.alpha = t;
-                yield return null;
+                float fadeDuration = length > 0 ? length : duration;
+                await AnimateAlphaAsync(Group, fadeIn ? 0 : 1, fadeIn ? 1 : 0, fadeDuration, fade.Token, fadeCurve);
             }
+            finally
+            {
+                if (ReferenceEquals(activeFade, fade)) activeFade = null;
+                fade.Dispose();
+            }
+
             onFinish?.Invoke();
+            if (!fadeIn && activeFade == null)
+                gameObject.SetActive(false);
         }
 
-        IEnumerator DoFadeOut(float length = 0, Action onFinish = null)
+        internal static async UniTask AnimateAlphaAsync(CanvasGroup group, float from, float to, float seconds,
+            CancellationToken cancellationToken, AnimationCurve curve = null)
         {
-            float d = 0;
-            float t = 0;
-            float dur = length <= 0 ? duration : length;
-            while (d < 1)
+            cancellationToken.ThrowIfCancellationRequested();
+            group.alpha = from;
+            var tween = DOTween.To(() => group.alpha, value => group.alpha = value, to, seconds).SetEase(Ease.Linear);
+            if (curve != null) tween.SetEase(curve);
+            try
             {
-                d += Time.deltaTime / dur;
-                t = fadeCurve.Evaluate(d);
-                canvasGroup.alpha = 1 - t;
-                yield return null;
+                await UniTask.WaitUntil(() => !tween.IsActive(), cancellationToken: cancellationToken);
             }
-            onFinish?.Invoke();
-            gameObject.SetActive(false);
+            finally
+            {
+                tween.Kill();
+            }
         }
+
+        private void OnDisable() => activeFade?.Cancel();
     }
 }

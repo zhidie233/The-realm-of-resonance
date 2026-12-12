@@ -1,4 +1,4 @@
-using System.Collections;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -19,16 +19,19 @@ namespace Resonance.UI
         public TextMeshProUGUI valueTextTMP;
 
         public float currentValue { get; set; } = 0;
+        private SettingsManager Manager => GetComponentInParent<SettingsManager>(true);
 
-        IEnumerator Start()
+        private void Start() => InitializeAsync().Forget();
+
+        private async UniTask InitializeAsync()
         {
-            while (!ProjectConfigRoot.isDataCached) yield return null;
+            await ProjectConfigRoot.LoadAsync(destroyCancellationToken);
             Load();
         }
 
         void Load()
         {
-            currentValue = (float)RuntimeServices.Settings.GetSettingOf(SettingKeyName);
+            currentValue = (float)Manager.Profile.GetSettingOf(SettingKeyName);
             slider.value = currentValue;
             ApplyCurrentValue();
         }
@@ -43,8 +46,8 @@ namespace Resonance.UI
 
         public void ApplySetting()
         {
-            //把修改后的设置值写入对应的设置组实例。
-            RuntimeServices.Settings.SetSettingOf(SettingKeyName, currentValue, SettingsManager.Instance.autoSaveSettings);
+            var manager = Manager;
+            manager.Profile.SetSettingOf(SettingKeyName, currentValue, manager.autoSaveSettings);
         }
 
         public void UpdateValue(float value)
@@ -55,7 +58,7 @@ namespace Resonance.UI
 
         public void SaveValue()
         {
-            RuntimeServices.Settings.SaveSettings();
+            Manager.Profile.SaveSettings();
         }
 
         public void Revert()

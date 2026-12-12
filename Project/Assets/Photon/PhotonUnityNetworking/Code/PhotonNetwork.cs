@@ -3181,8 +3181,12 @@ namespace Photon.Pun
             }
 
 
-            // try to load the resource / asset (ServerSettings a.k.a. PhotonServerSettings)
-            photonServerSettings = (ServerSettings)Resources.Load(PhotonNetwork.ServerSettingsFileName, typeof(ServerSettings));
+            #if UNITY_EDITOR
+            string serverSettingsAssetPath = FindPunAssetFolder() + "Editor/" + ServerSettingsFileName + ".asset";
+            photonServerSettings = AssetDatabase.LoadAssetAtPath<ServerSettings>(serverSettingsAssetPath);
+            #else
+            photonServerSettings = Resources.Load<ServerSettings>(ServerSettingsFileName);
+            #endif
             if (photonServerSettings != null)
             {
                 return;
@@ -3210,8 +3214,6 @@ namespace Photon.Pun
                 return;
             }
 
-            string punResourcesDirectory = PhotonNetwork.FindPunAssetFolder() + "Resources/";
-            string serverSettingsAssetPath = punResourcesDirectory + PhotonNetwork.ServerSettingsFileName + ".asset";
             string serverSettingsDirectory = Path.GetDirectoryName(serverSettingsAssetPath);
 
             if (!Directory.Exists(serverSettingsDirectory))

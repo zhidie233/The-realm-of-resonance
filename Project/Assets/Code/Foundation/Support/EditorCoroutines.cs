@@ -3,7 +3,6 @@ using System.Collections;
 using UnityEditor;
 namespace Resonance.Foundation
 {
-    /// 在编辑器的更新循环里跑一个协程迭代器。
     public static class EditorCoroutines
     {
         public static void StartBackgroundTask(IEnumerator task)

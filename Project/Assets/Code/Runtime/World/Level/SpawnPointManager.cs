@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using Resonance.Foundation;
 using Resonance.Core;
-using Resonance.Actors;
 namespace Resonance.World
 {
 
@@ -12,22 +11,50 @@ namespace Resonance.World
         [GameToggle] public bool drawSpawnPoints = true;
 
         [Header("References")]
-        public DeathCam killCameraInstance;
+        public Component killCameraInstance;
     #if UNITY_EDITOR
         public Mesh SpawnPointPlayerGizmo;
     #endif
 
-        private List<SpawnLocation> spawnPoints = new List<SpawnLocation>();
+        private readonly List<SpawnLocation> spawnPoints = new List<SpawnLocation>();
         private int currentSpawnpoint = -1;
+        private bool scanComplete;
 
-        public static void AddSpawnPoint(SpawnLocation point)
+        private void OnEnable()
         {
-            if (Instance == null) return;
-
-            if (Instance.spawnPoints.Contains(point)) return;
-            Instance.spawnPoints.Add(point);
+            EventBus.Subscribe<SpawnLocationChanged>(UpdateSpawnPoint);
+            RegisterScenePoints();
         }
-        /// 从场景中该队伍的某个出生点获取实例化玩家的位置和旋转
+
+        private void Start() => RegisterScenePoints();
+
+        private void RegisterScenePoints()
+        {
+            if (scanComplete || !gameObject.scene.isLoaded) return;
+            foreach (var root in gameObject.scene.GetRootGameObjects())
+            {
+                foreach (var point in root.GetComponentsInChildren<SpawnLocation>())
+                    UpdateSpawnPoint(new SpawnLocationChanged(point, point.isActiveAndEnabled));
+            }
+            scanComplete = true;
+        }
+
+        private void OnDisable()
+        {
+            EventBus.Unsubscribe<SpawnLocationChanged>(UpdateSpawnPoint);
+            spawnPoints.Clear();
+            currentSpawnpoint = -1;
+            scanComplete = false;
+        }
+
+        private void UpdateSpawnPoint(SpawnLocationChanged change)
+        {
+            if (change.Point.gameObject.scene != gameObject.scene) return;
+            if (!change.Available)
+                spawnPoints.Remove(change.Point);
+            else if (!spawnPoints.Contains(change.Point))
+                spawnPoints.Add(change.Point);
+        }
         public void GetPlayerSpawnPosition(Team team, out Vector3 position, out Quaternion rotation)
         {
             var point = GetSpawnPointForTeam(team);
@@ -41,28 +68,9 @@ namespace Resonance.World
 
             point.GetSpawnPosition(out position, out rotation);
         }
-        /// 按默认选择模式从所有已注册出生点中获取一个出生点。
         public SpawnLocation GetSpawnPointForTeam(Team team) => GetSpawnPointForTeam(team, spawnMode);
-        /// 按指定选择模式从所有已注册出生点中获取一个出生点。
         public SpawnLocation GetSpawnPointForTeam(Team team, SpawnMode m_spawnMode)
         {
-            if(spawnPoints.Count <= 0)
-            {
-                var all = FindObjectsOfType<SpawnLocation>();
-                if (all.Length > 0)
-                {
-                    for (int i = 0; i < all.Length; i++)
-                    {
-                        all[i].Initialize();
-                    }
-                }
-                else
-                {
-                    Debug.LogWarning("场景中没有出生点。");
-                    return null;
-                }
-            }
-
             switch(m_spawnMode)
             {
                 case SpawnMode.Random:
@@ -89,7 +97,6 @@ namespace Resonance.World
             currentSpawnpoint = (currentSpawnpoint + 1) % teamPoints.Count;
             return teamPoints[currentSpawnpoint];
         }
-        /// 获取指定队伍可用的所有出生点列表
         public List<SpawnLocation> GetListOfPointsForTeam(Team team)
         {
             if (team == Team.None) team = Team.All;
@@ -98,7 +105,6 @@ namespace Resonance.World
             if (teamPoints.Count <= 0)
             {
                 Debug.LogWarning("该阵营没有出生点：" + team.GetTeamName());
-                return null;
             }
             return teamPoints;
         }

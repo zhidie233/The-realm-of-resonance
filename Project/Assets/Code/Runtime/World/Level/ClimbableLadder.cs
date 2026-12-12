@@ -1,11 +1,10 @@
 using UnityEngine;
 #if UNITY_EDITOR
 using UnityEditor;
+#endif
 using Resonance.Foundation;
-using Resonance.Actors;
 namespace Resonance.World
 {
-    #endif
 
     public class ClimbableLadder : MonoBehaviour
     {
@@ -42,47 +41,23 @@ namespace Resonance.World
 
         private float LastTime = 0;
         private Vector3 topLimit, bottomLimit;
-        private PlayerRig activePlayer;
         const float BOUND_OFFSET = 0.1f;
 
-        public void SetUpBounds(PlayerRig player)
+        public void SetUpBounds(float playerHeight)
         {
-            activePlayer = player;
-
             Vector3 offset = GetClimbingOffset();
             offset.y = 0;
             bottomLimit = BottomCollider.transform.position + offset;
-            float relativeDis = MathHelpers.Distance(bottomLimit, TopCollider.transform.position) - (player.characterController.height * 0.5f);
+            float relativeDis = MathHelpers.Distance(bottomLimit, TopCollider.transform.position) - playerHeight * 0.5f;
             topLimit = bottomLimit + transform.forward * relativeDis;
 
             Status = LadderStatus.Attaching;
-
-            if (hideWeapons)
-            {
-                player.gunManager.BlockWeaponTable();
-            }
         }
 
-        public void WatchLimits()
+        public void WatchLimits(Vector3 playerPosition)
         {
-            if (activePlayer == null || Status != LadderStatus.Climbing) return;
-
-            Vector3 playerPos = activePlayer.LocalPosition;
-
-            if(playerPos.y > topLimit.y)
-            {
-                DetachPlayer();
-            }
-
-            if(playerPos.y < bottomLimit.y)
-            {
-                DetachPlayer();
-            }
-        }
-
-        private void DetachPlayer()
-        {
-            Status = LadderStatus.Detaching;
+            if (Status == LadderStatus.Climbing && (playerPosition.y > topLimit.y || playerPosition.y < bottomLimit.y))
+                Status = LadderStatus.Detaching;
         }
 
         public Vector3 GetAttachPosition(Collider trigger, float playerHeight)
@@ -91,7 +66,6 @@ namespace Resonance.World
             float offset = BOUND_OFFSET;
             if (IsTopTrigger(trigger))
             {
-                // 沿用底部碰撞体的偏移，再加上顶部碰撞体的 y 位置
                 float relativeDis = MathHelpers.Distance(basePos, TopCollider.transform.position) - (playerHeight * 0.75f);
                 basePos = basePos + transform.forward * relativeDis;
                 offset = -0.55f;
@@ -124,11 +98,6 @@ namespace Resonance.World
             LastTime = Time.time;
             Status = LadderStatus.None;
             Exiting = false;
-            if (activePlayer != null)
-            {
-                if (hideWeapons) { activePlayer.gunManager.ReleaseWeapons(false); }
-            }
-            activePlayer = null;
         }
 
         private Vector3 GetClimbingOffset() => transform.InverseTransformDirection(climbOffset);

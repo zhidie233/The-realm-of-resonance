@@ -1,9 +1,9 @@
 using UnityEngine;
-using Resonance.Multiplayer;
-using Resonance.World;
+using Resonance.Actors;
+using Resonance.Foundation;
+
 namespace Resonance.UI
 {
-
     public class ClampIcon : MonoBehaviour
     {
         public bool isStatic = true;
@@ -14,68 +14,30 @@ namespace Resonance.UI
         public float timeToLive = 10;
         public Color m_Color = Color.white;
 
-        private Transform ThisTransform;
-        Vector3 viewportPoint;
-        Vector2 drawPosition;
-        float clampBorder = 12;
-        bool visible = true;
-
-        private void Awake()
-        {
-            ThisTransform = transform;
-            visible = IsVisible(ThisTransform.position + Offset);
-        }
+        private const float ClampBorder = 12f;
 
         private void OnEnable()
         {
-            ThisTransform = transform;
             if (isPooled) Invoke(nameof(Disable), timeToLive);
         }
 
-        void OnGUI()
+        private void OnGUI()
         {
-            if (isStatic)
-            {
-                if (!LobbyMenu.Instance.isCursorLocked)
-                    return;
-            }
-            if (GameController.Instance.CameraRendered == null)
-                return;
+            if (isStatic && !GameCursor.IsLocked) return;
+            var camera = CameraOwnerTag.Resolve(gameObject.scene);
+            if (camera == null) return;
 
-            Vector3 position = ThisTransform.position + Offset;
-            if (Time.frameCount % 30 == 0)
-            {
-                visible = IsVisible(position);
-            }
+            var viewport = camera.WorldToViewportPoint(transform.position + Offset);
+            if (viewport.z <= 0f) return;
 
-            if (!visible) return;
-
-            //计算图标应绘制位置的 2D 坐标
-            viewportPoint = GameController.Instance.CameraRendered.WorldToViewportPoint(position);
-
-            //viewportPoint 坐标范围是 0 到 1，这里需要转换到屏幕空间
-            drawPosition = new Vector2(viewportPoint.x * Screen.width, Screen.height * (1 - viewportPoint.y));
-
-            //把位置限制在屏幕边缘，防止图标绘制到屏幕外
-            drawPosition.x = Mathf.Clamp(drawPosition.x, clampBorder, Screen.width - clampBorder);
-            drawPosition.y = Mathf.Clamp(drawPosition.y, clampBorder, Screen.height - clampBorder);
-
+            float x = Mathf.Clamp(viewport.x * Screen.width, ClampBorder, Screen.width - ClampBorder);
+            float y = Mathf.Clamp(Screen.height * (1f - viewport.y), ClampBorder, Screen.height - ClampBorder);
+            var previousColor = GUI.color;
             GUI.color = m_Color;
-            GUI.DrawTexture(new Rect(drawPosition.x - size * 0.5f, drawPosition.y - size * 0.5f, size, size), Icon);
-            GUI.color = Color.white;
+            GUI.DrawTexture(new Rect(x - size * 0.5f, y - size * 0.5f, size, size), Icon);
+            GUI.color = previousColor;
         }
 
-        private bool IsVisible(Vector3 fromPos)
-        {
-            if (GameController.Instance.CameraRendered == null) return false;
-
-            Plane plane = new Plane(GameController.Instance.CameraRendered.transform.forward, GameController.Instance.CameraRendered.transform.position);
-            return plane.GetSide(fromPos);
-        }
-
-        void Disable()
-        {
-            gameObject.SetActive(false);
-        }
+        private void Disable() => gameObject.SetActive(false);
     }
 }

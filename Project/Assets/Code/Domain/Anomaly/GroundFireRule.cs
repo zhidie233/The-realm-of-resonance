@@ -23,9 +23,6 @@ namespace Resonance.Domain.Anomaly
         }
     }
 
-    /// <summary>
-    /// Pure C# evaluation rule for ground fire activation and vertical scale.
-    /// </summary>
     public static class GroundFireRule
     {
         public static GroundFireDecision Evaluate(

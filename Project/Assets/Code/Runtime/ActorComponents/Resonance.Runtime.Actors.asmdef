@@ -1,0 +1,11 @@
+{
+  "name": "Resonance.Runtime.Actors",
+  "rootNamespace": "Resonance.Actors",
+  "references": [
+    "Resonance.Foundation",
+    "Resonance.Domain",
+    "VContainer",
+    "UniTask"
+  ]
+}
+

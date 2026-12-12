@@ -2,58 +2,57 @@ using System.Collections.Generic;
 
 namespace Resonance.Domain.Anomaly
 {
-    /// <summary>
-    /// Pure C# resonance value state and rule magnification engine.
-    /// </summary>
+    public readonly struct ResonanceRule
+    {
+        public ResonanceTrigger Trigger { get; }
+        public float Magnification { get; }
+        public bool AuthorityOnly { get; }
+
+        public ResonanceRule(ResonanceTrigger trigger, float magnification, bool authorityOnly)
+        {
+            Trigger = trigger;
+            Magnification = magnification;
+            AuthorityOnly = authorityOnly;
+        }
+    }
+
     public sealed class ResonanceRuleEngine
     {
-        private readonly Dictionary<string, float> _rules = new Dictionary<string, float>();
+        private readonly Dictionary<ResonanceTrigger, ResonanceRule> rules =
+            new Dictionary<ResonanceTrigger, ResonanceRule>();
 
         public float CurrentValue { get; private set; }
         public bool IsEnabled { get; set; } = true;
 
-        public void LoadRules(IEnumerable<KeyValuePair<string, float>> rules)
+        public void LoadRules(IEnumerable<ResonanceRule> entries)
         {
-            _rules.Clear();
-            if (rules == null) return;
+            rules.Clear();
+            if (entries == null) return;
 
-            foreach (var entry in rules)
+            foreach (var entry in entries)
             {
-                if (string.IsNullOrEmpty(entry.Key)) continue;
-                if (!_rules.ContainsKey(entry.Key))
-                {
-                    _rules.Add(entry.Key, entry.Value);
-                }
+                if (entry.Trigger != ResonanceTrigger.None && !rules.ContainsKey(entry.Trigger))
+                    rules.Add(entry.Trigger, entry);
             }
         }
 
-        public float GetMagnification(string key)
-        {
-            if (string.IsNullOrEmpty(key)) return 0f;
-            return _rules.TryGetValue(key, out float value) ? value : 0f;
-        }
+        public bool TryGetRule(ResonanceTrigger trigger, out ResonanceRule rule) =>
+            rules.TryGetValue(trigger, out rule);
 
-        public bool TryApplyChange(string key, float multiplier, out float newValue)
+        public bool TryApplyChange(ResonanceTrigger trigger, float multiplier, out float newValue)
         {
-            if (!IsEnabled)
+            if (IsEnabled && TryGetRule(trigger, out var rule))
             {
+                CurrentValue += rule.Magnification * multiplier;
                 newValue = CurrentValue;
-                return false;
+                return true;
             }
 
-            CurrentValue += GetMagnification(key) * multiplier;
             newValue = CurrentValue;
-            return true;
+            return false;
         }
 
-        public void SetValue(float value)
-        {
-            CurrentValue = value;
-        }
-
-        public void Reset(float baseline = 0f)
-        {
-            CurrentValue = baseline;
-        }
+        public void SetValue(float value) => CurrentValue = value;
+        public void Reset(float baseline = 0f) => CurrentValue = baseline;
     }
 }

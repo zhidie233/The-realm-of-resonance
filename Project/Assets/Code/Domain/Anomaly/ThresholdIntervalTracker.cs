@@ -2,9 +2,6 @@ using System;
 
 namespace Resonance.Domain.Anomaly
 {
-    /// <summary>
-    /// Tracks positive integer interval crossings without re-triggering already passed milestones.
-    /// </summary>
     public sealed class ThresholdIntervalTracker
     {
         public int LastTriggeredMultiple { get; private set; } = -1;

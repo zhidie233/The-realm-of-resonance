@@ -1,0 +1,60 @@
+.config-center {
+    flex-grow: 1;
+    min-height: 0;
+}
+.config-center__toolbar {
+    min-height: 34px;
+    padding-left: 8px;
+    padding-right: 8px;
+}
+.config-center__toolbar Button {
+    min-height: 24px;
+    margin-right: 5px;
+}
+.config-center__spacer {
+    flex-grow: 1;
+}
+.config-center__body {
+    flex-grow: 1;
+    flex-direction: row;
+    min-height: 0;
+}
+.config-center__sidebar {
+    width: 175px;
+    flex-shrink: 0;
+    padding: 8px;
+    border-right-width: 1px;
+    border-right-color: rgba(110, 110, 110, 0.55);
+}
+.config-center__list {
+    flex-grow: 1;
+    margin-top: 8px;
+}
+.config-center__panel-button {
+    min-height: 28px;
+    -unity-text-align: middle-left;
+}
+.config-center__panel-button--active {
+    -unity-font-style: bold;
+}
+.config-center__main {
+    flex-grow: 1;
+    min-width: 0;
+    padding: 10px 14px;
+}
+.config-center__title {
+    font-size: 16px;
+    -unity-font-style: bold;
+    margin-bottom: 9px;
+}
+.config-center__content {
+    flex-grow: 1;
+}
+.config-center__inspector {
+    margin-bottom: 8px;
+}
+.config-center__issue {
+    min-height: 26px;
+    white-space: normal;
+    -unity-text-align: middle-left;
+}

@@ -720,7 +720,7 @@ namespace Photon.Pun
         // Pings PhotonServerSettings and makes it selected (show in Inspector)
         private static void HighlightSettings()
         {
-            ServerSettings serverSettings = (ServerSettings)Resources.Load(PhotonNetwork.ServerSettingsFileName, typeof(ServerSettings));
+            ServerSettings serverSettings = PhotonNetwork.PhotonServerSettings;
             Selection.objects = new UnityEngine.Object[] { serverSettings };
             EditorGUIUtility.PingObject(serverSettings);
         }

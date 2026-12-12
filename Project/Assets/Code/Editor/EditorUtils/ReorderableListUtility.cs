@@ -182,7 +182,6 @@ namespace Resonance.Editor
             public float? Width;
         }
 
-        /// 返回 SerializedProperty 的父级路径
         public static string ParentPath(this SerializedProperty prop)
         {
             int lastDot = prop.propertyPath.LastIndexOf('.');
@@ -191,15 +190,12 @@ namespace Resonance.Editor
 
             return prop.propertyPath.Substring(0, lastDot);
         }
-        /// 以另一个 SerializedProperty 的形式返回 SerializedProperty 的父级
         public static SerializedProperty GetParentProp(this SerializedProperty prop)
         {
             string parentPath = prop.ParentPath();
             return prop.serializedObject.FindProperty(parentPath);
         }
 
-        // 获取 SerializedProperty 所属实例的思路参考自 Unity 社区旧帖
-        /// 用反射获取 SerializedProperty 的实际数据实例
         public static object GetValue<T>(this SerializedProperty prop)
         {
             var path = prop.propertyPath.Replace(".Array.data[", "[");
@@ -240,7 +236,6 @@ namespace Resonance.Editor
                 return null;
             return field.FieldType;
         }
-        /// 用反射获取 SerializedProperty 父级的实际数据实例
         public static T GetParent<T>(this SerializedProperty prop)
         {
             var path = prop.propertyPath.Replace(".Array.data[", "[");
@@ -288,7 +283,6 @@ namespace Resonance.Editor
                 enm.MoveNext();
             return enm.Current;
         }
-        /// 用反射检查 SerializedProperty 是否带有给定特性
         public static bool HasAttribute<T>(this SerializedProperty prop)
         {
             object[] attributes = GetAttributes<T>(prop);
@@ -298,7 +292,6 @@ namespace Resonance.Editor
             }
             return false;
         }
-        /// 用反射获取 SerializedProperty 的特性
         public static object[] GetAttributes<T>(this SerializedProperty prop)
         {
             object obj = GetParent<object>(prop);

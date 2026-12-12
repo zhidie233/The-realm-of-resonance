@@ -14,3 +14,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   supplyInterval: 200
   supplyPackIDs: 0000000001000000
+  deliveryPrefab: {fileID: 1187361804682778, guid: 57c5e25308c593c4e88da8f6b8cf8f08, type: 3}
+  deliverySeconds: 12
+  packs:
+  - prefab:
+      m_AssetGUID: 841f9660846be714081f22e9114f29d5
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    health: 25
+    ammunition: 0
+    projectiles: 0
+    weaponId: 0
+  - prefab:
+      m_AssetGUID: 41db5472b1968c44a9745c5643193ca2
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_EditorAssetChanged: 0
+    health: 0
+    ammunition: 90
+    projectiles: 2
+    weaponId: -1

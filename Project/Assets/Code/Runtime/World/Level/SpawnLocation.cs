@@ -3,16 +3,26 @@ using Resonance.Foundation;
 using Resonance.Core;
 namespace Resonance.World
 {
-    /// 默认出生点实现
+    internal readonly struct SpawnLocationChanged
+    {
+        internal SpawnLocationChanged(SpawnLocation point, bool available)
+        {
+            Point = point;
+            Available = available;
+        }
+
+        internal SpawnLocation Point { get; }
+        internal bool Available { get; }
+    }
+
     public class SpawnLocation : MonoBehaviour
     {
         public Team team = Team.All;
 
         public static implicit operator Transform(SpawnLocation d) => d.transform;
-        /// 注册此出生点
         public virtual void Initialize()
         {
-            SpawnPointManager.AddSpawnPoint(this);
+            EventBus.Publish(new SpawnLocationChanged(this, true));
         }
 
         [System.Serializable]
@@ -34,16 +44,14 @@ namespace Resonance.World
 
         void OnEnable()
         {
-            // 确保把此出生点加入可用点列表
-            // 否则你的出生点永远不会被使用。
             Initialize();
         }
-        /// 返回符合此出生点设置的出生位置
+
+        private void OnDisable() => EventBus.Publish(new SpawnLocationChanged(this, false));
         public void GetSpawnPosition(out Vector3 position, out Quaternion Rotation)
         {
             GetSpawnPosition(SpawnSpace, out position, out Rotation);
         }
-        /// 返回带指定偏移的出生位置
         public void GetSpawnPosition(float radiusSpace, out Vector3 position, out Quaternion Rotation)
         {
             position = GetPositionInsideShape(radiusSpace);

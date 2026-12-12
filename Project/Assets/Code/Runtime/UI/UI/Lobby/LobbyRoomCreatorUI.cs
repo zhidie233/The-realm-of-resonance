@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Linq;
+using System.Collections.Generic;
 using TMPro;
 using Resonance.Foundation;
 using Resonance.Core;
@@ -24,24 +25,36 @@ namespace Resonance.UI
         public GameRoomPreview roomPreview;
 
         private GameModeSettings[] allModes;
+        private System.Func<LobbyRoomCreatorUI, MapInfo, int, GameRoomInfo> buildLegacyRoom;
+        private IReadOnlyList<MapInfo> legacyMaps;
+        private GameModeSettings[] legacyModes;
+        private int[] legacyPingLimits;
         private string defaultRoomName = "Server";
         private string[] endPoints = new string[]
         {
             "人","分钟"
         };
 
-        public void SetupSelectors()
+        internal void SetupSelectors(string roomPrefix,
+            System.Func<LobbyRoomCreatorUI, MapInfo, int, GameRoomInfo> buildRoom,
+            IReadOnlyList<MapInfo> maps, GameModeSettings[] modes, int[] pingLimits)
         {
-            defaultRoomName = $"{LobbyRoomCreator.Instance.defaultRoomPrefix} {Random.Range(10, 9999)}";
+            buildLegacyRoom = buildRoom;
+            legacyMaps = maps;
+            legacyModes = modes;
+            legacyPingLimits = pingLimits;
+            defaultRoomName = $"{roomPrefix} {Random.Range(10, 9999)}";
             roomInputField.text = defaultRoomName;
 
-            MapSettingsSelector.SetOptions(LobbyRoomCreator.Instance.MapList.Select(x => x.ShowName).ToArray());
+            MapSettingsSelector.SetOptions(legacyMaps.Select(x => x.ShowName).ToArray());
             var allModes = GetModesForCurrentMap();
             GameModeSelector.SetOptions(allModes.Select(x => x.ModeName).ToArray());
-            MaxPingSelector.SetOptions(MatchLobby.Instance.MaxPing.AsStringArray(" ms"));
+            MaxPingSelector.SetOptions(legacyPingLimits.AsStringArray(" ms"));
 
             SetupGameModeDependentsSelectors();
         }
+
+        internal GameRoomInfo BuildRoomInfo() => buildLegacyRoom(this, legacyMaps[Map], legacyPingLimits[MaxPing]);
 
         void SetupGameModeDependentsSelectors()
         {
@@ -70,7 +83,7 @@ namespace Resonance.UI
 
         public void OnChangeMap(int id)
         {
-            roomPreview?.Show(LobbyRoomCreator.Instance.BuildRoomInfo());
+            roomPreview?.Show(BuildRoomInfo());
             var allModes = GetModesForCurrentMap();
             GameModeSelector.SetOptions(allModes.Select(x => x.ModeName).ToArray());
             SetupGameModeDependentsSelectors();
@@ -78,8 +91,7 @@ namespace Resonance.UI
 
         private GameModeSettings[] GetModesForCurrentMap()
         {
-            var currentMap = LobbyRoomCreator.Instance.MapList[MapSettingsSelector.currentOption];
-            return currentMap.GetAllowedGameModes(MatchLobby.Instance.GameModes);
+            return legacyMaps[Map].GetAllowedGameModes(legacyModes);
         }
 
         public void OnChangeRoomPrivate(bool toPrivate) { if (!toPrivate) roomPasswordInputField.text = ""; }
@@ -107,21 +119,5 @@ namespace Resonance.UI
         public bool AutoAssignTeams => TeamSelectionSelector.CurrentSelectionAsBool();
         public RoundStyle GamePerRound => PerRoundSelector.CurrentSelectionAsBool() == true ? RoundStyle.Rounds : RoundStyle.OneMatch;
 
-        private static LobbyRoomCreatorUI _instance;
-        public static LobbyRoomCreatorUI Instance
-        {
-            get
-            {
-                if (_instance == null)
-                {
-                    _instance = FindObjectOfType<LobbyRoomCreatorUI>();
-                }
-                if (_instance == null && LobbyUI.Instance != null)
-                {
-                    _instance = LobbyUI.Instance.GetComponentInChildren<LobbyRoomCreatorUI>(true);
-                }
-                return _instance;
-            }set => _instance = value;
-        }
     }
 }

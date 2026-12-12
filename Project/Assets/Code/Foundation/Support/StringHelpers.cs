@@ -1,10 +1,13 @@
 using UnityEngine;
+using System.Linq;
 namespace Resonance.Foundation
 {
 
     public static class StringHelpers
     {
-        /// 获取时间格式的字符串
+        public static string[] AsStringArray(this int[] values, string suffix = "") =>
+            values.Select(value => value.ToString() + suffix).ToArray();
+
         public static string GetTimeFormat(float m, float s)
         {
             return string.Format("{0:00}:{1:00}", m, s);
@@ -15,7 +18,6 @@ namespace Resonance.Foundation
             int minutes = seconds > 60 ? seconds / 60 : 0;
             return string.Format("{0:00}:{1:00}", minutes, seconds);
         }
-        /// 把像 name 这样的变量名转成可显示的文本。
         public static string NicifyVariableName(string str)
         {
             if (string.IsNullOrEmpty(str)) return str;
@@ -37,7 +39,6 @@ namespace Resonance.Foundation
             }
             return result;
         }
-        /// 生成指定长度的随机字符串
         public static string GenerateKey(int length = 7)
         {
             string chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcdefghlmnopqrustowuvwxyz";

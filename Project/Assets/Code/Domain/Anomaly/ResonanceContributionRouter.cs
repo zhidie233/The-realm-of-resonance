@@ -1,74 +1,40 @@
 namespace Resonance.Domain.Anomaly
 {
-    public enum ResonanceObjectiveKind
+    public enum ResonanceTrigger
     {
-        FlagPickedUp = 0,
-        FlagCaptured = 1,
-        FlagRecovered = 2
+        None = 0,
+        Teammate = 1,
+        Enemy = 2,
+        Amplifier = 3,
+        Suppressor = 4,
+        Meteorite = 5,
+        FlagPickUp = 6,
+        FlagCapture = 7,
+        FlagRecover = 8,
     }
 
     public readonly struct ResonanceContribution
     {
-        public bool IsValid { get; }
-        public string Key { get; }
+        public ResonanceTrigger Trigger { get; }
         public float Multiplier { get; }
-        public bool AuthorityOnly { get; }
+        public bool IsValid => Trigger != ResonanceTrigger.None;
 
-        public ResonanceContribution(bool isValid, string key, float multiplier, bool authorityOnly)
+        public ResonanceContribution(ResonanceTrigger trigger, float multiplier)
         {
-            IsValid = isValid;
-            Key = key;
+            Trigger = trigger;
             Multiplier = multiplier;
-            AuthorityOnly = authorityOnly;
         }
     }
 
-    /// <summary>
-    /// Centralizes mapping from combat, objective, and facility events into resonance rule keys.
-    /// </summary>
     public static class ResonanceContributionRouter
     {
-        public const string EnemyHitKey = "Enemy";
-        public const string TeammateHitKey = "Teammate";
-        public const string FlagPickUpKey = "FlagPickUp";
-        public const string FlagCaptureKey = "FlagCapture";
-        public const string FlagRecoverKey = "FlagRecover";
-
         public static ResonanceContribution RouteCombatDamage(
-            int attackerTeamId,
-            int victimTeamId,
-            float damage,
-            bool isFreeForAll)
+            int attackerTeamId, int victimTeamId, float damage, bool isFreeForAll)
         {
             if (damage <= 0f) return default;
-
             bool isHostile = isFreeForAll || attackerTeamId != victimTeamId;
             return new ResonanceContribution(
-                true,
-                isHostile ? EnemyHitKey : TeammateHitKey,
-                damage,
-                false);
-        }
-
-        public static ResonanceContribution RouteObjective(ResonanceObjectiveKind kind)
-        {
-            switch (kind)
-            {
-                case ResonanceObjectiveKind.FlagPickedUp:
-                    return new ResonanceContribution(true, FlagPickUpKey, 1f, true);
-                case ResonanceObjectiveKind.FlagCaptured:
-                    return new ResonanceContribution(true, FlagCaptureKey, 1f, true);
-                case ResonanceObjectiveKind.FlagRecovered:
-                    return new ResonanceContribution(true, FlagRecoverKey, 1f, true);
-                default:
-                    return default;
-            }
-        }
-
-        public static ResonanceContribution RouteDirectImpulse(string key, float multiplier)
-        {
-            if (string.IsNullOrEmpty(key)) return default;
-            return new ResonanceContribution(true, key, multiplier, false);
+                isHostile ? ResonanceTrigger.Enemy : ResonanceTrigger.Teammate, damage);
         }
     }
 }
