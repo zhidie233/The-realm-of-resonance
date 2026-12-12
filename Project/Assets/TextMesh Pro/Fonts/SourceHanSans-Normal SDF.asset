@@ -4303,6 +4303,81 @@ MonoBehaviour:
     m_Scale: 1
     m_AtlasIndex: 0
     m_ClassDefinitionType: 0
+  - m_Index: 21445
+    m_Metrics:
+      m_Width: 82.71875
+      m_Height: 78.9375
+      m_HorizontalBearingX: 3.6875
+      m_HorizontalBearingY: 75.15625
+      m_HorizontalAdvance: 90
+    m_GlyphRect:
+      m_X: 619
+      m_Y: 1608
+      m_Width: 84
+      m_Height: 80
+    m_Scale: 1
+    m_AtlasIndex: 0
+    m_ClassDefinitionType: 0
+  - m_Index: 38695
+    m_Metrics:
+      m_Width: 80.1875
+      m_Height: 81.984375
+      m_HorizontalBearingX: 4.140625
+      m_HorizontalBearingY: 75.234375
+      m_HorizontalAdvance: 90
+    m_GlyphRect:
+      m_X: 627
+      m_Y: 1506
+      m_Width: 81
+      m_Height: 83
+    m_Scale: 1
+    m_AtlasIndex: 0
+    m_ClassDefinitionType: 0
+  - m_Index: 26384
+    m_Metrics:
+      m_Width: 83.890625
+      m_Height: 81.984375
+      m_HorizontalBearingX: 3.234375
+      m_HorizontalBearingY: 75.234375
+      m_HorizontalAdvance: 90
+    m_GlyphRect:
+      m_X: 678
+      m_Y: 1808
+      m_Width: 85
+      m_Height: 83
+    m_Scale: 1
+    m_AtlasIndex: 0
+    m_ClassDefinitionType: 0
+  - m_Index: 39300
+    m_Metrics:
+      m_Width: 83.96875
+      m_Height: 82.09375
+      m_HorizontalBearingX: 2.875
+      m_HorizontalBearingY: 75.15625
+      m_HorizontalAdvance: 90
+    m_GlyphRect:
+      m_X: 629
+      m_Y: 1390
+      m_Width: 85
+      m_Height: 83
+    m_Scale: 1
+    m_AtlasIndex: 0
+    m_ClassDefinitionType: 0
+  - m_Index: 1391
+    m_Metrics:
+      m_Width: 27.09375
+      m_Height: 27.09375
+      m_HorizontalBearingX: 3.953125
+      m_HorizontalBearingY: 21.875
+      m_HorizontalAdvance: 90
+    m_GlyphRect:
+      m_X: 604
+      m_Y: 719
+      m_Width: 29
+      m_Height: 28
+    m_Scale: 1
+    m_AtlasIndex: 0
+    m_ClassDefinitionType: 0
   m_CharacterTable:
   - m_ElementType: 1
     m_Unicode: 32
@@ -5444,6 +5519,26 @@ MonoBehaviour:
     m_Unicode: 41
     m_GlyphIndex: 10
     m_Scale: 1
+  - m_ElementType: 1
+    m_Unicode: 26597
+    m_GlyphIndex: 21445
+    m_Scale: 1
+  - m_ElementType: 1
+    m_Unicode: 35810
+    m_GlyphIndex: 38695
+    m_Scale: 1
+  - m_ElementType: 1
+    m_Unicode: 29366
+    m_GlyphIndex: 26384
+    m_Scale: 1
+  - m_ElementType: 1
+    m_Unicode: 36229
+    m_GlyphIndex: 39300
+    m_Scale: 1
+  - m_ElementType: 1
+    m_Unicode: 12290
+    m_GlyphIndex: 1391
+    m_Scale: 1
   m_AtlasTextures:
   - {fileID: 8490077772629164157}
   m_AtlasTextureIndex: 0
@@ -6582,6 +6677,26 @@ MonoBehaviour:
     m_Y: 1909
     m_Width: 38
     m_Height: 111
+  - m_X: 609
+    m_Y: 1598
+    m_Width: 103
+    m_Height: 99
+  - m_X: 617
+    m_Y: 1496
+    m_Width: 100
+    m_Height: 102
+  - m_X: 668
+    m_Y: 1798
+    m_Width: 104
+    m_Height: 102
+  - m_X: 619
+    m_Y: 1380
+    m_Width: 104
+    m_Height: 102
+  - m_X: 594
+    m_Y: 709
+    m_Width: 48
+    m_Height: 47
   m_FreeGlyphRects:
   - m_X: 31
     m_Y: 0
@@ -6875,10 +6990,6 @@ MonoBehaviour:
     m_Y: 861
     m_Width: 37
     m_Height: 6
-  - m_X: 594
-    m_Y: 709
-    m_Width: 86
-    m_Height: 49
   - m_X: 614
     m_Y: 500
     m_Width: 77
@@ -6967,10 +7078,6 @@ MonoBehaviour:
     m_Y: 1063
     m_Width: 3385
     m_Height: 8
-  - m_X: 719
-    m_Y: 1063
-    m_Width: 3376
-    m_Height: 3032
   - m_X: 680
     m_Y: 810
     m_Width: 33
@@ -7091,10 +7198,6 @@ MonoBehaviour:
     m_Y: 1295
     m_Width: 1
     m_Height: 1
-  - m_X: 606
-    m_Y: 1380
-    m_Width: 3489
-    m_Height: 14
   - m_X: 103
     m_Y: 2376
     m_Width: 2
@@ -7166,10 +7269,6 @@ MonoBehaviour:
   - m_X: 514
     m_Y: 1496
     m_Width: 1
-    m_Height: 3
-  - m_X: 515
-    m_Y: 1598
-    m_Width: 3580
     m_Height: 3
   - m_X: 101
     m_Y: 3750
@@ -7451,14 +7550,6 @@ MonoBehaviour:
     m_Y: 3725
     m_Width: 1
     m_Height: 14
-  - m_X: 709
-    m_Y: 1173
-    m_Width: 3386
-    m_Height: 982
-  - m_X: 718
-    m_Y: 1173
-    m_Width: 3377
-    m_Height: 2922
   - m_X: 682
     m_Y: 2242
     m_Width: 3413
@@ -7535,26 +7626,6 @@ MonoBehaviour:
     m_Y: 1697
     m_Width: 93
     m_Height: 66
-  - m_X: 619
-    m_Y: 1380
-    m_Width: 3476
-    m_Height: 317
-  - m_X: 609
-    m_Y: 1598
-    m_Width: 3486
-    m_Height: 99
-  - m_X: 617
-    m_Y: 1496
-    m_Width: 3478
-    m_Height: 201
-  - m_X: 674
-    m_Y: 1295
-    m_Width: 3421
-    m_Height: 402
-  - m_X: 704
-    m_Y: 1295
-    m_Width: 3391
-    m_Height: 860
   - m_X: 603
     m_Y: 1798
     m_Width: 27
@@ -7571,14 +7642,70 @@ MonoBehaviour:
     m_Y: 2020
     m_Width: 3437
     m_Height: 135
+  - m_X: 515
+    m_Y: 1598
+    m_Width: 94
+    m_Height: 3
+  - m_X: 772
+    m_Y: 1063
+    m_Width: 3323
+    m_Height: 3032
+  - m_X: 718
+    m_Y: 1900
+    m_Width: 3377
+    m_Height: 2195
   - m_X: 668
-    m_Y: 1798
+    m_Y: 1900
     m_Width: 3427
-    m_Height: 111
+    m_Height: 9
   - m_X: 677
-    m_Y: 1798
+    m_Y: 1900
     m_Width: 3418
-    m_Height: 357
+    m_Height: 255
+  - m_X: 704
+    m_Y: 1697
+    m_Width: 3391
+    m_Height: 101
+  - m_X: 712
+    m_Y: 1598
+    m_Width: 3383
+    m_Height: 200
+  - m_X: 606
+    m_Y: 1380
+    m_Width: 13
+    m_Height: 14
+  - m_X: 709
+    m_Y: 1173
+    m_Width: 3386
+    m_Height: 207
+  - m_X: 619
+    m_Y: 1482
+    m_Width: 3476
+    m_Height: 14
+  - m_X: 674
+    m_Y: 1295
+    m_Width: 3421
+    m_Height: 85
+  - m_X: 719
+    m_Y: 1063
+    m_Width: 3376
+    m_Height: 317
+  - m_X: 723
+    m_Y: 1063
+    m_Width: 3372
+    m_Height: 735
+  - m_X: 717
+    m_Y: 1482
+    m_Width: 3378
+    m_Height: 316
+  - m_X: 594
+    m_Y: 756
+    m_Width: 86
+    m_Height: 2
+  - m_X: 642
+    m_Y: 709
+    m_Width: 38
+    m_Height: 49
   m_fontInfo:
     Name: 
     PointSize: 0
