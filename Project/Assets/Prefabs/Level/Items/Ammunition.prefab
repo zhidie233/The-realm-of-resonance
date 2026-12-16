@@ -12,7 +12,6 @@ GameObject:
   - component: {fileID: 6851306170268408292}
   - component: {fileID: 6851306170269506340}
   - component: {fileID: 6851306170271400770}
-  - component: {fileID: 6851306170271400769}
   - component: {fileID: -7017246844288044232}
   m_Layer: 2
   m_Name: Ammunition
@@ -107,28 +106,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.3, y: 0.27897242, z: 0.3}
   m_Center: {x: 0.0059645553, y: 0.14042692, z: -0.00036852752}
---- !u!114 &6851306170271400769
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6851306170271499748}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 992a79c9021d6df42a67bb3ea624e65e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  itemAuthority: 0
-  isSceneItem: 0
-  isInitialized: 0
-  m_itemName: 
-  isGlobal: 1
-  autoRespawn: 0
-  ForGun: 0
-  Bullets: 90
-  Projectiles: 2
-  PickSound: {fileID: 8300000, guid: bb6d16be40c037c458f1246183a22439, type: 3}
 --- !u!54 &-7017246844288044232
 Rigidbody:
   m_ObjectHideFlags: 0

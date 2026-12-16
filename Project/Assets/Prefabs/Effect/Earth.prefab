@@ -149,15 +149,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c9ac39986430f094ca7be5460bb36550, type: 3}
       insertIndex: -1
       addedObject: {fileID: 9122398273833514682}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c9ac39986430f094ca7be5460bb36550, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2517583508836016067}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c9ac39986430f094ca7be5460bb36550, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 4064750955517595197}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c9ac39986430f094ca7be5460bb36550, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1389919315816435018}
   m_SourcePrefab: {fileID: 100100000, guid: c9ac39986430f094ca7be5460bb36550, type: 3}
 --- !u!4 &7079123019419643075 stripped
 Transform:
@@ -217,51 +208,3 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 126
   m_CollisionDetection: 0
---- !u!114 &2517583508836016067
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7599200181568681593}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7ca8a267154347b4fae780fae55070cc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  explosionRadius: 10
---- !u!114 &4064750955517595197
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7599200181568681593}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3322217126d58c446beaae6114aafd66, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  trigger: 5
---- !u!114 &1389919315816435018
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7599200181568681593}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aa584fbee541324448dd18d8409c7a41, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ObservedComponentsFoldoutOpen: 1
-  Group: 0
-  prefixField: -1
-  Synchronization: 3
-  OwnershipTransfer: 0
-  observableSearch: 2
-  ObservedComponents: []
-  sceneViewId: 0
-  InstantiationId: 0
-  isRuntimeInstantiated: 0

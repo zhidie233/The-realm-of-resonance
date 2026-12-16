@@ -43544,7 +43544,6 @@ MonoBehaviour:
     Window: {fileID: 5384857286478677442}
   FadeAlpha: {fileID: 7478008077423383245}
   PhotonStatisticsUI: {fileID: 6846020796141626177}
-  PhotonGamePrefab: {fileID: 0}
   EnterPasswordUI: {fileID: 4702306537740962378}
   SeekingMatchUI: {fileID: 7189718040295981050}
   PlayerNameText: {fileID: 564727582257442016}
@@ -48058,7 +48057,7 @@ MonoBehaviour:
   TeamColorImg: {fileID: 1975827068853950187}
   ReadyUI: {fileID: 8331159798819070473}
   KickButton: {fileID: 5216956846088011663}
-  MasterClientUI: {fileID: 6219154118208545582}
+  HostUI: {fileID: 6219154118208545582}
 --- !u!1 &5705851282883820640
 GameObject:
   m_ObjectHideFlags: 0

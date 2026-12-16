@@ -68,7 +68,7 @@ MonoBehaviour:
   m_text: Player Name Here [CLAN NAME]
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
-  m_sharedMaterial: {fileID: -2996529710204131526, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
+  m_sharedMaterial: {fileID: 1233260259727158700, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -255,7 +255,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 114433751080361780}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: 
         m_MethodName: KickThis
         m_Mode: 1
@@ -562,7 +562,6 @@ GameObject:
   - component: {fileID: 224967054631942078}
   - component: {fileID: 222737117756581208}
   - component: {fileID: 114238833247020674}
-  - component: {fileID: 114433751080361780}
   m_Layer: 5
   m_Name: ReadyPlayer
   m_TagString: Untagged
@@ -634,24 +633,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &114433751080361780
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1789915819525554}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4167d5393f1fa6b46be0f4590251a237, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  NameText: {fileID: 8193765469292697453}
-  LevelImg: {fileID: 114319154451105486}
-  TeamColorImg: {fileID: 114236539892742604}
-  ReadyUI: {fileID: 1843839395525476}
-  KickButton: {fileID: 1442079876502252}
-  MasterClientUI: {fileID: 1947153706839818}
 --- !u!1 &1843839395525476
 GameObject:
   m_ObjectHideFlags: 0
@@ -736,7 +717,7 @@ MonoBehaviour:
   m_text: READY!
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
-  m_sharedMaterial: {fileID: -2996529710204131526, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
+  m_sharedMaterial: {fileID: 1233260259727158700, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

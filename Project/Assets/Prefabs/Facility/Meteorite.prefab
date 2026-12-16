@@ -14,7 +14,6 @@ GameObject:
   - component: {fileID: 1487635392941697968}
   - component: {fileID: 2631543402799645416}
   - component: {fileID: 2319723928353724793}
-  - component: {fileID: 7666453225630518719}
   m_Layer: 0
   m_Name: Meteorite
   m_TagString: Untagged
@@ -248,18 +247,3 @@ TrailRenderer:
   m_Autodestruct: 0
   m_Emitting: 1
   m_ApplyActiveColorSpace: 0
---- !u!114 &7666453225630518719
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1338248142525780293}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9ca85a23a271b4a42be33513ce6349d7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  explosionPrefab: {fileID: 1577321590075106, guid: 3c0fb8b353537b9469c5fef13421be3d, type: 3}
-  Pooled: 0
-  trailRenderer: {fileID: 2319723928353724793}

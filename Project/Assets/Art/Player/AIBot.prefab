@@ -5197,7 +5197,6 @@ GameObject:
   - component: {fileID: 136690164993933062}
   - component: {fileID: 54169272523161626}
   - component: {fileID: 144136930489618752}
-  - component: {fileID: 6872523771983964946}
   m_Layer: 9
   m_Name: LLegCalf
   m_TagString: HitZone
@@ -5317,23 +5316,6 @@ CharacterJoint:
   m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
---- !u!114 &6872523771983964946
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1087898334529792}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 41d43f426ef246c4fa997eb8ee9b845e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  hitBoxInfo:
-    Bone: 3
-    DamageMultiplier: 1
-    collider: {fileID: 136690164993933062}
-  hitBoxManager: {fileID: 6045393523460941644}
 --- !u!1 &1098969622237502
 GameObject:
   m_ObjectHideFlags: 0
@@ -5377,7 +5359,6 @@ GameObject:
   - component: {fileID: 135613430579670210}
   - component: {fileID: 54937223201362428}
   - component: {fileID: 144302163424563338}
-  - component: {fileID: 5246631458591753543}
   m_Layer: 9
   m_Name: NeckHead
   m_TagString: HitZone
@@ -5500,23 +5481,6 @@ CharacterJoint:
   m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
---- !u!114 &5246631458591753543
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1102912100053878}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 41d43f426ef246c4fa997eb8ee9b845e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  hitBoxInfo:
-    Bone: 10
-    DamageMultiplier: 5
-    collider: {fileID: 135613430579670210}
-  hitBoxManager: {fileID: 6045393523460941644}
 --- !u!1 &1135404570875056
 GameObject:
   m_ObjectHideFlags: 0
@@ -10642,7 +10606,7 @@ MonoBehaviour:
     Bone: 16
     DamageMultiplier: 1
     collider: {fileID: 136043445158636222}
-  hitBoxManager: {fileID: 6045393523460941644}
+  hitBoxManager: {fileID: 0}
 --- !u!1 &1240565675140178
 GameObject:
   m_ObjectHideFlags: 0
@@ -10835,7 +10799,6 @@ GameObject:
   - component: {fileID: 136850227459669562}
   - component: {fileID: 54033679375957072}
   - component: {fileID: 144171650376766714}
-  - component: {fileID: 4697256128730001920}
   m_Layer: 9
   m_Name: RLegCalf
   m_TagString: HitZone
@@ -10955,23 +10918,6 @@ CharacterJoint:
   m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
---- !u!114 &4697256128730001920
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1272843408413698}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 41d43f426ef246c4fa997eb8ee9b845e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  hitBoxInfo:
-    Bone: 4
-    DamageMultiplier: 1
-    collider: {fileID: 136850227459669562}
-  hitBoxManager: {fileID: 6045393523460941644}
 --- !u!1 &1282770411255208
 GameObject:
   m_ObjectHideFlags: 0
@@ -11174,7 +11120,6 @@ GameObject:
   m_Component:
   - component: {fileID: 4361631396707878}
   - component: {fileID: 95560668441903830}
-  - component: {fileID: 114535024913213766}
   m_Layer: 9
   m_Name: AIBot
   m_TagString: AI
@@ -11220,33 +11165,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &114535024913213766
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1328468494476062}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 287f3c54574e4f84aab01ddae52c6b51, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Weight: 0.7
-  Body: 0.318
-  Head: 1
-  mRigidBody:
-  - {fileID: 54762515150611228}
-  - {fileID: 54897755572179618}
-  - {fileID: 54169272523161626}
-  - {fileID: 54574388681356208}
-  - {fileID: 54033679375957072}
-  - {fileID: 54399037466747796}
-  - {fileID: 54361649049671722}
-  - {fileID: 54520000195378452}
-  - {fileID: 54937223201362428}
-  - {fileID: 54668483410516540}
-  - {fileID: 54852057987408488}
 --- !u!1 &1331977077638740
 GameObject:
   m_ObjectHideFlags: 0
@@ -12140,7 +12058,6 @@ GameObject:
   m_Component:
   - component: {fileID: 4425034342277162}
   - component: {fileID: 82295986937653204}
-  - component: {fileID: 2436584532745984650}
   m_Layer: 9
   m_Name: Footstep
   m_TagString: Untagged
@@ -12268,28 +12185,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 0
---- !u!114 &2436584532745984650
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1559394722378678}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: df9cfa11ee7fc974db6c2bc7e95a7d03, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  footStepsLibrary: {fileID: 11400000, guid: c2038a0a5e023914db2c64e488dccef7, type: 2}
-  surfaceLayers:
-    serializedVersion: 2
-    m_Bits: 17
-  stepsVolume: 0.5
-  stealthModeVolumeMultiplier: 0.1
-  walkSpeed: 3
-  walkStepRate: 0.44
-  runStepRate: 0.34
-  crouchStepRate: 0.54
 --- !u!1 &1561603639512782
 GameObject:
   m_ObjectHideFlags: 0
@@ -12397,7 +12292,6 @@ GameObject:
   - component: {fileID: 136579389453646700}
   - component: {fileID: 54361649049671722}
   - component: {fileID: 144166595702582394}
-  - component: {fileID: 8909782060458565781}
   m_Layer: 9
   m_Name: LArmUpper1
   m_TagString: HitZone
@@ -12517,23 +12411,6 @@ CharacterJoint:
   m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
---- !u!114 &8909782060458565781
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1572116226342638}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 41d43f426ef246c4fa997eb8ee9b845e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  hitBoxInfo:
-    Bone: 13
-    DamageMultiplier: 1
-    collider: {fileID: 136579389453646700}
-  hitBoxManager: {fileID: 6045393523460941644}
 --- !u!1 &1572745369168770
 GameObject:
   m_ObjectHideFlags: 0
@@ -17774,7 +17651,6 @@ GameObject:
   - component: {fileID: 136985179036006830}
   - component: {fileID: 54668483410516540}
   - component: {fileID: 144651951953381634}
-  - component: {fileID: 511365921051272014}
   m_Layer: 9
   m_Name: RArmUpper1
   m_TagString: HitZone
@@ -17894,23 +17770,6 @@ CharacterJoint:
   m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
---- !u!114 &511365921051272014
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1730952919715938}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 41d43f426ef246c4fa997eb8ee9b845e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  hitBoxInfo:
-    Bone: 14
-    DamageMultiplier: 1
-    collider: {fileID: 136985179036006830}
-  hitBoxManager: {fileID: 6045393523460941644}
 --- !u!1 &1731635812924070
 GameObject:
   m_ObjectHideFlags: 0
@@ -18436,7 +18295,7 @@ MonoBehaviour:
     Bone: 15
     DamageMultiplier: 1
     collider: {fileID: 136641810871962638}
-  hitBoxManager: {fileID: 6045393523460941644}
+  hitBoxManager: {fileID: 0}
 --- !u!1 &1821980366996870
 GameObject:
   m_ObjectHideFlags: 0
@@ -18449,7 +18308,6 @@ GameObject:
   - component: {fileID: 65519505890051948}
   - component: {fileID: 54399037466747796}
   - component: {fileID: 144268525313673424}
-  - component: {fileID: 2622932987453945150}
   m_Layer: 9
   m_Name: Spine1
   m_TagString: HitZone
@@ -18567,23 +18425,6 @@ CharacterJoint:
   m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
---- !u!114 &2622932987453945150
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1821980366996870}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 41d43f426ef246c4fa997eb8ee9b845e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  hitBoxInfo:
-    Bone: 7
-    DamageMultiplier: 1.3
-    collider: {fileID: 65519505890051948}
-  hitBoxManager: {fileID: 6045393523460941644}
 --- !u!1 &1823325638711476
 GameObject:
   m_ObjectHideFlags: 0
@@ -18857,7 +18698,6 @@ GameObject:
   - component: {fileID: 136580251725131604}
   - component: {fileID: 54574388681356208}
   - component: {fileID: 144106521641830404}
-  - component: {fileID: 3911698798858997251}
   m_Layer: 9
   m_Name: RLegUpper
   m_TagString: HitZone
@@ -18977,23 +18817,6 @@ CharacterJoint:
   m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
---- !u!114 &3911698798858997251
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1906962835754828}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 41d43f426ef246c4fa997eb8ee9b845e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  hitBoxInfo:
-    Bone: 2
-    DamageMultiplier: 1
-    collider: {fileID: 136580251725131604}
-  hitBoxManager: {fileID: 6045393523460941644}
 --- !u!1 &1929017660427534
 GameObject:
   m_ObjectHideFlags: 0
@@ -19089,7 +18912,6 @@ GameObject:
   - component: {fileID: 136186845440729020}
   - component: {fileID: 54897755572179618}
   - component: {fileID: 144327591152589000}
-  - component: {fileID: 5450711380637324307}
   m_Layer: 9
   m_Name: LLegUpper
   m_TagString: HitZone
@@ -19209,23 +19031,6 @@ CharacterJoint:
   m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
---- !u!114 &5450711380637324307
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1932885722478834}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 41d43f426ef246c4fa997eb8ee9b845e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  hitBoxInfo:
-    Bone: 1
-    DamageMultiplier: 1
-    collider: {fileID: 136186845440729020}
-  hitBoxManager: {fileID: 6045393523460941644}
 --- !u!1 &1987862496966714
 GameObject:
   m_ObjectHideFlags: 0
@@ -19267,14 +19072,6 @@ GameObject:
   m_Component:
   - component: {fileID: 4165557397137766}
   - component: {fileID: 195513974638200162}
-  - component: {fileID: 114101145339246268}
-  - component: {fileID: 114624261520118248}
-  - component: {fileID: 114116562345171820}
-  - component: {fileID: 114371953770120492}
-  - component: {fileID: 114633519894738820}
-  - component: {fileID: 7839100337265426435}
-  - component: {fileID: 8578709452424016372}
-  - component: {fileID: 6045393523460941644}
   m_Layer: 9
   m_Name: AIBot
   m_TagString: AI
@@ -19321,162 +19118,6 @@ NavMeshAgent:
   m_BaseOffset: 1.235
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 2
---- !u!114 &114101145339246268
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1999223779469136}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cb01fb222dc8b4447948e446626b8f6b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  behaviorSettings: {fileID: 11400000, guid: 00dac47ce574f4440865fdf97897a90a, type: 2}
-  soldierSettings: {fileID: 11400000, guid: 39060d36b0df18e4fa878d4df1ef84d6, type: 2}
-  ObstaclesLayer:
-    serializedVersion: 2
-    m_Bits: 1
-  DebugStates: 1
-  aimTarget: {fileID: 4665214767181116}
-  footstep: {fileID: 2436584532745984650}
-  isMaster: 0
-  networkMessagesCounts: []
---- !u!114 &114624261520118248
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1999223779469136}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 74db3f3db0bfc3041bc53628f6f3748d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Health: 100
---- !u!114 &114116562345171820
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1999223779469136}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c89cbc7646ff0784199ff111e17da2c1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ForceFireWhenTargetClose: 1
-  Grenades: 3
-  GrenadeSpeed: 15
-  MinimumDistanceForGrenades: 20
-  aiWeapons:
-  - {fileID: 5354591463638332421}
-  - {fileID: 8432878313140003398}
-  - {fileID: 6268965564928397519}
-  Grenade: {fileID: 100000, guid: 777f73c848e71ff42b7f4d1cad99ad3d, type: 3}
-  GrenadeFirePoint: {fileID: 4653309017289874}
-  FireSource: {fileID: 82074486217373394}
---- !u!114 &114371953770120492
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1999223779469136}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aa584fbee541324448dd18d8409c7a41, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ObservedComponentsFoldoutOpen: 1
-  Group: 0
-  prefixField: -1
-  Synchronization: 3
-  OwnershipTransfer: 0
-  observableSearch: 0
-  ObservedComponents:
-  - {fileID: 7839100337265426435}
-  sceneViewId: 0
-  InstantiationId: 0
-  isRuntimeInstantiated: 0
---- !u!114 &114633519894738820
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1999223779469136}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a9d9cc0a423b3f54c865fdb43b17d8c1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  distanceModifier: 1
-  hideDistance: 25
-  StylePreset: {fileID: 11400000, guid: 4e66094cf37ab2f4598081cf5d135a86, type: 2}
-  positionReference: {fileID: 4658809452883866}
---- !u!114 &7839100337265426435
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1999223779469136}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1e615695db76efa45a6f69bc392ca9c3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &8578709452424016372
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1999223779469136}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e80f018deed3f154b9b9df9f2bfda200, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  aiShooter: {fileID: 114101145339246268}
-  shooterHealth: {fileID: 114624261520118248}
-  shooterNetwork: {fileID: 7839100337265426435}
-  shooterWeapon: {fileID: 114116562345171820}
-  aiAnimation: {fileID: 114535024913213766}
-  hitBoxManager: {fileID: 6045393523460941644}
-  namePlateDrawer: {fileID: 114633519894738820}
-  Agent: {fileID: 195513974638200162}
-  m_playerAnimator: {fileID: 95560668441903830}
-  m_botAimTarget: {fileID: 4665214767181116}
---- !u!114 &6045393523460941644
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1999223779469136}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b35fbbe96258ebe439ff984f4b6d8572, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  hitBoxes:
-  - {fileID: 5450711380637324307}
-  - {fileID: 6872523771983964946}
-  - {fileID: 3911698798858997251}
-  - {fileID: 4697256128730001920}
-  - {fileID: 2622932987453945150}
-  - {fileID: 8909782060458565781}
-  - {fileID: 7173137948689445631}
-  - {fileID: 5246631458591753543}
-  - {fileID: 511365921051272014}
-  - {fileID: 4342981054205386480}
-  managerPerSegments: 1
-  healthManager: {fileID: 114624261520118248}
 --- !u!1 &6266794071328522442
 GameObject:
   m_ObjectHideFlags: 0

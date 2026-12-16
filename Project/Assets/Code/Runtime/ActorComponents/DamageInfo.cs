@@ -18,7 +18,5 @@ namespace Resonance.Core
         public int WeaponID { get; set; } = 0;
 
         public GamePlayer GameActor { get; set; }
-
-        public int ActorViewID { get; set; }
     }
 }

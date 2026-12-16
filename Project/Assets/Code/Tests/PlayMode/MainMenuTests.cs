@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Linq;
 using NUnit.Framework;
-using Photon.Pun;
 using Resonance.Core;
 using Resonance.Domain.Networking;
 using Resonance.Multiplayer.Fusion;
@@ -35,7 +34,7 @@ namespace Resonance.Tests.PlayMode
             Assert.That(Object.FindObjectOfType<FusionLobbyPanel>(), Is.Not.Null);
             Assert.That(Object.FindObjectOfType<InputSystemUIInputModule>(), Is.Not.Null);
             Assert.That(Camera.allCamerasCount, Is.GreaterThan(0));
-            Assert.That(PhotonNetwork.IsConnected, Is.False);
+            Assert.That(RuntimeScope.Root.Container.Resolve<INetworkSession>().IsOpen, Is.False);
             lobby.ShowFusionHome();
 
             var roomList = lobby.GetComponentInChildren<LobbyRoomList>(true);
@@ -68,7 +67,7 @@ namespace Resonance.Tests.PlayMode
             Submit(lobby.windows.Single(window => window.Name == "home").MenuButton);
             yield return null;
             Assert.That(lobby.windows.Single(window => window.Name == "home").UIRoot.activeInHierarchy, Is.True);
-            Assert.That(PhotonNetwork.IsConnected, Is.False);
+            Assert.That(RuntimeScope.Root.Container.Resolve<INetworkSession>().IsOpen, Is.False);
         }
 
         [UnityTest]
@@ -148,7 +147,7 @@ namespace Resonance.Tests.PlayMode
             Assert.That(controls, Does.Contain("AmmoText"));
             Assert.That(controls, Does.Contain("RoomTime"));
             Assert.That(controls, Does.Contain("ResonanceValue"));
-            Assert.That(PhotonNetwork.IsConnected, Is.False);
+            Assert.That(map.Runner.IsRunning, Is.True);
 
             var equipment = hud.GetComponentsInChildren<CanvasGroup>(true)
                 .Single(group => group.transform.parent.name == "Equipment");
@@ -233,9 +232,6 @@ namespace Resonance.Tests.PlayMode
                 menuSession = null;
                 Assert.That(menuMap.isLoaded, Is.False);
             }
-            if (PhotonNetwork.IsConnected) PhotonNetwork.Disconnect();
-            var deadline = Time.realtimeSinceStartup + 5;
-            while (PhotonNetwork.IsConnected && Time.realtimeSinceStartup < deadline) yield return null;
         }
     }
 }

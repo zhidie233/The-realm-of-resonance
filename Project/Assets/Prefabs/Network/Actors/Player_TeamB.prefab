@@ -19633,7 +19633,6 @@ GameObject:
   m_Component:
   - component: {fileID: 5190839564290737257}
   - component: {fileID: 811454294539601823}
-  - component: {fileID: 3889458155514171343}
   m_Layer: 8
   m_Name: Grenade
   m_TagString: Untagged
@@ -19754,84 +19753,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 0
---- !u!114 &3889458155514171343
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 286664659629612250}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8c071d91f7520e546897a6105fff4772, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  WeaponID: 3
-  customWeapon: {fileID: 0}
-  CrossHairScale: 15
-  bulletInstanceMethod: 0
-  BulletName: bullet
-  bulletPrefab: {fileID: 0}
-  grenade: {fileID: 100000, guid: 777f73c848e71ff42b7f4d1cad99ad3d, type: 3}
-  muzzleFlash: {fileID: 0}
-  muzzlePoint: {fileID: 7242671262938303755}
-  weaponFX: {fileID: 0}
-  shell: {fileID: 0}
-  impactEffect: {fileID: 0}
-  AimPosition: {x: 0, y: 0, z: 0}
-  aimRotation: {x: 0, y: 0, z: 0}
-  useSmooth: 1
-  AimSmooth: 7
-  shakerPreset: {fileID: 11400000, guid: d657b415119b3e4468b932e640667e0f, type: 2}
-  aimZoom: 50
-  CanAuto: 1
-  CanSemi: 1
-  CanSingle: 1
-  pelletsPerShot: 10
-  delayForSecondFireSound: 0.45
-  roundsPerBurst: 3
-  lagBetweenBurst: 0.5
-  OnAmmoLauncher:
-  - {fileID: 12888104898638883}
-  ThrowByAnimation: 0
-  impactForce: 30
-  bulletSpeed: 22
-  bulletDropFactor: 1
-  AutoReload: 1
-  m_AllowQuickFire: 1
-  reloadPer: 1
-  bulletsPerClip: 1
-  numberOfClips: 2
-  maxNumberOfClips: 3
-  DelayFire: 0.64
-  delayFireOnSprinting: 0.12
-  spreadMinMax: {x: 1, y: 3}
-  spreadAimMultiplier: 0.5
-  spreadPerSecond: 0
-  spread: 0
-  decreaseSpreadPerSec: 0
-  isReloading: 0
-  RecoilAmount: 5
-  RecoilSpeed: 2
-  SoundReloadByAnim: 1
-  TakeSound: {fileID: 8300000, guid: 95599442132d05d48bb5310bebb0fe8b, type: 3}
-  FireSound: {fileID: 0}
-  DryFireSound: {fileID: 0}
-  ReloadSound: {fileID: 0}
-  ReloadSound2: {fileID: 0}
-  ReloadSound3: {fileID: 0}
-  DelaySource: {fileID: 0}
-  weaponRenderers:
-  - {fileID: 7497481066324218524}
-  - {fileID: 1696122205250606314}
-  playerSettings: {fileID: 1176023256682733634}
-  canBeTakenWhenIsEmpty: 0
-  FPState: 0
-  extraDamage: 0
-  extraBullets: 0
-  _aimRecord: 0
-  _defaultPosition: {x: -100, y: 0, z: 0}
-  _defaultRotation: {x: -100, y: 0, z: 0}
 --- !u!1 &290632778047353143
 GameObject:
   m_ObjectHideFlags: 0
@@ -20069,7 +19990,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 746c285d4e3988c408f5bd5c8c39275f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  LocalGun: {fileID: 3889458155514171343}
+  LocalGun: {fileID: 0}
   useCustomPlayerAnimations: 0
   customUpperAnimationID: 20
   customFireAnimationName: Fire
@@ -20650,7 +20571,6 @@ GameObject:
   m_Component:
   - component: {fileID: 2831695163943800711}
   - component: {fileID: 6225945527978258968}
-  - component: {fileID: 7207021843892335838}
   m_Layer: 0
   m_Name: Pistol
   m_TagString: Untagged
@@ -20770,92 +20690,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 0
---- !u!114 &7207021843892335838
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 580721206421244100}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8c071d91f7520e546897a6105fff4772, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  WeaponID: 1
-  customWeapon: {fileID: 0}
-  CrossHairScale: 6
-  bulletInstanceMethod: 0
-  BulletName: bullet
-  bulletPrefab: {fileID: 0}
-  grenade: {fileID: 0}
-  muzzleFlash: {fileID: 0}
-  muzzlePoint: {fileID: 3934691898959428657}
-  weaponFX: {fileID: 7814889453979694711}
-  shell: {fileID: 0}
-  impactEffect: {fileID: 0}
-  AimPosition: {x: -0.145, y: -0.148, z: -0.4}
-  aimRotation: {x: 0, y: -1.591, z: 0}
-  useSmooth: 1
-  AimSmooth: 26
-  shakerPreset: {fileID: 11400000, guid: 87380dd138918434ea0fe0c802e09272, type: 2}
-  aimZoom: 50
-  CanAuto: 1
-  CanSemi: 0
-  CanSingle: 1
-  pelletsPerShot: 10
-  delayForSecondFireSound: 0.45
-  roundsPerBurst: 3
-  lagBetweenBurst: 0.5
-  OnAmmoLauncher: []
-  ThrowByAnimation: 0
-  impactForce: 7
-  bulletSpeed: 300
-  bulletDropFactor: 1
-  AutoReload: 1
-  m_AllowQuickFire: 1
-  reloadPer: 1
-  bulletsPerClip: 15
-  numberOfClips: 5
-  maxNumberOfClips: 10
-  DelayFire: 0.85
-  delayFireOnSprinting: 0.12
-  spreadMinMax: {x: 2, y: 4}
-  spreadAimMultiplier: 0.33
-  spreadPerSecond: 0.1
-  spread: 0
-  decreaseSpreadPerSec: 0.5
-  isReloading: 0
-  RecoilAmount: 2
-  RecoilSpeed: 5
-  SoundReloadByAnim: 1
-  TakeSound: {fileID: 8300000, guid: 10a5e2a07c3ad0f47b7e6b585527253b, type: 3}
-  FireSound: {fileID: 8300000, guid: c454080b1684cb94cb3c0d8901daeb90, type: 3}
-  DryFireSound: {fileID: 8300000, guid: 2e15ae3987c7a7e42884d73e03e5bad0, type: 3}
-  ReloadSound: {fileID: 8300000, guid: fd6770c2da41cbe43bcd5ca39189b017, type: 3}
-  ReloadSound2: {fileID: 8300000, guid: ea70b8ce1050ed442995ea6a60e9e7f6, type: 3}
-  ReloadSound3: {fileID: 8300000, guid: 95599442132d05d48bb5310bebb0fe8b, type: 3}
-  DelaySource: {fileID: 0}
-  weaponRenderers:
-  - {fileID: 3566168954028535336}
-  - {fileID: 6349281992435568492}
-  - {fileID: 299815108221345020}
-  - {fileID: 3802693066782991457}
-  - {fileID: 1444488274690310203}
-  - {fileID: 7189108353105901415}
-  - {fileID: 2199547275550529879}
-  - {fileID: 547227196117614396}
-  - {fileID: 1414421147728992625}
-  - {fileID: 1876865583023055513}
-  - {fileID: 8885242572994032386}
-  playerSettings: {fileID: 1176023256682733634}
-  canBeTakenWhenIsEmpty: 1
-  FPState: 0
-  extraDamage: 0
-  extraBullets: 0
-  _aimRecord: 0
-  _defaultPosition: {x: -100, y: 0, z: 0}
-  _defaultRotation: {x: -100, y: 0, z: 0}
 --- !u!1 &581097385504429812
 GameObject:
   m_ObjectHideFlags: 0
@@ -20897,7 +20731,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5560179204386310494}
-  - component: {fileID: 4399744026754227188}
   - component: {fileID: 2967980806302982544}
   - component: {fileID: 4479059652040193935}
   m_Layer: 0
@@ -20930,19 +20763,6 @@ Transform:
   - {fileID: 1894463432328102144}
   m_Father: {fileID: 3484504604274080859}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &4399744026754227188
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 588056524490919409}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 31dd1ab6ecfb400428bec97f791cd462, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  settings: {fileID: 11400000, guid: 24fdf31ea94c83e4ba79be3996e39314, type: 2}
 --- !u!114 &2967980806302982544
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20956,14 +20776,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   AllGuns:
-  - {fileID: 1117173114140718148}
-  - {fileID: 7207021843892335838}
-  - {fileID: 7648962128372922068}
-  - {fileID: 3889987931600126833}
-  - {fileID: 3889458155514171343}
-  - {fileID: 583209695541532120}
-  - {fileID: 7083260397536293598}
-  - {fileID: 5931109590671571383}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   PlayerEquip:
   - {fileID: 0}
   - {fileID: 0}
@@ -25975,7 +25795,6 @@ GameObject:
   m_Component:
   - component: {fileID: 8923013557426724660}
   - component: {fileID: 817459268018930542}
-  - component: {fileID: 6078323966356864369}
   m_Layer: 0
   m_Name: FootstepSounds
   m_TagString: Untagged
@@ -26094,28 +25913,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 0
---- !u!114 &6078323966356864369
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 692808355234225599}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: df9cfa11ee7fc974db6c2bc7e95a7d03, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  footStepsLibrary: {fileID: 11400000, guid: c2038a0a5e023914db2c64e488dccef7, type: 2}
-  surfaceLayers:
-    serializedVersion: 2
-    m_Bits: 17
-  stepsVolume: 0.3
-  stealthModeVolumeMultiplier: 0.1
-  walkSpeed: 4
-  walkStepRate: 0.44
-  runStepRate: 0.34
-  crouchStepRate: 0.54
 --- !u!1 &699698290060289332
 GameObject:
   m_ObjectHideFlags: 0
@@ -36543,8 +36340,6 @@ GameObject:
   m_Component:
   - component: {fileID: 3434059164114686342}
   - component: {fileID: 7010555143178331723}
-  - component: {fileID: 3889987931600126833}
-  - component: {fileID: 6456979544768865577}
   m_Layer: 0
   m_Name: Sniper
   m_TagString: Untagged
@@ -36665,117 +36460,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 0
---- !u!114 &3889987931600126833
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1035046689654278906}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8c071d91f7520e546897a6105fff4772, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  WeaponID: 4
-  customWeapon: {fileID: 0}
-  CrossHairScale: 20
-  bulletInstanceMethod: 0
-  BulletName: bullet
-  bulletPrefab: {fileID: 0}
-  grenade: {fileID: 0}
-  muzzleFlash: {fileID: 0}
-  muzzlePoint: {fileID: 107203166268159669}
-  weaponFX: {fileID: 3212479132910921601}
-  shell: {fileID: 0}
-  impactEffect: {fileID: 0}
-  AimPosition: {x: -0.1, y: 0.015, z: -0.247}
-  aimRotation: {x: 0, y: 0, z: 0}
-  useSmooth: 1
-  AimSmooth: 12
-  shakerPreset: {fileID: 11400000, guid: d657b415119b3e4468b932e640667e0f, type: 2}
-  aimZoom: 15
-  CanAuto: 1
-  CanSemi: 1
-  CanSingle: 1
-  pelletsPerShot: 10
-  delayForSecondFireSound: 0.55
-  roundsPerBurst: 3
-  lagBetweenBurst: 0.5
-  OnAmmoLauncher: []
-  ThrowByAnimation: 0
-  impactForce: 20
-  bulletSpeed: 450
-  bulletDropFactor: 3
-  AutoReload: 1
-  m_AllowQuickFire: 1
-  reloadPer: 0
-  bulletsPerClip: 6
-  numberOfClips: 5
-  maxNumberOfClips: 6
-  DelayFire: 0.85
-  delayFireOnSprinting: 0.12
-  spreadMinMax: {x: 0.6, y: 6}
-  spreadAimMultiplier: 0.02
-  spreadPerSecond: 0.2
-  spread: 0
-  decreaseSpreadPerSec: 0.5
-  isReloading: 0
-  RecoilAmount: 1
-  RecoilSpeed: 6
-  SoundReloadByAnim: 1
-  TakeSound: {fileID: 8300000, guid: a36cff8016ed6394ebf8f14e62204188, type: 3}
-  FireSound: {fileID: 8300000, guid: 2e153bf0ffe3c9b448b51025c79f11d4, type: 3}
-  DryFireSound: {fileID: 8300000, guid: 2e15ae3987c7a7e42884d73e03e5bad0, type: 3}
-  ReloadSound: {fileID: 8300000, guid: 00cef0a17774fc74bb882b541a8587b6, type: 3}
-  ReloadSound2: {fileID: 8300000, guid: dee27a9a35247c24389c7d51e6849a06, type: 3}
-  ReloadSound3: {fileID: 8300000, guid: dc952f62783baf048855d68f2a1017fd, type: 3}
-  DelaySource: {fileID: 0}
-  weaponRenderers:
-  - {fileID: 8332254577341742075}
-  - {fileID: 4376447350399849935}
-  - {fileID: 3956421579976697981}
-  - {fileID: 4082410984853808128}
-  - {fileID: 1674983655789938836}
-  - {fileID: 3434222821682594990}
-  - {fileID: 3464950468179976234}
-  - {fileID: 5846384575774091270}
-  - {fileID: 7491664052576965938}
-  - {fileID: 5989119910846426698}
-  - {fileID: 3377500686038735679}
-  - {fileID: 2007945430465367084}
-  - {fileID: 2467253672365944063}
-  - {fileID: 1702821946089598340}
-  - {fileID: 796260319075439530}
-  playerSettings: {fileID: 1176023256682733634}
-  canBeTakenWhenIsEmpty: 1
-  FPState: 0
-  extraDamage: 0
-  extraBullets: 0
-  _aimRecord: 0
-  _defaultPosition: {x: -0.008, y: -0.007, z: -0.141}
-  _defaultRotation: {x: -100, y: 0, z: 0}
---- !u!114 &6456979544768865577
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1035046689654278906}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c476307d2b379e54db7a2ae018ede9b0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  scopeTexture: {fileID: 21300000, guid: b367942171cf72e43a510ae179ddf699, type: 3}
-  transitionDuration: 0.14
-  fadeInDelay: 0.17
-  breathingAmplitude: 0.3
-  ShowDistance: 1
-  OnScopeDisable:
-  - {fileID: 4928459726975702007}
-  - {fileID: 6553229190921561430}
-  - {fileID: 4400616579396536005}
 --- !u!1 &1036307261011748883
 GameObject:
   m_ObjectHideFlags: 0
@@ -47486,7 +47170,6 @@ GameObject:
   m_Component:
   - component: {fileID: 8733279872183257315}
   - component: {fileID: 3867521973255110689}
-  - component: {fileID: 1117173114140718148}
   m_Layer: 8
   m_Name: Rifle
   m_TagString: Untagged
@@ -47606,91 +47289,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 0
---- !u!114 &1117173114140718148
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1526487454262664724}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8c071d91f7520e546897a6105fff4772, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  WeaponID: 0
-  customWeapon: {fileID: 0}
-  CrossHairScale: 10
-  bulletInstanceMethod: 0
-  BulletName: bullet
-  bulletPrefab: {fileID: 0}
-  grenade: {fileID: 0}
-  muzzleFlash: {fileID: 2028375100199407345}
-  muzzlePoint: {fileID: 253084736099643434}
-  weaponFX: {fileID: 5030954542040789199}
-  shell: {fileID: 6492468311214113587}
-  impactEffect: {fileID: 0}
-  AimPosition: {x: -0.066, y: 0.021, z: -0.1029}
-  aimRotation: {x: -0, y: 0, z: 0}
-  useSmooth: 1
-  AimSmooth: 25
-  shakerPreset: {fileID: 11400000, guid: a3d25cc2cbea1664bb8ecef7524410fe, type: 2}
-  aimZoom: 50
-  CanAuto: 1
-  CanSemi: 1
-  CanSingle: 1
-  pelletsPerShot: 10
-  delayForSecondFireSound: 0.45
-  roundsPerBurst: 3
-  lagBetweenBurst: 0.5
-  OnAmmoLauncher: []
-  ThrowByAnimation: 0
-  impactForce: 10
-  bulletSpeed: 375
-  bulletDropFactor: 1
-  AutoReload: 1
-  m_AllowQuickFire: 1
-  reloadPer: 1
-  bulletsPerClip: 35
-  numberOfClips: 3
-  maxNumberOfClips: 10
-  DelayFire: 0.85
-  delayFireOnSprinting: 0.12
-  spreadMinMax: {x: 1.4, y: 3}
-  spreadAimMultiplier: 0.6
-  spreadPerSecond: 0.136
-  spread: 0
-  decreaseSpreadPerSec: 0.5
-  isReloading: 0
-  RecoilAmount: 1
-  RecoilSpeed: 3
-  SoundReloadByAnim: 1
-  TakeSound: {fileID: 8300000, guid: c83dde09243fd824490bda86374ca336, type: 3}
-  FireSound: {fileID: 8300000, guid: 2074940a12c3cd045ab87fcabd0b869f, type: 3}
-  DryFireSound: {fileID: 8300000, guid: 2e15ae3987c7a7e42884d73e03e5bad0, type: 3}
-  ReloadSound: {fileID: 8300000, guid: eca27ecb2c59863489b98778aa2d3f29, type: 3}
-  ReloadSound2: {fileID: 8300000, guid: 839d35f4f05fdde409bf7896ef657339, type: 3}
-  ReloadSound3: {fileID: 8300000, guid: c83dde09243fd824490bda86374ca336, type: 3}
-  DelaySource: {fileID: 0}
-  weaponRenderers:
-  - {fileID: 4464959630395989663}
-  - {fileID: 7953829740057250024}
-  - {fileID: 3832874943801785705}
-  - {fileID: 8979499494855404316}
-  - {fileID: 4955625323017419538}
-  - {fileID: 2348876814499894943}
-  - {fileID: 6593510579651029538}
-  - {fileID: 5530707203369232917}
-  - {fileID: 8563619148014347304}
-  - {fileID: 4029244110834006906}
-  playerSettings: {fileID: 1176023256682733634}
-  canBeTakenWhenIsEmpty: 1
-  FPState: 0
-  extraDamage: 0
-  extraBullets: 0
-  _aimRecord: 0
-  _defaultPosition: {x: 0.0125, y: 0.005, z: 0.027}
-  _defaultRotation: {x: -0, y: 0, z: 0}
 --- !u!1 &1536838552566930494
 GameObject:
   m_ObjectHideFlags: 0
@@ -47700,7 +47298,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6388213029630990083}
-  - component: {fileID: 8565923223274206791}
   m_Layer: 0
   m_Name: Local
   m_TagString: Untagged
@@ -47724,19 +47321,6 @@ Transform:
   - {fileID: 1231086598922804182}
   m_Father: {fileID: 7927537779246715915}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8565923223274206791
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1536838552566930494}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26504a9135793c940bf41bd5d3baa581, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  motionSettings: {fileID: 11400000, guid: 83e5654f2a1f2134a88600ce28e48fdd, type: 2}
 --- !u!1 &1552791450128812416
 GameObject:
   m_ObjectHideFlags: 0
@@ -57915,7 +57499,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3484504604274080859}
-  - component: {fileID: 890429164028054777}
   m_Layer: 0
   m_Name: Arms
   m_TagString: Untagged
@@ -57939,51 +57522,6 @@ Transform:
   - {fileID: 5560179204386310494}
   m_Father: {fileID: 5120529654036212349}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &890429164028054777
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1974972014156698474}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d709a2a9aaa202b4f938f6aae7b035c8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  delayAmplitude: 2
-  pushAmplitude: 0.027
-  sideAngleAmplitude: 5.5
-  Smoothness: 4
-  aimMultiplier: 0.05
-  m_time: 0.2
-  m_ReturnSpeed: 7.5
-  SliderAmount: 12
-  DownAmount: 13
-  downCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 1
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
 --- !u!1 &1978780481931673540
 GameObject:
   m_ObjectHideFlags: 0
@@ -68702,7 +68240,6 @@ GameObject:
   m_Component:
   - component: {fileID: 5955769204432096262}
   - component: {fileID: 4558346123323836858}
-  - component: {fileID: 583209695541532120}
   m_Layer: 0
   m_Name: Knife
   m_TagString: Untagged
@@ -68822,83 +68359,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 0
---- !u!114 &583209695541532120
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2353602063291791479}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8c071d91f7520e546897a6105fff4772, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  WeaponID: 5
-  customWeapon: {fileID: 0}
-  CrossHairScale: 5
-  bulletInstanceMethod: 0
-  BulletName: bullet
-  bulletPrefab: {fileID: 0}
-  grenade: {fileID: 0}
-  muzzleFlash: {fileID: 0}
-  muzzlePoint: {fileID: 0}
-  weaponFX: {fileID: 0}
-  shell: {fileID: 0}
-  impactEffect: {fileID: 0}
-  AimPosition: {x: 0, y: -0.2189999, z: 0}
-  aimRotation: {x: 0, y: 0, z: 0}
-  useSmooth: 1
-  AimSmooth: 10
-  shakerPreset: {fileID: 0}
-  aimZoom: 50
-  CanAuto: 1
-  CanSemi: 1
-  CanSingle: 1
-  pelletsPerShot: 10
-  delayForSecondFireSound: 0.45
-  roundsPerBurst: 3
-  lagBetweenBurst: 0.5
-  OnAmmoLauncher: []
-  ThrowByAnimation: 0
-  impactForce: 7
-  bulletSpeed: 200
-  bulletDropFactor: 1
-  AutoReload: 1
-  m_AllowQuickFire: 1
-  reloadPer: 0
-  bulletsPerClip: 15
-  numberOfClips: 5
-  maxNumberOfClips: 10
-  DelayFire: 0.85
-  delayFireOnSprinting: 0.12
-  spreadMinMax: {x: 1, y: 3}
-  spreadAimMultiplier: 0.5
-  spreadPerSecond: 0.1
-  spread: 0
-  decreaseSpreadPerSec: 0.5
-  isReloading: 0
-  RecoilAmount: 5
-  RecoilSpeed: 2
-  SoundReloadByAnim: 1
-  TakeSound: {fileID: 8300000, guid: 3da0e6bfcc868a34f8544249387d2a37, type: 3}
-  FireSound: {fileID: 8300000, guid: fd0681e20f1c29b48a7b7278b67cc7c2, type: 3}
-  DryFireSound: {fileID: 0}
-  ReloadSound: {fileID: 8300000, guid: fd6770c2da41cbe43bcd5ca39189b017, type: 3}
-  ReloadSound2: {fileID: 8300000, guid: ea70b8ce1050ed442995ea6a60e9e7f6, type: 3}
-  ReloadSound3: {fileID: 8300000, guid: 95599442132d05d48bb5310bebb0fe8b, type: 3}
-  DelaySource: {fileID: 0}
-  weaponRenderers:
-  - {fileID: 239023897388583943}
-  - {fileID: 8840707888758102335}
-  playerSettings: {fileID: 1176023256682733634}
-  canBeTakenWhenIsEmpty: 1
-  FPState: 0
-  extraDamage: 0
-  extraBullets: 0
-  _aimRecord: 0
-  _defaultPosition: {x: -100, y: 0, z: 0}
-  _defaultRotation: {x: -100, y: 0, z: 0}
 --- !u!1 &2366183753563698705
 GameObject:
   m_ObjectHideFlags: 0
@@ -69412,7 +68872,7 @@ MonoBehaviour:
     Bone: 10
     DamageMultiplier: 5
     collider: {fileID: 3177115537542001868}
-  hitBoxManager: {fileID: 3447696007929158341}
+  hitBoxManager: {fileID: 0}
 --- !u!1 &2520481768110521057
 GameObject:
   m_ObjectHideFlags: 0
@@ -95223,7 +94683,6 @@ GameObject:
   m_Component:
   - component: {fileID: 8767936534051236793}
   - component: {fileID: 5912921346396496353}
-  - component: {fileID: 7083260397536293598}
   m_Layer: 8
   m_Name: Molotov
   m_TagString: Untagged
@@ -95344,87 +94803,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 0
---- !u!114 &7083260397536293598
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3118897008721797298}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8c071d91f7520e546897a6105fff4772, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  WeaponID: 6
-  customWeapon: {fileID: 0}
-  CrossHairScale: 15
-  bulletInstanceMethod: 0
-  BulletName: bullet
-  bulletPrefab: {fileID: 0}
-  grenade: {fileID: 1003069666902858, guid: 1a0f82ec2e2823540a4f9828cc56c271, type: 3}
-  muzzleFlash: {fileID: 0}
-  muzzlePoint: {fileID: 2173350040917422977}
-  weaponFX: {fileID: 0}
-  shell: {fileID: 0}
-  impactEffect: {fileID: 0}
-  AimPosition: {x: 0, y: 0, z: 0}
-  aimRotation: {x: 0, y: 0, z: 0}
-  useSmooth: 1
-  AimSmooth: 7
-  shakerPreset: {fileID: 11400000, guid: d657b415119b3e4468b932e640667e0f, type: 2}
-  aimZoom: 50
-  CanAuto: 1
-  CanSemi: 1
-  CanSingle: 1
-  pelletsPerShot: 10
-  delayForSecondFireSound: 0.45
-  roundsPerBurst: 3
-  lagBetweenBurst: 0.5
-  OnAmmoLauncher:
-  - {fileID: 5090128773902718080}
-  ThrowByAnimation: 0
-  impactForce: 20
-  bulletSpeed: 20
-  bulletDropFactor: 1
-  AutoReload: 1
-  m_AllowQuickFire: 1
-  reloadPer: 0
-  bulletsPerClip: 1
-  numberOfClips: 2
-  maxNumberOfClips: 2
-  DelayFire: 0.9
-  delayFireOnSprinting: 0.12
-  spreadMinMax: {x: 1, y: 3}
-  spreadAimMultiplier: 0.5
-  spreadPerSecond: 0
-  spread: 0
-  decreaseSpreadPerSec: 0
-  isReloading: 0
-  RecoilAmount: 5
-  RecoilSpeed: 2
-  SoundReloadByAnim: 1
-  TakeSound: {fileID: 8300000, guid: c83dde09243fd824490bda86374ca336, type: 3}
-  FireSound: {fileID: 0}
-  DryFireSound: {fileID: 0}
-  ReloadSound: {fileID: 0}
-  ReloadSound2: {fileID: 0}
-  ReloadSound3: {fileID: 0}
-  DelaySource: {fileID: 0}
-  weaponRenderers:
-  - {fileID: 4289074385376756378}
-  - {fileID: 2859405365559209549}
-  - {fileID: 1404428001909021474}
-  - {fileID: 7316870218260293588}
-  - {fileID: 1887343604034887538}
-  playerSettings: {fileID: 1176023256682733634}
-  canBeTakenWhenIsEmpty: 0
-  FPState: 0
-  extraDamage: 0
-  extraBullets: 0
-  _aimRecord: 0
-  _defaultPosition: {x: -100, y: 0, z: 0}
-  _defaultRotation: {x: -100, y: 0, z: 0}
 --- !u!1 &3120284145604878295
 GameObject:
   m_ObjectHideFlags: 0
@@ -105741,7 +105119,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 746c285d4e3988c408f5bd5c8c39275f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  LocalGun: {fileID: 1117173114140718148}
+  LocalGun: {fileID: 0}
   useCustomPlayerAnimations: 0
   customUpperAnimationID: 20
   customFireAnimationName: Fire
@@ -115872,7 +115250,6 @@ GameObject:
   - component: {fileID: 6080727683971943722}
   - component: {fileID: 1989939613622024601}
   - component: {fileID: 6838717947926689303}
-  - component: {fileID: 7193694263660079299}
   m_Layer: 9
   m_Name: DEF-thigh.R
   m_TagString: HitZone
@@ -115992,23 +115369,6 @@ CharacterJoint:
   m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
---- !u!114 &7193694263660079299
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3442290710911403676}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 41d43f426ef246c4fa997eb8ee9b845e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  hitBoxInfo:
-    Bone: 2
-    DamageMultiplier: 1
-    collider: {fileID: 6080727683971943722}
-  hitBoxManager: {fileID: 3447696007929158341}
 --- !u!1 &3462043882773895667
 GameObject:
   m_ObjectHideFlags: 0
@@ -116982,7 +116342,7 @@ MonoBehaviour:
     Bone: 14
     DamageMultiplier: 1
     collider: {fileID: 1574247809809382036}
-  hitBoxManager: {fileID: 3447696007929158341}
+  hitBoxManager: {fileID: 0}
 --- !u!1 &3771996851044318703
 GameObject:
   m_ObjectHideFlags: 0
@@ -131580,7 +130940,6 @@ GameObject:
   - component: {fileID: 4524649009426605782}
   - component: {fileID: 4556285169503866275}
   - component: {fileID: 5172578493442107906}
-  - component: {fileID: 2037186798193199399}
   m_Layer: 9
   m_Name: DEF-shin.R
   m_TagString: HitZone
@@ -131700,23 +131059,6 @@ CharacterJoint:
   m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
---- !u!114 &2037186798193199399
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3945841087669869521}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 41d43f426ef246c4fa997eb8ee9b845e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  hitBoxInfo:
-    Bone: 4
-    DamageMultiplier: 1
-    collider: {fileID: 4524649009426605782}
-  hitBoxManager: {fileID: 3447696007929158341}
 --- !u!1 &3952648871603415276
 GameObject:
   m_ObjectHideFlags: 0
@@ -132760,7 +132102,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 746c285d4e3988c408f5bd5c8c39275f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  LocalGun: {fileID: 3889987931600126833}
+  LocalGun: {fileID: 0}
   useCustomPlayerAnimations: 0
   customUpperAnimationID: 20
   customFireAnimationName: Fire
@@ -132960,7 +132302,6 @@ GameObject:
   - component: {fileID: 25004188341405115}
   - component: {fileID: 7276931825307541728}
   - component: {fileID: 8072626151546239056}
-  - component: {fileID: 6149756640370269887}
   m_Layer: 9
   m_Name: DEF-spine.001
   m_TagString: HitZone
@@ -133078,23 +132419,6 @@ CharacterJoint:
   m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
---- !u!114 &6149756640370269887
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4468289793731520298}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 41d43f426ef246c4fa997eb8ee9b845e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  hitBoxInfo:
-    Bone: 7
-    DamageMultiplier: 1
-    collider: {fileID: 25004188341405115}
-  hitBoxManager: {fileID: 3447696007929158341}
 --- !u!1 &4476639625593516434
 GameObject:
   m_ObjectHideFlags: 0
@@ -133811,15 +133135,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7927537779246715915}
   - component: {fileID: 5752132814018918372}
-  - component: {fileID: 3752498960986495593}
-  - component: {fileID: 4029826309544024227}
-  - component: {fileID: 6787355089765057219}
-  - component: {fileID: 1176023256682733634}
-  - component: {fileID: 2050339110456359193}
-  - component: {fileID: 5409649720615495890}
-  - component: {fileID: 6556538444465710349}
   - component: {fileID: 4305629292479470399}
-  - component: {fileID: 7177561217160589689}
   m_Layer: 12
   m_Name: Player_TeamB
   m_TagString: Player
@@ -133871,242 +133187,6 @@ CharacterController:
   m_SkinWidth: 0.02
   m_MinMoveDistance: 0
   m_Center: {x: 0, y: 1, z: 0}
---- !u!114 &3752498960986495593
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4712638238966768460}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aa584fbee541324448dd18d8409c7a41, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ObservedComponentsFoldoutOpen: 1
-  Group: 0
-  prefixField: -1
-  Synchronization: 3
-  OwnershipTransfer: 0
-  observableSearch: 0
-  ObservedComponents:
-  - {fileID: 6787355089765057219}
-  sceneViewId: 0
-  InstantiationId: 0
-  isRuntimeInstantiated: 0
---- !u!114 &4029826309544024227
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4712638238966768460}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 05ec5cf00ca181d45a42ba1870e148c3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  WalkSpeed: 4.5
-  runSpeed: 8
-  stealthSpeed: 1
-  crouchSpeed: 2
-  slideSpeed: 12
-  climbSpeed: 2.2
-  jumpSpeed: 5
-  acceleration: 9
-  slopeFriction: 3
-  crouchTransitionSpeed: 0.16
-  crouchHeight: 1.4
-  canSlide: 1
-  slideTime: 0.7
-  slideFriction: 6
-  slideCoolDown: 1.2
-  slideCameraTiltAngle: -22
-  JumpMinRate: 0.82
-  jumpMomentumBooster: 2
-  momentumDecaySpeed: 5
-  AirControlMultiplier: 0.8
-  m_StickToGroundForce: 8
-  m_GravityMultiplier: 2
-  RunFovEffect: 1
-  runFOVAmount: 8
-  KeepToCrouch: 1
-  canStealthMode: 1
-  FallDamage: 1
-  SafeFallDistance: 4.5
-  DeathFallDistance: 15
-  runToAimBehavior: 1
-  dropControlSpeed: 20
-  dropTiltSpeedRange: {x: 20, y: 50}
-  mouseLook:
-    clampVerticalRotation: 1
-    MinimumX: -65
-    MaximumX: 70
-  headRoot: {fileID: 1231086598922804182}
-  CameraRoot: {fileID: 6388213029630990083}
-  headBobMagnitude: 0.5
-  headVerticalBobMagnitude: 0.333
-  footstep: {fileID: 6078323966356864369}
-  jumpSound: {fileID: 8300000, guid: 3da65563a83b70e4dbc74bf9322d0ebe, type: 3}
-  landSound: {fileID: 8300000, guid: 1142e67564ca1704ca527284dbcab8f8, type: 3}
-  slideSound: {fileID: 8300000, guid: 0e62cba4936c6004da842fed6f787ae0, type: 3}
-  StandIcon: {fileID: 21300000, guid: 6ef352dfd7bd28d48a26719e9c313e3c, type: 3}
-  CrouchIcon: {fileID: 21300002, guid: 6ef352dfd7bd28d48a26719e9c313e3c, type: 3}
---- !u!114 &6787355089765057219
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4712638238966768460}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9aca16034dd573c4a9b3dd6c2d3338e8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  FPState: 0
-  HeadTarget: {fileID: 2756832098853675292}
-  SmoothingDelay: 8
-  NetworkGuns:
-  - {fileID: 7205786764058559029}
-  - {fileID: 3109035333265960531}
-  - {fileID: 7562655070368126022}
-  - {fileID: 3098239214719501227}
-  - {fileID: 5550226869741221742}
-  - {fileID: 6884351477529171355}
-  - {fileID: 7393219547486508787}
-  - {fileID: 4817958583182401030}
-  m_PositionModel:
-    SynchronizeEnabled: 1
-    TeleportEnabled: 1
-    TeleportIfDistanceGreaterThan: 5
-    InterpolateOption: 4
-    InterpolateMoveTowardsSpeed: 1
-    InterpolateLerpSpeed: 10
-    ExtrapolateOption: 0
-    ExtrapolateSpeed: 1
-    ExtrapolateIncludingRoundTripTime: 1
-    ExtrapolateNumberOfStoredPositions: 1
-  m_RotationModel:
-    SynchronizeEnabled: 1
-    InterpolateOption: 2
-    InterpolateRotateTowardsSpeed: 180
-    InterpolateLerpSpeed: 8
-  InvincibleMat: {fileID: 2100000, guid: 8a8ab13e35df4c140a8838bd1a9aed09, type: 2}
---- !u!114 &1176023256682733634
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4712638238966768460}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0d5588cc794522e42b421a679950ae07, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  PlayerTeam: 0
-  RemoteOnlyScripts:
-  - {fileID: 2050339110456359193}
-  LocalOnlyScripts:
-  - {fileID: 4029826309544024227}
-  - {fileID: 6556538444465710349}
-  LocalObjects: {fileID: 1536838552566930494}
-  RemoteObjects: {fileID: 5242751669168160845}
-  FlagPosition: {fileID: 7014847910934209071}
-  carrierPoint: {fileID: 9072283239373535986}
-  AimPositionReference: {fileID: 791407825917196116}
-  directionMesh: {fileID: 4300000, guid: cdc4e46496c56064ca7e127e51f7dd7b, type: 2}
-  armsMaterial: {fileID: 11400000, guid: 4909e98ee44077a4b970080c4cd8f02d, type: 2}
---- !u!114 &2050339110456359193
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4712638238966768460}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a9d9cc0a423b3f54c865fdb43b17d8c1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  distanceModifier: 0.2
-  hideDistance: 25
-  StylePreset: {fileID: 11400000, guid: 4e66094cf37ab2f4598081cf5d135a86, type: 2}
-  positionReference: {fileID: 4102520725796924108}
---- !u!114 &5409649720615495890
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4712638238966768460}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 316adabc5cc1a364eb6e84ad9bf00a60, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  health: 100
-  maxHealth: 100
-  StartRegenerateIn: 4
-  RegenerationSpeed: 3
-  RegenerateUpTo: 75
-  HealthColorGradient:
-    serializedVersion: 2
-    key0: {r: 1, g: 0, b: 0, a: 1}
-    key1: {r: 1, g: 1, b: 1, a: 1}
-    key2: {r: 0, g: 0, b: 0, a: 1}
-    key3: {r: 0, g: 0, b: 0, a: 0}
-    key4: {r: 0, g: 0, b: 0, a: 0}
-    key5: {r: 0, g: 0, b: 0, a: 0}
-    key6: {r: 0, g: 0, b: 0, a: 0}
-    key7: {r: 0, g: 0, b: 0, a: 0}
-    ctime0: 0
-    ctime1: 19661
-    ctime2: 0
-    ctime3: 0
-    ctime4: 0
-    ctime5: 0
-    ctime6: 0
-    ctime7: 0
-    atime0: 0
-    atime1: 65535
-    atime2: 65535
-    atime3: 0
-    atime4: 0
-    atime5: 0
-    atime6: 0
-    atime7: 0
-    m_Mode: 0
-    m_ColorSpace: -1
-    m_NumColorKeys: 2
-    m_NumAlphaKeys: 2
-  damageShakerPreset: {fileID: 11400000, guid: 7b88b59570ca07f4abd15843c08a5a15, type: 2}
-  HitsSound:
-  - {fileID: 8300000, guid: 3d4737a2c0fc95d4fadeb16367e672b5, type: 3}
-  - {fileID: 8300000, guid: 9ea1f86ddfa38044fb8732cfea0afffd, type: 3}
-  - {fileID: 8300000, guid: 713261173e865374c9f49087b8227638, type: 3}
-  InjuredSounds:
-  - {fileID: 8300000, guid: e7f702b86a9744649ab00f031fab816c, type: 3}
-  - {fileID: 8300000, guid: 9abaf7cd7ad0fac4dabec80aa8693001, type: 3}
---- !u!114 &6556538444465710349
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4712638238966768460}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a99b4d6e207432143925596de5e9033a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  AmountOfPacks: 3
-  ForceImpulse: 350
-  CallDelay: 2.4
-  dropInstanceDistance: 1
-  DropCallerPrefab: {fileID: 1934429473589762, guid: 6289f7a1f6879d54598ab9cf80ea9a36, type: 3}
-  SpawnSound: {fileID: 8300000, guid: bb6d16be40c037c458f1246183a22439, type: 3}
 --- !u!82 &4305629292479470399
 AudioSource:
   m_ObjectHideFlags: 0
@@ -134203,40 +133283,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 0
---- !u!114 &7177561217160589689
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4712638238966768460}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f686dbd1d13703b4292419c1837185eb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  playerNetwork: {fileID: 6787355089765057219}
-  PlayerLocomotionController: {fileID: 4029826309544024227}
-  playerHealthManager: {fileID: 5409649720615495890}
-  playerSettings: {fileID: 1176023256682733634}
-  gunManager: {fileID: 2967980806302982544}
-  playerAnimations: {fileID: 894093460888392747}
-  playerRagdoll: {fileID: 7578398392396726765}
-  recoil: {fileID: 2680180840321914995}
-  cameraShaker: {fileID: 2967010499447242525}
-  cameraRay: {fileID: 6636651325814891847}
-  weaponBob: {fileID: 4399744026754227188}
-  weaponSway: {fileID: 890429164028054777}
-  hitBoxManager: {fileID: 3447696007929158341}
-  cameraMotion: {fileID: 8565923223274206791}
-  characterController: {fileID: 5752132814018918372}
-  photonView: {fileID: 3752498960986495593}
-  playerCamera: {fileID: 4678118590170345371}
-  weaponCamera: {fileID: 3552273761010838855}
-  leftArmTarget: {fileID: 1313909187940047555}
-  _playerAnimator: {fileID: 8288458203555576559}
-  _botAimTarget: {fileID: 0}
-  EditorSelectedGun: {fileID: 7205786764058559029}
 --- !u!1 &4737865597884561334
 GameObject:
   m_ObjectHideFlags: 0
@@ -139764,7 +138810,7 @@ MonoBehaviour:
     Bone: 15
     DamageMultiplier: 1
     collider: {fileID: 2549711323073688689}
-  hitBoxManager: {fileID: 3447696007929158341}
+  hitBoxManager: {fileID: 0}
 --- !u!1 &5023542320337395257
 GameObject:
   m_ObjectHideFlags: 0
@@ -140305,7 +139351,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 746c285d4e3988c408f5bd5c8c39275f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  LocalGun: {fileID: 5931109590671571383}
+  LocalGun: {fileID: 0}
   useCustomPlayerAnimations: 0
   customUpperAnimationID: 20
   customFireAnimationName: Fire
@@ -140353,9 +139399,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7757201380159806971}
-  - component: {fileID: 894093460888392747}
-  - component: {fileID: 3447696007929158341}
-  - component: {fileID: 7578398392396726765}
   m_Layer: 9
   m_Name: RemotePlayer
   m_TagString: Untagged
@@ -140379,109 +139422,6 @@ Transform:
   - {fileID: 6420698944122153164}
   m_Father: {fileID: 7927537779246715915}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &894093460888392747
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5242751669168160845}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 66bd9276f533ee74e90fe270320827e7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_animator: {fileID: 8288458203555576559}
-  dropTiltAngleCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 1
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  blendSmoothness: 8
---- !u!114 &3447696007929158341
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5242751669168160845}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b35fbbe96258ebe439ff984f4b6d8572, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  hitBoxes:
-  - {fileID: 9107026199877725996}
-  - {fileID: 4039447930087297401}
-  - {fileID: 7193694263660079299}
-  - {fileID: 2037186798193199399}
-  - {fileID: 6149756640370269887}
-  - {fileID: 8811718826482669068}
-  - {fileID: 7927471730921246241}
-  - {fileID: 4538597631673784564}
-  - {fileID: 7852074599532341170}
-  - {fileID: 6111046666936970811}
-  managerPerSegments: 1
-  healthManager: {fileID: 5409649720615495890}
---- !u!114 &7578398392396726765
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5242751669168160845}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c010ec987d44dde4ba6a56c2c82e6e50, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ApplyVelocityToRagdoll: 1
-  playerReferences: {fileID: 7177561217160589689}
-  RightHand: {fileID: 4925168233881761263}
-  PelvisBone: {fileID: 4640048076655362297}
-  playerColliders:
-  - {fileID: 2432889932770893694}
-  - {fileID: 25004188341405115}
-  - {fileID: 3177115537542001868}
-  - {fileID: 4656952054510572400}
-  - {fileID: 2549711323073688689}
-  - {fileID: 1574247809809382036}
-  - {fileID: 7692387329256515854}
-  - {fileID: 8952889775557475491}
-  - {fileID: 7069400978347804466}
-  - {fileID: 6080727683971943722}
-  - {fileID: 4524649009426605782}
-  rigidbodies:
-  - {fileID: 1942562393444341083}
-  - {fileID: 7276931825307541728}
-  - {fileID: 2076368640980587913}
-  - {fileID: 2500141953912801140}
-  - {fileID: 1024809345966949299}
-  - {fileID: 274726103862454904}
-  - {fileID: 7331258830548427344}
-  - {fileID: 2247576472493210871}
-  - {fileID: 4701517419611132655}
-  - {fileID: 1989939613622024601}
-  - {fileID: 4556285169503866275}
 --- !u!1 &5253123728583247206
 GameObject:
   m_ObjectHideFlags: 0
@@ -145873,8 +144813,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1894463432328102144}
   - component: {fileID: 1579085653573893746}
-  - component: {fileID: 5931109590671571383}
-  - component: {fileID: 6240814256202410831}
   m_Layer: 8
   m_Name: Grenade Launcher
   m_TagString: Untagged
@@ -145994,97 +144932,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &5931109590671571383
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5490274950401029483}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8c071d91f7520e546897a6105fff4772, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  WeaponID: 7
-  customWeapon: {fileID: 6240814256202410831}
-  CrossHairScale: 25
-  bulletInstanceMethod: 1
-  BulletName: bullet
-  bulletPrefab: {fileID: 1338248142525780293, guid: 9f7247cdad860cb46be5b3c83e2b5407, type: 3}
-  grenade: {fileID: 0}
-  muzzleFlash: {fileID: 7019688373136457811}
-  muzzlePoint: {fileID: 6477347222716529656}
-  weaponFX: {fileID: 0}
-  shell: {fileID: 0}
-  impactEffect: {fileID: 0}
-  AimPosition: {x: -0.067, y: -0.048, z: -0.13}
-  aimRotation: {x: 0, y: 0, z: 0}
-  useSmooth: 1
-  AimSmooth: 14
-  shakerPreset: {fileID: 11400000, guid: 269e68467058807429eec4167697dadb, type: 2}
-  aimZoom: 50
-  CanAuto: 1
-  CanSemi: 1
-  CanSingle: 1
-  pelletsPerShot: 5
-  delayForSecondFireSound: 0.45
-  roundsPerBurst: 3
-  lagBetweenBurst: 0.5
-  OnAmmoLauncher: []
-  ThrowByAnimation: 0
-  impactForce: 10
-  bulletSpeed: 55
-  bulletDropFactor: 1
-  AutoReload: 1
-  m_AllowQuickFire: 0
-  reloadPer: 1
-  bulletsPerClip: 1
-  numberOfClips: 3
-  maxNumberOfClips: 5
-  DelayFire: 0.85
-  delayFireOnSprinting: 0.12
-  spreadMinMax: {x: 1, y: 3}
-  spreadAimMultiplier: 0.5
-  spreadPerSecond: 0.5
-  spread: 0.5
-  decreaseSpreadPerSec: 1
-  isReloading: 0
-  RecoilAmount: 5
-  RecoilSpeed: 7
-  SoundReloadByAnim: 1
-  TakeSound: {fileID: 8300000, guid: c83dde09243fd824490bda86374ca336, type: 3}
-  FireSound: {fileID: 8300000, guid: 62cb5f416648a11419417edc4a9f76b4, type: 3}
-  DryFireSound: {fileID: 8300000, guid: 2e15ae3987c7a7e42884d73e03e5bad0, type: 3}
-  ReloadSound: {fileID: 8300000, guid: 7bdb1633c31cf284e9ca9a4ae56b58e4, type: 3}
-  ReloadSound2: {fileID: 8300000, guid: 6e28555106a46384b85f4c75c6a68614, type: 3}
-  ReloadSound3: {fileID: 8300000, guid: c707bb1d3b39b6348b345760328c1d5b, type: 3}
-  DelaySource: {fileID: 0}
-  weaponRenderers:
-  - {fileID: 6784418872157851696}
-  - {fileID: 8806499951493877034}
-  - {fileID: 4862912523851710797}
-  playerSettings: {fileID: 1176023256682733634}
-  canBeTakenWhenIsEmpty: 1
-  FPState: 0
-  extraDamage: 0
-  extraBullets: 0
-  _aimRecord: 0
-  _defaultPosition: {x: 0, y: 0, z: 0}
-  _defaultRotation: {x: -100, y: 0, z: 0}
---- !u!114 &6240814256202410831
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5490274950401029483}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7ca8a267154347b4fae780fae55070cc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  explosionRadius: 10
 --- !u!1 &5509571712702472477
 GameObject:
   m_ObjectHideFlags: 0
@@ -146760,7 +145607,6 @@ GameObject:
   - component: {fileID: 4678118590170345371}
   - component: {fileID: 6878504222652938746}
   - component: {fileID: 2967010499447242525}
-  - component: {fileID: 2680180840321914995}
   - component: {fileID: 7481291870032865377}
   - component: {fileID: 6636651325814891847}
   - component: {fileID: 1543286443551582395}
@@ -146860,20 +145706,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe89470e7f785a442b4f0e406ee2b574, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &2680180840321914995
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5753903674122895034}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8cb53dc331b3dbb4190ce529fbf7a2c5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  MaxRecoil: 5
-  AutomaticallyComeBack: 1
 --- !u!114 &7481291870032865377
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -147326,7 +146158,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 746c285d4e3988c408f5bd5c8c39275f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  LocalGun: {fileID: 7083260397536293598}
+  LocalGun: {fileID: 0}
   useCustomPlayerAnimations: 0
   customUpperAnimationID: 20
   customFireAnimationName: Fire
@@ -147509,7 +146341,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 746c285d4e3988c408f5bd5c8c39275f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  LocalGun: {fileID: 7648962128372922068}
+  LocalGun: {fileID: 0}
   useCustomPlayerAnimations: 0
   customUpperAnimationID: 20
   customFireAnimationName: Fire
@@ -152900,7 +151732,6 @@ GameObject:
   - component: {fileID: 7069400978347804466}
   - component: {fileID: 4701517419611132655}
   - component: {fileID: 5434591968416056082}
-  - component: {fileID: 4039447930087297401}
   m_Layer: 9
   m_Name: DEF-shin.L
   m_TagString: HitZone
@@ -153020,23 +151851,6 @@ CharacterJoint:
   m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
---- !u!114 &4039447930087297401
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6124623831696317904}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 41d43f426ef246c4fa997eb8ee9b845e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  hitBoxInfo:
-    Bone: 3
-    DamageMultiplier: 1
-    collider: {fileID: 7069400978347804466}
-  hitBoxManager: {fileID: 3447696007929158341}
 --- !u!1 &6144111022941240871
 GameObject:
   m_ObjectHideFlags: 0
@@ -178825,7 +177639,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 746c285d4e3988c408f5bd5c8c39275f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  LocalGun: {fileID: 583209695541532120}
+  LocalGun: {fileID: 0}
   useCustomPlayerAnimations: 0
   customUpperAnimationID: 20
   customFireAnimationName: Fire
@@ -179618,7 +178432,7 @@ MonoBehaviour:
     Bone: 13
     DamageMultiplier: 1
     collider: {fileID: 4656952054510572400}
-  hitBoxManager: {fileID: 3447696007929158341}
+  hitBoxManager: {fileID: 0}
 --- !u!1 &7054051046207650641
 GameObject:
   m_ObjectHideFlags: 0
@@ -180275,7 +179089,7 @@ MonoBehaviour:
     Bone: 16
     DamageMultiplier: 1
     collider: {fileID: 7692387329256515854}
-  hitBoxManager: {fileID: 3447696007929158341}
+  hitBoxManager: {fileID: 0}
 --- !u!1 &7192286668200766016
 GameObject:
   m_ObjectHideFlags: 0
@@ -191195,7 +190009,6 @@ GameObject:
   - component: {fileID: 8952889775557475491}
   - component: {fileID: 2247576472493210871}
   - component: {fileID: 4949016928434630142}
-  - component: {fileID: 9107026199877725996}
   m_Layer: 9
   m_Name: DEF-thigh.L
   m_TagString: HitZone
@@ -191315,23 +190128,6 @@ CharacterJoint:
   m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
---- !u!114 &9107026199877725996
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7611234518360555677}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 41d43f426ef246c4fa997eb8ee9b845e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  hitBoxInfo:
-    Bone: 1
-    DamageMultiplier: 1
-    collider: {fileID: 8952889775557475491}
-  hitBoxManager: {fileID: 3447696007929158341}
 --- !u!1 &7612060332576254840
 GameObject:
   m_ObjectHideFlags: 0
@@ -192512,7 +191308,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 746c285d4e3988c408f5bd5c8c39275f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  LocalGun: {fileID: 7207021843892335838}
+  LocalGun: {fileID: 0}
   useCustomPlayerAnimations: 0
   customUpperAnimationID: 20
   customFireAnimationName: Fire
@@ -218894,7 +217690,6 @@ GameObject:
   m_Component:
   - component: {fileID: 6420698944122153164}
   - component: {fileID: 8288458203555576559}
-  - component: {fileID: 6968105637977312762}
   m_Layer: 0
   m_Name: Player2 [NEW]
   m_TagString: Untagged
@@ -218940,40 +217735,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &6968105637977312762
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8893144881787978236}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a8987dd6d07bc454689eb41183c39f30, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Target: {fileID: 1850593628187638449}
-  Weight: 1
-  Body: 0.15
-  Head: 1
-  Eyes: 1
-  Clamp: 0.5
-  Lerp: 12
-  HandOffset: {x: -5.69, y: -0.55, z: -25.32}
-  AimSightPosition: {x: 0.0019754153, y: -0.0008976222, z: 0.0024663901}
-  useFootPlacement: 1
-  FootLayers:
-    serializedVersion: 2
-    m_Bits: 1
-  FootHeight: 0.38
-  TerrainOffset: 0.15
-  leftKneeTarget: {x: -0.06, y: 0.58, z: 0.92}
-  rightKneeTarget: {x: 0.27, y: 0.65, z: 0.81}
-  leftFeetRotationOffset: {x: 3.28, y: 3.6, z: 0}
-  rightFeetRotationOffset: {x: 0.57, y: -9.32, z: 0}
-  debugFootGizmos: 1
-  editor_previewMode: 0
-  editor_weight: 0
 --- !u!1 &8906159279224277383
 GameObject:
   m_ObjectHideFlags: 0
@@ -224041,7 +222802,6 @@ GameObject:
   m_Component:
   - component: {fileID: 4494727017646471685}
   - component: {fileID: 2840718244655403296}
-  - component: {fileID: 7648962128372922068}
   m_Layer: 8
   m_Name: ShotGun
   m_TagString: Untagged
@@ -224162,91 +222922,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &7648962128372922068
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8946764644029565839}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8c071d91f7520e546897a6105fff4772, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  WeaponID: 2
-  customWeapon: {fileID: 0}
-  CrossHairScale: 25
-  bulletInstanceMethod: 0
-  BulletName: bullet
-  bulletPrefab: {fileID: 0}
-  grenade: {fileID: 0}
-  muzzleFlash: {fileID: 0}
-  muzzlePoint: {fileID: 8978671606520851589}
-  weaponFX: {fileID: 874694117825654461}
-  shell: {fileID: 0}
-  impactEffect: {fileID: 0}
-  AimPosition: {x: -0.1919, y: -0.135, z: -0.29}
-  aimRotation: {x: 0, y: 0, z: 0}
-  useSmooth: 1
-  AimSmooth: 14
-  shakerPreset: {fileID: 11400000, guid: 269e68467058807429eec4167697dadb, type: 2}
-  aimZoom: 50
-  CanAuto: 1
-  CanSemi: 1
-  CanSingle: 1
-  pelletsPerShot: 5
-  delayForSecondFireSound: 0.45
-  roundsPerBurst: 3
-  lagBetweenBurst: 0.5
-  OnAmmoLauncher: []
-  ThrowByAnimation: 0
-  impactForce: 30
-  bulletSpeed: 200
-  bulletDropFactor: 1
-  AutoReload: 1
-  m_AllowQuickFire: 1
-  reloadPer: 0
-  bulletsPerClip: 5
-  numberOfClips: 5
-  maxNumberOfClips: 7
-  DelayFire: 0.85
-  delayFireOnSprinting: 0.12
-  spreadMinMax: {x: 3, y: 6}
-  spreadAimMultiplier: 0.7
-  spreadPerSecond: 0.5
-  spread: 0.5
-  decreaseSpreadPerSec: 1
-  isReloading: 0
-  RecoilAmount: 5
-  RecoilSpeed: 7
-  SoundReloadByAnim: 1
-  TakeSound: {fileID: 8300000, guid: c707bb1d3b39b6348b345760328c1d5b, type: 3}
-  FireSound: {fileID: 8300000, guid: 110e780bfe912694b90a55b5f0f17344, type: 3}
-  DryFireSound: {fileID: 8300000, guid: 2e15ae3987c7a7e42884d73e03e5bad0, type: 3}
-  ReloadSound: {fileID: 8300000, guid: 7bdb1633c31cf284e9ca9a4ae56b58e4, type: 3}
-  ReloadSound2: {fileID: 8300000, guid: 6e28555106a46384b85f4c75c6a68614, type: 3}
-  ReloadSound3: {fileID: 8300000, guid: c707bb1d3b39b6348b345760328c1d5b, type: 3}
-  DelaySource: {fileID: 3373812330623877794}
-  weaponRenderers:
-  - {fileID: 2707216687828509011}
-  - {fileID: 5453001974200091749}
-  - {fileID: 5247622474126823798}
-  - {fileID: 8608111610118810477}
-  - {fileID: 4176930757611647822}
-  - {fileID: 7578197162887609122}
-  - {fileID: 4592739674257924530}
-  - {fileID: 8040621055288067244}
-  - {fileID: 7340453256755484769}
-  - {fileID: 6947206827398685753}
-  playerSettings: {fileID: 1176023256682733634}
-  canBeTakenWhenIsEmpty: 1
-  FPState: 0
-  extraDamage: 0
-  extraBullets: 0
-  _aimRecord: 0
-  _defaultPosition: {x: -100, y: 0, z: 0}
-  _defaultRotation: {x: -100, y: 0, z: 0}
 --- !u!1 &8997192351139198022
 GameObject:
   m_ObjectHideFlags: 0

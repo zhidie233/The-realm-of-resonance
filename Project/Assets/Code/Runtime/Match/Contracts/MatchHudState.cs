@@ -8,7 +8,7 @@ using System.Runtime.CompilerServices;
 [assembly: InternalsVisibleTo("Resonance.UI")]
 [assembly: InternalsVisibleTo("Resonance.Bootstrap")]
 [assembly: InternalsVisibleTo("Resonance.Tests.PlayMode")]
-[assembly: InternalsVisibleTo("Resonance.Legacy.MatchAssets")]
+[assembly: InternalsVisibleTo("Resonance.MatchAssets")]
 
 namespace Resonance.Core
 {

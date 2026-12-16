@@ -4,12 +4,10 @@
   "references": [
     "Resonance.Runtime",
     "Resonance.UI",
-    "Resonance.Legacy.MatchAssets",
     "Resonance.Runtime.Input",
     "Resonance.Runtime.Configuration",
     "Resonance.Runtime.Actors",
     "Resonance.Runtime.Combat",
-    "PhotonUnityNetworking",
     "Unity.Addressables",
     "VContainer",
     "Resonance.Domain",

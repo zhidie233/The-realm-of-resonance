@@ -1409,9 +1409,17 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 5935049725974631252, guid: c3c2b2b588061954dbb6044474df0805, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 6397075775742533634, guid: c3c2b2b588061954dbb6044474df0805, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6958402624846360723, guid: c3c2b2b588061954dbb6044474df0805, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 6961162238311823719, guid: c3c2b2b588061954dbb6044474df0805, type: 3}
       propertyPath: m_IsActive
@@ -1433,6 +1441,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 7293373069290896260, guid: c3c2b2b588061954dbb6044474df0805, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 7488520140739175412, guid: c3c2b2b588061954dbb6044474df0805, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -1444,6 +1456,18 @@ PrefabInstance:
     - target: {fileID: 7489010081291640550, guid: c3c2b2b588061954dbb6044474df0805, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7715940533259435398, guid: c3c2b2b588061954dbb6044474df0805, type: 3}
+      propertyPath: onOpen.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7715940533259435398, guid: c3c2b2b588061954dbb6044474df0805, type: 3}
+      propertyPath: onClose.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8128191141148353923, guid: c3c2b2b588061954dbb6044474df0805, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 8964663849657130499, guid: c3c2b2b588061954dbb6044474df0805, type: 3}
       propertyPath: m_IsActive
@@ -1497,6 +1521,28 @@ PrefabInstance:
     - {fileID: 114730178175750926, guid: c3c2b2b588061954dbb6044474df0805, type: 3}
     - {fileID: 114909912270042796, guid: c3c2b2b588061954dbb6044474df0805, type: 3}
     - {fileID: 7989538011632508229, guid: c3c2b2b588061954dbb6044474df0805, type: 3}
+    - {fileID: 114898432356870366, guid: c3c2b2b588061954dbb6044474df0805, type: 3}
+    - {fileID: 6961162238311823717, guid: c3c2b2b588061954dbb6044474df0805, type: 3}
+    - {fileID: 3504327753775150113, guid: c3c2b2b588061954dbb6044474df0805, type: 3}
+    - {fileID: 6961162239280926443, guid: c3c2b2b588061954dbb6044474df0805, type: 3}
+    - {fileID: 7488520140739175415, guid: c3c2b2b588061954dbb6044474df0805, type: 3}
+    - {fileID: 1848568285, guid: c3c2b2b588061954dbb6044474df0805, type: 3}
+    - {fileID: 7246330177876021829, guid: c3c2b2b588061954dbb6044474df0805, type: 3}
+    - {fileID: 7279558544922819069, guid: c3c2b2b588061954dbb6044474df0805, type: 3}
+    - {fileID: 8965998805542312979, guid: c3c2b2b588061954dbb6044474df0805, type: 3}
+    - {fileID: 8093693292938711182, guid: c3c2b2b588061954dbb6044474df0805, type: 3}
+    - {fileID: 7877002106390793944, guid: c3c2b2b588061954dbb6044474df0805, type: 3}
+    - {fileID: 8755873458497409025, guid: c3c2b2b588061954dbb6044474df0805, type: 3}
+    - {fileID: 6038931729975355335, guid: c3c2b2b588061954dbb6044474df0805, type: 3}
+    - {fileID: 8964663850138476594, guid: c3c2b2b588061954dbb6044474df0805, type: 3}
+    - {fileID: 7585736347866305138, guid: c3c2b2b588061954dbb6044474df0805, type: 3}
+    - {fileID: 114927907295576424, guid: c3c2b2b588061954dbb6044474df0805, type: 3}
+    - {fileID: 8964663848688717647, guid: c3c2b2b588061954dbb6044474df0805, type: 3}
+    - {fileID: 7520354490486437443, guid: c3c2b2b588061954dbb6044474df0805, type: 3}
+    - {fileID: 114144780290129726, guid: c3c2b2b588061954dbb6044474df0805, type: 3}
+    - {fileID: 8965787463013684961, guid: c3c2b2b588061954dbb6044474df0805, type: 3}
+    - {fileID: 7385004447642220524, guid: c3c2b2b588061954dbb6044474df0805, type: 3}
+    - {fileID: 8964663849657130497, guid: c3c2b2b588061954dbb6044474df0805, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 4546315386055472, guid: c3c2b2b588061954dbb6044474df0805, type: 3}
@@ -1574,11 +1620,6 @@ MonoBehaviour:
 --- !u!1 &1417929750861243803 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5499869203791490297, guid: c3c2b2b588061954dbb6044474df0805, type: 3}
-  m_PrefabInstance: {fileID: 6916977614902053218}
-  m_PrefabAsset: {fileID: 0}
---- !u!225 &2356682858173940606 stripped
-CanvasGroup:
-  m_CorrespondingSourceObject: {fileID: 9172307336556251676, guid: c3c2b2b588061954dbb6044474df0805, type: 3}
   m_PrefabInstance: {fileID: 6916977614902053218}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &2441129825928363068 stripped
@@ -2015,7 +2056,6 @@ MonoBehaviour:
   resonance: {fileID: 5578860101265408086}
   clock: {fileID: 2442852943472364230}
   spawnProtection: {fileID: 2442841324082039842}
-  crosshair: {fileID: 2356682858173940606}
   freeScore: {fileID: 2516384441344560187}
   teamScore: {fileID: 3307853367422592119}
   flagScore: {fileID: 6636720042752771114}
@@ -2023,8 +2063,12 @@ MonoBehaviour:
   waitingForPlayers: {fileID: 4600429761002945040}
   teamOne: {fileID: 6714648175169714422}
   teamTwo: {fileID: 7791804959610422200}
+  teamOneBackground: {fileID: 0}
+  teamTwoBackground: {fileID: 0}
   flagOne: {fileID: 8622987215556962505}
   flagTwo: {fileID: 8242415557998447484}
+  flagOneIcon: {fileID: 0}
+  flagTwoIcon: {fileID: 0}
   roundFinish: {fileID: 8062722839343798882}
   finalTitle: {fileID: 7552535378649641682}
   winnerText: {fileID: 893072484359500569}
@@ -2042,6 +2086,20 @@ MonoBehaviour:
   prematchText: {fileID: 4041653504623385944}
   prematchSource: {fileID: 6834426275010129480}
   prematchAudio: {fileID: 8300000, guid: c39eb25ad5f145c418e0f58df48e1503, type: 3}
+  damageIndicator: {fileID: 0}
+  killFeed: {fileID: 0}
+  markers: {fileID: 0}
+  combatFeedback: {fileID: 0}
+  cameraFeedback: {fileID: 0}
+  pingTracker: {fileID: 0}
+  pingText: {fileID: 0}
+  pingWarning: {fileID: 0}
+  idleWarning: {fileID: 0}
+  idleCountdown: {fileID: 0}
+  equipment: {fileID: 0}
+  equipmentContent: {fileID: 0}
+  equipmentHighlight: {fileID: 0}
+  equipmentIcons: []
 --- !u!114 &5185998959228270110
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2073,6 +2131,11 @@ MonoBehaviour:
   capacity: {fileID: 2443104337281782900}
   changeTeam: {fileID: 6916095411750444210}
   spectator: {fileID: 4276602142914363986}
+  resume: {fileID: 0}
+  joinFree: {fileID: 0}
+  joinFirst: {fileID: 0}
+  joinSecond: {fileID: 0}
+  leaveSpectatorWithEscape: 0
   freeTable: {fileID: 8579300702179349109}
   firstTable: {fileID: 8360708337881527007}
   secondTable: {fileID: 5647645691322458104}

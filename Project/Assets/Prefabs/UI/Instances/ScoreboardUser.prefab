@@ -82,7 +82,7 @@ MonoBehaviour:
   m_text: 000
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
-  m_sharedMaterial: {fileID: -2996529710204131526, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
+  m_sharedMaterial: {fileID: 1233260259727158700, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -160,7 +160,6 @@ GameObject:
   - component: {fileID: 222625493057785466}
   - component: {fileID: 114957297195294992}
   - component: {fileID: 114538755099920836}
-  - component: {fileID: 114742302339117544}
   - component: {fileID: 114749365983361390}
   m_Layer: 5
   m_Name: ScoreboardUser
@@ -253,26 +252,6 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
---- !u!114 &114742302339117544
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1218010188959750}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9eb6f9c6f300fe44d8b6cfdda6993496, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  NameText: {fileID: 208182130976029625}
-  KillsText: {fileID: 6711691068993249748}
-  DeathsText: {fileID: 547453072774227922}
-  ScoreText: {fileID: 3855360652103116531}
-  KickButton: {fileID: 1350524702036920}
-  LevelIcon: {fileID: 114992666121387904}
-  levelNumberText: {fileID: 0}
-  localHighlight: {fileID: 196216577285880039}
 --- !u!114 &114749365983361390
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -317,7 +296,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 114742302339117544}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: 
         m_MethodName: OnClick
         m_Mode: 1
@@ -397,7 +376,7 @@ MonoBehaviour:
   m_text: <b>[CLAN HERE]</b> PLAYER NAME
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
-  m_sharedMaterial: {fileID: -2996529710204131526, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
+  m_sharedMaterial: {fileID: 1233260259727158700, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -531,7 +510,7 @@ MonoBehaviour:
   m_text: KICK
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
-  m_sharedMaterial: {fileID: -2996529710204131526, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
+  m_sharedMaterial: {fileID: 1233260259727158700, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -718,7 +697,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 114742302339117544}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: 
         m_MethodName: Kick
         m_Mode: 1
@@ -812,7 +791,7 @@ MonoBehaviour:
   m_text: 000
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
-  m_sharedMaterial: {fileID: -2996529710204131526, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
+  m_sharedMaterial: {fileID: 1233260259727158700, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -960,7 +939,7 @@ MonoBehaviour:
   m_text: 000
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
-  m_sharedMaterial: {fileID: -2996529710204131526, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
+  m_sharedMaterial: {fileID: 1233260259727158700, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

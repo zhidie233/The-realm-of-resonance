@@ -5,8 +5,7 @@ using VContainer.Unity;
 [assembly: InternalsVisibleTo("Resonance.Tests.PlayMode")]
 [assembly: InternalsVisibleTo("Resonance.UI")]
 [assembly: InternalsVisibleTo("Resonance.Bootstrap")]
-[assembly: InternalsVisibleTo("Resonance.Legacy.Lobby")]
-[assembly: InternalsVisibleTo("Resonance.Legacy.MatchAssets")]
+[assembly: InternalsVisibleTo("Resonance.MatchAssets")]
 
 namespace Resonance.Core
 {

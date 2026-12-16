@@ -54,39 +54,6 @@ namespace Resonance.Editor
             Debug.Log($"[ArchitectureAudit] Missing Script 扫描完成，共发现 {missingCount} 处问题。");
         }
 
-        [MenuItem("工具/架构校验/校验 FirearmController 预制体序列化完整性")]
-        public static void ValidateFirearmPrefabSerialization()
-        {
-            string[] prefabGuids = AssetDatabase.FindAssets("t:Prefab", new[] { "Assets/Resources", "Assets/Art/Player" });
-            int checkedWeapons = 0;
-            int warnings = 0;
-
-            foreach (string guid in prefabGuids)
-            {
-                string path = AssetDatabase.GUIDToAssetPath(guid);
-                GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
-                if (prefab == null) continue;
-
-                FirearmController[] weapons = prefab.GetComponentsInChildren<FirearmController>(true);
-                foreach (var weapon in weapons)
-                {
-                    checkedWeapons++;
-                    if (weapon.WeaponID < 0)
-                    {
-                        warnings++;
-                        Debug.LogWarning($"[FirearmAudit] {path} -> {weapon.name} WeaponID 无效 ({weapon.WeaponID})", prefab);
-                    }
-                    if (weapon.bulletsPerClip <= 0 && weapon.Info != null && weapon.Info.Type != Foundation.FirearmType.Knife)
-                    {
-                        warnings++;
-                        Debug.LogWarning($"[FirearmAudit] {path} -> {weapon.name} bulletsPerClip={weapon.bulletsPerClip}", prefab);
-                    }
-                }
-            }
-
-            Debug.Log($"[ArchitectureAudit] FirearmController 校验完成：检查 {checkedWeapons} 个武器组件，告警 {warnings} 项。");
-        }
-
         [MenuItem("工具/架构校验/校验 ProjectConfigRoot 与共鸣配置完整性")]
         public static void ValidateProjectConfigAndResonance()
         {

@@ -13,13 +13,13 @@ namespace Resonance.UI
         [SerializeField] private Image TeamColorImg;
         [SerializeField] private GameObject ReadyUI;
         [SerializeField] private GameObject KickButton;
-        [SerializeField] private GameObject MasterClientUI;
+        [SerializeField] private GameObject HostUI;
 
         internal void SetInfo(ReadyRoomPlayer player)
         {
             NameText.text = player.Nickname;
             TeamColorImg.color = player.Team.GetTeamColor();
-            MasterClientUI.SetActive(player.IsHost);
+            HostUI.SetActive(player.IsHost);
             ReadyUI.SetActive(player.IsReady);
             if (KickButton != null) KickButton.SetActive(false);
             LevelImg.gameObject.SetActive(false);

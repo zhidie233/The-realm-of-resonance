@@ -194,7 +194,7 @@ MonoBehaviour:
   m_text: "<b>\u6E38\u73A9\u4E2D\u73A9\u5BB6\u6570\u91CF:</b> 000"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
-  m_sharedMaterial: {fileID: -2996529710204131526, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
+  m_sharedMaterial: {fileID: 1233260259727158700, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -328,7 +328,7 @@ MonoBehaviour:
   m_text: 500
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5a2f667984e135a46a2d5ac196dd9701, type: 2}
-  m_sharedMaterial: {fileID: -1921993507190256839, guid: 5a2f667984e135a46a2d5ac196dd9701, type: 2}
+  m_sharedMaterial: {fileID: 4438766600844200339, guid: 5a2f667984e135a46a2d5ac196dd9701, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -647,7 +647,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 7546120266444376574}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: 
         m_MethodName: ChangeOnlineFirst
         m_Mode: 1
@@ -875,7 +875,6 @@ MonoBehaviour:
   LevelIcon: {fileID: 114810446750279314}
   PlayerNameField: {fileID: 4176058076152560393}
   ServersDropdown: {fileID: 7578582115460496595}
-  FriendUI: {fileID: 7546120266444376574}
   m_LevelUI:
     Root: {fileID: 1276765611147854}
     Icon: {fileID: 6741993581845516436}
@@ -1341,7 +1340,7 @@ MonoBehaviour:
   m_text: "<b>\u623F\u95F4\u6570\u91CF:</b> 000"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
-  m_sharedMaterial: {fileID: -2996529710204131526, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
+  m_sharedMaterial: {fileID: 1233260259727158700, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1510,7 +1509,7 @@ MonoBehaviour:
   m_text: "<b>\u73A9\u5BB6\u5728\u7EBF:</b> 000"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: bf8abd9b6193f2641a154edace97b11a, type: 2}
-  m_sharedMaterial: {fileID: 9126626382535984549, guid: bf8abd9b6193f2641a154edace97b11a, type: 2}
+  m_sharedMaterial: {fileID: -7350836072581872411, guid: bf8abd9b6193f2641a154edace97b11a, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3212,7 +3211,7 @@ MonoBehaviour:
   m_text: PLAYER NAME
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
-  m_sharedMaterial: {fileID: -2996529710204131526, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
+  m_sharedMaterial: {fileID: 1233260259727158700, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3729,7 +3728,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2173270405182353943}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: 
         m_MethodName: SetShow
         m_Mode: 1
@@ -4311,7 +4310,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2173621326741387341}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: 
         m_MethodName: AddFriend
         m_Mode: 1
@@ -5071,7 +5070,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2173270405182353943}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: 
         m_MethodName: OnClickSend
         m_Mode: 1
@@ -6117,7 +6116,7 @@ MonoBehaviour:
   m_text: "<b>\u5927\u5385\u73A9\u5BB6\u6570\u91CF:</b> 000"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
-  m_sharedMaterial: {fileID: -2996529710204131526, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
+  m_sharedMaterial: {fileID: 1233260259727158700, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -6758,7 +6757,6 @@ GameObject:
   - component: {fileID: 224985727202006876}
   - component: {fileID: 222707721000519944}
   - component: {fileID: 114940389108029428}
-  - component: {fileID: 2173621326741387341}
   m_Layer: 5
   m_Name: AddFriend
   m_TagString: Untagged
@@ -8229,7 +8227,7 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
+  m_Children: []
   m_Father: {fileID: 5689433044258621632}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -9360,7 +9358,7 @@ MonoBehaviour:
   m_text: 'PING:'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
-  m_sharedMaterial: {fileID: -2996529710204131526, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
+  m_sharedMaterial: {fileID: 1233260259727158700, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -9801,7 +9799,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 7546120266444376574}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: 
         m_MethodName: ToggleView
         m_Mode: 1
@@ -11379,7 +11377,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2103220442394308870}
-  - component: {fileID: 2173270405182353943}
   m_Layer: 5
   m_Name: Lobby Chat
   m_TagString: Untagged
@@ -11407,33 +11404,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &2173270405182353943
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2173270405182353936}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4dd2055d0cc1ad43bd45ff9d8a67398, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ChannelsToJoinOnConnect:
-  - Global
-  HistoryLengthToFetch: 0
-  ShowState: 1
-  ChatRoot: {fileID: 6631396264183239932}
-  ChatButton: {fileID: 1376923552495296}
-  ChatPanel: {fileID: 6852311545162291004}
-  InputFieldChat: {fileID: 6630615544644264299}
-  CurrentChannelText: {fileID: 6629893205929578827}
-  ChannelText: {fileID: 6630575036216347995}
-  ChatAnimator: {fileID: 6724834354078193070}
-  Title: {fileID: 926300045671419356}
-  StateText: {fileID: 6629866535925679187}
-  UserIdText: {fileID: 6630643839918617187}
-  TestLength: 2048
 --- !u!1 &2173360083028277582
 GameObject:
   m_ObjectHideFlags: 0
@@ -11569,7 +11539,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2103292265688990726}
-  - component: {fileID: 2286623371126520274}
   m_Layer: 5
   m_Name: Server Statistics
   m_TagString: Untagged
@@ -11597,27 +11566,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: -1.0999756}
   m_SizeDelta: {x: 0, y: 18}
   m_Pivot: {x: 0.5, y: 0}
---- !u!114 &2286623371126520274
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2173400710603471362}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 42278cfb50d2dab42ae499fa286e6f7b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  RandomTime: 1
-  UpdateEach: 5
-  RootUI: {fileID: 6629719273203727348}
-  AllRoomText: {fileID: 7578126579798120739}
-  AllPlayerText: {fileID: 7577731602905297491}
-  AllPlayerInRoomText: {fileID: 7577912194036648755}
-  AllPlayerInLobbyText: {fileID: 7577852918224080515}
-  PingText: {fileID: 7577869730001265399}
-  PingImage: {fileID: 6746111538783875040}
 --- !u!1 &2173530703854261976
 GameObject:
   m_ObjectHideFlags: 0
@@ -11627,9 +11575,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2103831097137462136}
-  - component: {fileID: 2286120199360215142}
-  - component: {fileID: 2284519300544583242}
-  - component: {fileID: 2286578857751703186}
   m_Layer: 5
   m_Name: Ready Room
   m_TagString: Untagged
@@ -11657,74 +11602,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &2286120199360215142
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2173530703854261976}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 22095d74d4d4e934594746eb43e77c3c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  readyPlayers: 
---- !u!114 &2284519300544583242
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2173530703854261976}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4135c289897f75b4887137bab7849396, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Content: {fileID: 6630395746718107476}
-  ReadyPlayerPrefab: {fileID: 1789915819525554, guid: f35d85f768594ac49ab73956cf395cbd, type: 3}
-  LoadingMapUI: {fileID: 7578110631714512068}
-  StartScreen: {fileID: 7578712052387223758}
-  waitingRequiredPlayersUI: {fileID: 6631396264379465702}
-  PlayerListPanel: {fileID: 6853037545697572158}
-  RoomNameText: {fileID: 3098812988568205771}
-  MapNameText: {fileID: 5688110202616169885}
-  GameModeText: {fileID: 926011321703901839}
-  TimeText: {fileID: 7578063756853354435}
-  GoalText: {fileID: 926411555154018857}
-  BotsText: {fileID: 6629737947489829227}
-  PlayerCountText: {fileID: 7578324012561279155}
-  MapPreview: {fileID: 957244714334090910}
-  PlayerListHeaders:
-  - {fileID: 224018395611738898}
-  - {fileID: 224692536272602232}
-  readyButtons:
-  - {fileID: 7545912433090671400}
-  - {fileID: 7546321857400174384}
---- !u!114 &2286578857751703186
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2173530703854261976}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aa584fbee541324448dd18d8409c7a41, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ObservedComponentsFoldoutOpen: 1
-  Group: 0
-  prefixField: -1
-  Synchronization: 0
-  OwnershipTransfer: 0
-  observableSearch: 0
-  ObservedComponents:
-  - {fileID: 0}
-  sceneViewId: 0
-  InstantiationId: 0
-  isRuntimeInstantiated: 0
 --- !u!1 &2173828747243418094
 GameObject:
   m_ObjectHideFlags: 0
@@ -17767,7 +17644,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 7546120266444376574}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: 
         m_MethodName: ToggleView
         m_Mode: 1
@@ -18026,7 +17903,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2284519300544583242}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: 
         m_MethodName: LeaveRoom
         m_Mode: 6
@@ -19360,7 +19237,7 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
+  m_Children: []
   m_Father: {fileID: 5689433044258621632}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -19730,7 +19607,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 5689433043393195849}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: 
         m_MethodName: Remove
         m_Mode: 1
@@ -19863,7 +19740,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 5689433043393195849}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: 
         m_MethodName: JoinRoom
         m_Mode: 1
@@ -20036,7 +19913,6 @@ GameObject:
   - component: {fileID: 5689433043398987887}
   - component: {fileID: 5689433043399224079}
   - component: {fileID: 5689433043393313085}
-  - component: {fileID: 5689433043393195849}
   m_Layer: 5
   m_Name: Friend (Template)
   m_TagString: Untagged
@@ -20765,8 +20641,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 5689433044677356673}
-        m_TargetAssemblyTypeName: SingleSettingsSlider,
-          Assembly-CSharp
+        m_TargetAssemblyTypeName: SingleSettingsSlider, Assembly-CSharp
         m_MethodName: UpdateValue
         m_Mode: 0
         m_Arguments:
@@ -22237,7 +22112,7 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
+  m_Children: []
   m_Father: {fileID: 5689433044258621632}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -22404,7 +22279,6 @@ GameObject:
   - component: {fileID: 5689433043849549447}
   - component: {fileID: 5689433043849549445}
   - component: {fileID: 5689433043849549446}
-  - component: {fileID: 5689433043849549444}
   m_Layer: 5
   m_Name: Empty
   m_TagString: Untagged
@@ -23189,7 +23063,7 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
+  m_Children: []
   m_Father: {fileID: 5689433044258621632}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -24594,7 +24468,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2284519300544583242}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: 
         m_MethodName: EnterAsSpectator
         m_Mode: 1
@@ -24786,7 +24660,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 7546120266444376574}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: 
         m_MethodName: ToggleView
         m_Mode: 1
@@ -26228,7 +26102,7 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
+  m_Children: []
   m_Father: {fileID: 5689433044258621632}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -28421,7 +28295,7 @@ MonoBehaviour:
   m_text: "\u521B\u5EFA\u623F\u95F4"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5a2f667984e135a46a2d5ac196dd9701, type: 2}
-  m_sharedMaterial: {fileID: -1921993507190256839, guid: 5a2f667984e135a46a2d5ac196dd9701, type: 2}
+  m_sharedMaterial: {fileID: 4438766600844200339, guid: 5a2f667984e135a46a2d5ac196dd9701, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -29299,7 +29173,7 @@ MonoBehaviour:
   m_text: "\u8BF7\u8F93\u5165\u6587\u672C"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
-  m_sharedMaterial: {fileID: -2996529710204131526, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
+  m_sharedMaterial: {fileID: 1233260259727158700, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -31361,7 +31235,7 @@ MonoBehaviour:
   m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5a2f667984e135a46a2d5ac196dd9701, type: 2}
-  m_sharedMaterial: {fileID: -1921993507190256839, guid: 5a2f667984e135a46a2d5ac196dd9701, type: 2}
+  m_sharedMaterial: {fileID: 4438766600844200339, guid: 5a2f667984e135a46a2d5ac196dd9701, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -31645,7 +31519,7 @@ MonoBehaviour:
   m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5a2f667984e135a46a2d5ac196dd9701, type: 2}
-  m_sharedMaterial: {fileID: -1921993507190256839, guid: 5a2f667984e135a46a2d5ac196dd9701, type: 2}
+  m_sharedMaterial: {fileID: 4438766600844200339, guid: 5a2f667984e135a46a2d5ac196dd9701, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -34489,7 +34363,7 @@ MonoBehaviour:
   m_text: "\u200B"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5a2f667984e135a46a2d5ac196dd9701, type: 2}
-  m_sharedMaterial: {fileID: -1921993507190256839, guid: 5a2f667984e135a46a2d5ac196dd9701, type: 2}
+  m_sharedMaterial: {fileID: 4438766600844200339, guid: 5a2f667984e135a46a2d5ac196dd9701, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -36413,7 +36287,7 @@ MonoBehaviour:
   m_text: "\u641C\u7D22\u623F\u95F4"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5a2f667984e135a46a2d5ac196dd9701, type: 2}
-  m_sharedMaterial: {fileID: -1921993507190256839, guid: 5a2f667984e135a46a2d5ac196dd9701, type: 2}
+  m_sharedMaterial: {fileID: 4438766600844200339, guid: 5a2f667984e135a46a2d5ac196dd9701, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -36963,7 +36837,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 6742322525640472602}
   m_HandleRect: {fileID: 6853102918602466332}
   m_Direction: 2
-  m_Value: 1
+  m_Value: 0.20000488
   m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
@@ -38212,7 +38086,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -0.00053752115}
+  m_AnchoredPosition: {x: 0, y: 19.99995}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &6742260048637690494
@@ -39210,7 +39084,7 @@ MonoBehaviour:
   m_text: "\u5168\u5C40"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5a2f667984e135a46a2d5ac196dd9701, type: 2}
-  m_sharedMaterial: {fileID: -1921993507190256839, guid: 5a2f667984e135a46a2d5ac196dd9701, type: 2}
+  m_sharedMaterial: {fileID: 4438766600844200339, guid: 5a2f667984e135a46a2d5ac196dd9701, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -39839,7 +39713,7 @@ MonoBehaviour:
   m_text: "\u804A\u5929"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5a2f667984e135a46a2d5ac196dd9701, type: 2}
-  m_sharedMaterial: {fileID: -1921993507190256839, guid: 5a2f667984e135a46a2d5ac196dd9701, type: 2}
+  m_sharedMaterial: {fileID: 4438766600844200339, guid: 5a2f667984e135a46a2d5ac196dd9701, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -40148,7 +40022,7 @@ MonoBehaviour:
   m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5a2f667984e135a46a2d5ac196dd9701, type: 2}
-  m_sharedMaterial: {fileID: -1921993507190256839, guid: 5a2f667984e135a46a2d5ac196dd9701, type: 2}
+  m_sharedMaterial: {fileID: 4438766600844200339, guid: 5a2f667984e135a46a2d5ac196dd9701, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -44010,8 +43884,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 6631396265000274209}
-        m_TargetAssemblyTypeName: SingleSettingsSlider,
-          Assembly-CSharp
+        m_TargetAssemblyTypeName: SingleSettingsSlider, Assembly-CSharp
         m_MethodName: UpdateValue
         m_Mode: 0
         m_Arguments:
@@ -49404,8 +49277,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 6631396265062668105}
-        m_TargetAssemblyTypeName: SingleSettingsSlider,
-          Assembly-CSharp
+        m_TargetAssemblyTypeName: SingleSettingsSlider, Assembly-CSharp
         m_MethodName: UpdateValue
         m_Mode: 0
         m_Arguments:
@@ -51948,7 +51820,7 @@ MonoBehaviour:
   m_text: "\u9996\u9875"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5a2f667984e135a46a2d5ac196dd9701, type: 2}
-  m_sharedMaterial: {fileID: -1921993507190256839, guid: 5a2f667984e135a46a2d5ac196dd9701, type: 2}
+  m_sharedMaterial: {fileID: 4438766600844200339, guid: 5a2f667984e135a46a2d5ac196dd9701, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -53572,8 +53444,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 6631396265116612752}
-        m_TargetAssemblyTypeName: SingleSettingsSlider,
-          Assembly-CSharp
+        m_TargetAssemblyTypeName: SingleSettingsSlider, Assembly-CSharp
         m_MethodName: UpdateValue
         m_Mode: 0
         m_Arguments:
@@ -58063,8 +57934,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 6631396265908360366}
-        m_TargetAssemblyTypeName: SingleSettingsSlider,
-          Assembly-CSharp
+        m_TargetAssemblyTypeName: SingleSettingsSlider, Assembly-CSharp
         m_MethodName: UpdateValue
         m_Mode: 0
         m_Arguments:
@@ -62990,7 +62860,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2284519300544583242}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: 
         m_MethodName: MasterStartTheGame
         m_Mode: 1
@@ -63194,7 +63064,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7652142325300590226}
-  - component: {fileID: 7546120266444376574}
   m_Layer: 5
   m_Name: Friend List
   m_TagString: Untagged
@@ -63345,7 +63214,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2284519300544583242}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: 
         m_MethodName: SetLocalReady
         m_Mode: 1

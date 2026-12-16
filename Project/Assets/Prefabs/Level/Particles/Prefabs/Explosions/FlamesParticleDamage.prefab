@@ -9663,7 +9663,6 @@ GameObject:
   - component: {fileID: 4810931561213148}
   - component: {fileID: 198971089548569226}
   - component: {fileID: 199120615063370012}
-  - component: {fileID: 114517304900910144}
   - component: {fileID: 82592183813215588}
   - component: {fileID: 7923239398401527886}
   m_Layer: 2
@@ -14301,20 +14300,6 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
---- !u!114 &114517304900910144
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1776588712481692}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4c1a4b14a3aac524b9c2c2b47ae036fa, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Type: 0
-  Damage: 5
 --- !u!82 &82592183813215588
 AudioSource:
   m_ObjectHideFlags: 0

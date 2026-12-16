@@ -1,8 +1,7 @@
 using System;
 using System.Linq;
-using Resonance.Actors;
+using Resonance.Combat;
 using Resonance.Core;
-using Resonance.Multiplayer;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine;
@@ -172,13 +171,12 @@ namespace Resonance.Editor
                 ShowMissing("项目主配置");
                 return;
             }
-            MountEquipment(configuration.Team1Name, configuration.Team1PlayerPrefab?.GetComponent<PlayerNetworkHandler>()?.PlayerReferences);
-            MountEquipment(configuration.Team2Name, configuration.Team2PlayerPrefab?.GetComponent<PlayerNetworkHandler>()?.PlayerReferences);
+            MountEquipment(configuration.Team1Name, configuration.Team1PlayerPrefab?.GetComponentInChildren<FirearmInventory>(true));
+            MountEquipment(configuration.Team2Name, configuration.Team2PlayerPrefab?.GetComponentInChildren<FirearmInventory>(true));
         }
 
-        private void MountEquipment(string team, PlayerRig actor)
+        private void MountEquipment(string team, FirearmInventory inventory)
         {
-            var inventory = actor != null ? actor.gunManager : null;
             if (inventory == null)
             {
                 ShowMissing($"{team}的角色装备");

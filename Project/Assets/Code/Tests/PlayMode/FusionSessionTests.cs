@@ -125,8 +125,8 @@ namespace Resonance.Tests.PlayMode
             yield return WaitFor(() => runner.TryGetPlayerObject(runner.LocalPlayer, out _),
                 "Opening the map directly did not spawn a Fusion actor.");
             Assert.That(FindArena(runner).gameObject.scene, Is.EqualTo(openMap));
-            Assert.That(openMap.GetRootGameObjects().Any(root =>
-                root.GetComponentInChildren<Resonance.Multiplayer.GameController>(true) != null), Is.False);
+            Assert.That(openMap.GetRootGameObjects().SelectMany(root =>
+                root.GetComponentsInChildren<FusionSandboxArena>(true)), Is.EqualTo(new[] { FindArena(runner) }));
 
             var hud = FusionMatchHudSource.Attach(openMap, session);
             FusionSandboxReturn.Watch(session, hud);
@@ -618,8 +618,8 @@ namespace Resonance.Tests.PlayMode
             Assert.That(arena.UsesMap, Is.True);
             var player = runner.GetPlayerObject(runner.LocalPlayer);
             Assert.That(Vector3.Distance(player.transform.position, arena.Bot.transform.position), Is.GreaterThan(0.5f));
-            Assert.That(UnityEngine.Object.FindObjectsOfType<Resonance.Multiplayer.GameController>()
-                .Any(controller => controller.gameObject.scene == arena.gameObject.scene), Is.False);
+            Assert.That(UnityEngine.Object.FindObjectsOfType<FusionSandboxArena>()
+                .Single(candidate => candidate.gameObject.scene == arena.gameObject.scene), Is.SameAs(arena));
         }
 
         private static FusionSandboxArena FindArena(NetworkRunner runner) =>

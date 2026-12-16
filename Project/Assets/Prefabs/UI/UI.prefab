@@ -159,7 +159,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 224497800976444734}
-  - component: {fileID: 114144780290129726}
   m_Layer: 5
   m_Name: MatchInfo
   m_TagString: Untagged
@@ -187,27 +186,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &114144780290129726
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1004516114109584}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a388ea4f8a7a093479d008e23580e224, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Delay: 1.2
-  VisibleTime: 4
-  FadeDuration: 1.5
-  fakeDate: DAY 21 10:25:36
-  RootAlpha: {fileID: 9217264308174655728}
-  MapNameText: {fileID: 9086479572677774088}
-  DateText: {fileID: 9087021847946711180}
-  GameModeText: {fileID: 9086965834281226812}
-  TeamText: {fileID: 9086954589117529496}
 --- !u!1 &1029498540325426
 GameObject:
   m_ObjectHideFlags: 0
@@ -217,7 +195,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 224772903014728140}
-  - component: {fileID: 114927907295576424}
   - component: {fileID: 82973556920805162}
   m_Layer: 5
   m_Name: Count Down
@@ -246,21 +223,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &114927907295576424
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1029498540325426}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c05d39cafc2a6d249aa21110f2f4dc2f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Content: {fileID: 1432069098356082}
-  CountDownText: {fileID: 7487476328356828218}
-  CountAudio: {fileID: 8300000, guid: c39eb25ad5f145c418e0f58df48e1503, type: 3}
 --- !u!82 &82973556920805162
 AudioSource:
   m_ObjectHideFlags: 0
@@ -798,7 +760,7 @@ MonoBehaviour:
   m_text: 145
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
-  m_sharedMaterial: {fileID: -2996529710204131526, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
+  m_sharedMaterial: {fileID: 1233260259727158700, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1120,7 +1082,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 224296889472913816}
-  - component: {fileID: 114268861236510056}
   m_Layer: 5
   m_Name: RoomScoreTDM
   m_TagString: Untagged
@@ -1148,23 +1109,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0.000010014, y: -13.625}
   m_SizeDelta: {x: 136.05, y: 27.25}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &114268861236510056
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1135960546114502}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 199c6b370a5e1434f8acdeef194a5592, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Content: {fileID: 3126958655494861672}
-  Team1ScoreText: {fileID: 202999046882193812}
-  Team2ScoreText: {fileID: 3736869684140837594}
-  Team1UI: []
-  Team2UI: []
 --- !u!1 &1142921702144488
 GameObject:
   m_ObjectHideFlags: 0
@@ -1460,7 +1404,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 224300893674145746}
-  - component: {fileID: 114730178175750926}
   m_Layer: 5
   m_Name: Crosshair
   m_TagString: Untagged
@@ -1488,225 +1431,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &114730178175750926
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1187112958529198}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: facca912deb52ac4d83447a01cee877f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  fadeOnAim: 1
-  ScaleLerp: 8
-  RotationSpeed: 2.7
-  OnFireScaleRate: 0.05
-  OnCrouchReduce: 8
-  Duration: 0.2
-  IncreaseAmount: 40
-  HitMarkerColor: {r: 1, g: 1, b: 1, a: 1}
-  hitScaleCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 1.9285715
-      outSlope: 1.9285715
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.071428575
-      value: 0.13775511
-      inSlope: 1.8571429
-      outSlope: 1.8571429
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.14285715
-      value: 0.26530614
-      inSlope: 1.7142856
-      outSlope: 1.7142856
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.21428572
-      value: 0.38265306
-      inSlope: 1.5714283
-      outSlope: 1.5714283
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.2857143
-      value: 0.48979592
-      inSlope: 1.4285715
-      outSlope: 1.4285715
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.35714287
-      value: 0.5867347
-      inSlope: 1.2857141
-      outSlope: 1.2857141
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.42857143
-      value: 0.67346936
-      inSlope: 1.1428571
-      outSlope: 1.1428571
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.5
-      value: 0.75
-      inSlope: 1.0000002
-      outSlope: 1.0000002
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.5714286
-      value: 0.81632656
-      inSlope: 0.85714287
-      outSlope: 0.85714287
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.64285713
-      value: 0.872449
-      inSlope: 0.71428585
-      outSlope: 0.71428585
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.71428573
-      value: 0.9183674
-      inSlope: 0.5714287
-      outSlope: 0.5714287
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.78571427
-      value: 0.95408165
-      inSlope: 0.42857128
-      outSlope: 0.42857128
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.85714287
-      value: 0.97959185
-      inSlope: 0.28571415
-      outSlope: 0.28571415
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.9285714
-      value: 0.99489796
-      inSlope: 0.14285712
-      outSlope: 0.14285712
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 1
-      inSlope: 0.071428515
-      outSlope: 0.071428515
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  hitAlphaCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 9.678162
-      outSlope: 9.678162
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0.1635495
-    - serializedVersion: 3
-      time: 0.0788075
-      value: 1.0004455
-      inSlope: 0.09168555
-      outSlope: 0.09168555
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.061763097
-    - serializedVersion: 3
-      time: 0.4975978
-      value: 1.0027127
-      inSlope: -0.084171295
-      outSlope: -0.084171295
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.06642964
-      outWeight: 0.112477735
-    - serializedVersion: 3
-      time: 1.0010399
-      value: -0.008507623
-      inSlope: -4.1243086
-      outSlope: -4.1243086
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.06827074
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  genericCrosshair: {fileID: 114909912270042796}
-  weaponCrosshairs:
-  - gunType: 1
-    crosshair: {fileID: 114909912270042796}
-  - gunType: 0
-    crosshair: {fileID: 114825268449539280}
-  - gunType: 6
-    crosshair: {fileID: 114207004817538616}
-  - gunType: 5
-    crosshair: {fileID: 114791748168515044}
-  - gunType: 3
-    crosshair: {fileID: 114909912270042796}
-  - gunType: 2
-    crosshair: {fileID: 114909912270042796}
-  RootContent: {fileID: 9184519171577720944}
-  HitMarkerRoot: {fileID: 224306870875192810}
 --- !u!1 &1260723626541798
 GameObject:
   m_ObjectHideFlags: 0
@@ -1828,7 +1552,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4546315386055472}
-  - component: {fileID: 114052633521580696}
   m_Layer: 0
   m_Name: UI
   m_TagString: Untagged
@@ -1854,32 +1577,6 @@ Transform:
   - {fileID: 4156469052510188}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &114052633521580696
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1299505474656762}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d5565adba0bbb4d498b4c8adf8d2d673, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_uiMask: -1
-  playerScoreboards: {fileID: 8965998805542312979}
-  SuicideButton: {fileID: 9087075095460201319}
-  AutoTeamUI: {fileID: 1920498618495002}
-  SpectatorButton: {fileID: 7252907027742395184}
-  ChangeTeamButton: {fileID: 1374786777830864}
-  SpawnProtectionText: {fileID: 9086220347490878784}
-  RoomNameText: {fileID: 9086426671866882196}
-  GameModeText: {fileID: 9086242808209169482}
-  MaxPlayerText: {fileID: 9086482896834092310}
-  MaxKillsText: {fileID: 3116534640610223573}
-  ReadyPlayersText: {fileID: 6928233874479117170}
-  blackScreen: {fileID: 3108708805829116920}
-  leaveRoomConfirmation: {fileID: 7489010081291640553}
 --- !u!1 &1347617747013792
 GameObject:
   m_ObjectHideFlags: 0
@@ -1889,8 +1586,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 224223720136014344}
-  - component: {fileID: 114634153057250038}
-  - component: {fileID: 7280698142632339619}
   m_Layer: 5
   m_Name: Kick Vote
   m_TagString: Untagged
@@ -2380,7 +2075,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 114052633521580696}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: 
         m_MethodName: ActiveChangeTeam
         m_Mode: 1
@@ -3003,7 +2698,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 224306452837172008}
-  - component: {fileID: 8964663848688717647}
   m_Layer: 5
   m_Name: KillReport
   m_TagString: Untagged
@@ -3031,21 +2725,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &8964663848688717647
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1477706060795092}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c47bc36ae316f29499d71ef62d103036, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  numberOfPooledPrefabs: 6
-  KillfeedPanel: {fileID: 1118093661788721701}
-  KillfeedPrefab: {fileID: 1720529221690637699}
 --- !u!1 &1480144028799834
 GameObject:
   m_ObjectHideFlags: 0
@@ -3055,7 +2734,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 224506267444908870}
-  - component: {fileID: 8965998805542312979}
   m_Layer: 5
   m_Name: ScoreBoards
   m_TagString: Untagged
@@ -3085,27 +2763,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &8965998805542312979
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1480144028799834}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5ed40ca056e2f5c45a133295e5510ef3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  updateOnEnable: 1
-  autoUpdate: 1
-  TwoTeamScoreboards:
-  - {fileID: 8093693292938711182}
-  - {fileID: 7877002106390793944}
-  OneTeamScoreboard: {fileID: 8755873458497409025}
-  popUpMenu: {fileID: 6038931729975355335}
-  playerscoreboardUIBinding: {fileID: 1218010188959750, guid: 90d8de3224b7eda4a8697afba182e6d4, type: 3}
-  SpectatorsCountText: {fileID: 1181990720589588834}
 --- !u!1 &1492080820897152
 GameObject:
   m_ObjectHideFlags: 0
@@ -3171,7 +2828,6 @@ GameObject:
   - component: {fileID: 224734366356914766}
   - component: {fileID: 223760662652582154}
   - component: {fileID: 114475955634307584}
-  - component: {fileID: 114749802213450632}
   m_Layer: 5
   m_Name: PlayerUI
   m_TagString: Untagged
@@ -3256,29 +2912,6 @@ MonoBehaviour:
   m_DefaultSpriteDPI: 96
   m_DynamicPixelsPerUnit: 1
   m_PresetInfoIsWorld: 0
---- !u!114 &114749802213450632
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1528220276207192}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: abae03c24db862a4dbc5b24f083331a4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  PlayerUICanvas: {fileID: 223760662652582154}
-  KillZoneUI: {fileID: 1098011767201540}
-  WeaponStatsUI: {fileID: 8965854904349629778}
-  playerStatsUI: {fileID: 1817411215781896}
-  MaxKillsUI: {fileID: 1984657575090496}
-  TimeUIRoot: {fileID: 1869482380095590}
-  PlayerStateIcon: {fileID: 114450840345995204}
-  HealthBar: {fileID: 114799280345109078}
-  DamageAlpha: {fileID: 225286845466982606}
-  TimeText: {fileID: 9086236209719591844}
-  HealthText: {fileID: 9086018045355724922}
 --- !u!1 &1533631696388362
 GameObject:
   m_ObjectHideFlags: 0
@@ -3347,7 +2980,7 @@ MonoBehaviour:
   m_text: 100
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
-  m_sharedMaterial: {fileID: -2996529710204131526, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
+  m_sharedMaterial: {fileID: 1233260259727158700, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3556,7 +3189,7 @@ MonoBehaviour:
   m_text: 30
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
-  m_sharedMaterial: {fileID: -2996529710204131526, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
+  m_sharedMaterial: {fileID: 1233260259727158700, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3824,7 +3457,7 @@ MonoBehaviour:
   m_text: AUTO
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
-  m_sharedMaterial: {fileID: -2996529710204131526, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
+  m_sharedMaterial: {fileID: 1233260259727158700, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -4013,7 +3646,7 @@ MonoBehaviour:
 '
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
-  m_sharedMaterial: {fileID: -2996529710204131526, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
+  m_sharedMaterial: {fileID: 1233260259727158700, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -4147,7 +3780,7 @@ MonoBehaviour:
   m_text: <b>FPS:</b> 60
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
-  m_sharedMaterial: {fileID: -2996529710204131526, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
+  m_sharedMaterial: {fileID: 1233260259727158700, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -5317,7 +4950,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 224834540066233992}
-  - component: {fileID: 114077921859820738}
   m_Layer: 5
   m_Name: RoomScoreCTF
   m_TagString: Untagged
@@ -5345,23 +4977,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: -17.050049}
   m_SizeDelta: {x: 150, y: 34.100006}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &114077921859820738
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1778592170755802}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 92f91e810b2877a42a09bb7b175a1368, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Content: {fileID: 6397075775742533634}
-  Team1ScoreText: {fileID: 2906241579902640555}
-  Team2ScoreText: {fileID: 3286778052825465374}
-  FlagImg1: {fileID: 235556658403211099}
-  FlagImg2: {fileID: 7665837103170976243}
 --- !u!1 &1780692799033224
 GameObject:
   m_ObjectHideFlags: 0
@@ -5484,7 +5099,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 224414467621434282}
-  - component: {fileID: 114898432356870366}
   m_Layer: 5
   m_Name: Equipment
   m_TagString: Untagged
@@ -5512,167 +5126,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 43.9}
   m_SizeDelta: {x: 98.15, y: 99.14}
   m_Pivot: {x: 1, y: 0}
---- !u!114 &114898432356870366
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1801229938682770}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9a1bec2f05e33a74f879dfb20d5e98cf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  showMode: 0
-  BackRect: {fileID: 129535399721350245}
-  SlotsGroups:
-  - {fileID: 224069043708458130}
-  - {fileID: 224853754877856614}
-  - {fileID: 224308648222320576}
-  - {fileID: 224606601048995532}
-  Alpha: {fileID: 4149659624166880389}
-  transitionCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0.005102041
-      outSlope: 0.005102041
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.071428575
-      value: 0.00036443153
-      inSlope: 0.020408165
-      outSlope: 0.020408165
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.14285715
-      value: 0.0029154522
-      inSlope: 0.066326536
-      outSlope: 0.066326536
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.21428572
-      value: 0.00983965
-      inSlope: 0.14285715
-      outSlope: 0.14285715
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.2857143
-      value: 0.023323618
-      inSlope: 0.25
-      outSlope: 0.25
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.35714287
-      value: 0.045553938
-      inSlope: 0.3877551
-      outSlope: 0.3877551
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.42857143
-      value: 0.0787172
-      inSlope: 0.5561225
-      outSlope: 0.5561225
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.5
-      value: 0.125
-      inSlope: 0.75510204
-      outSlope: 0.75510204
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.5714286
-      value: 0.18658894
-      inSlope: 0.9846939
-      outSlope: 0.9846939
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.64285713
-      value: 0.26567054
-      inSlope: 1.2448978
-      outSlope: 1.2448978
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.71428573
-      value: 0.3644315
-      inSlope: 1.5357144
-      outSlope: 1.5357144
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.78571427
-      value: 0.48505828
-      inSlope: 1.8571429
-      outSlope: 1.8571429
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.85714287
-      value: 0.6297376
-      inSlope: 2.2091837
-      outSlope: 2.2091837
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.9285714
-      value: 0.8006559
-      inSlope: 2.5918367
-      outSlope: 2.5918367
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 1
-      inSlope: 2.7908163
-      outSlope: 2.7908163
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
 --- !u!1 &1817173943452620
 GameObject:
   m_ObjectHideFlags: 0
@@ -5682,7 +5135,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 224856453082456870}
-  - component: {fileID: 1848568285}
   m_Layer: 5
   m_Name: Misc
   m_TagString: Untagged
@@ -5710,21 +5162,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1848568285
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1817173943452620}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: be5650a4570729e4dbc562bffd2cc10a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  updateInterval: 0.4
-  textFormat: <b>FPS:</b> {0}
-  TextUI: {fileID: 9086232706748478312}
 --- !u!1 &1817411215781896
 GameObject:
   m_ObjectHideFlags: 0
@@ -6225,7 +5662,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 224359054718817176}
-  - component: {fileID: 114070842609569560}
   m_Layer: 5
   m_Name: RoomScoreFFA
   m_TagString: Untagged
@@ -6253,20 +5689,6 @@ RectTransform:
   m_AnchoredPosition: {x: -0.025004998, y: -10.199951}
   m_SizeDelta: {x: 50.05, y: 20.4}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &114070842609569560
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1893818746692202}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ba3e9d84c32489f4fbacf377f30b75a4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Content: {fileID: 1549596488664025657}
-  ScoreText: {fileID: 9087908972412794364}
 --- !u!1 &1920498618495002
 GameObject:
   m_ObjectHideFlags: 0
@@ -7863,7 +7285,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 114052633521580696}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: 
         m_MethodName: Resume
         m_Mode: 1
@@ -8228,7 +7650,7 @@ MonoBehaviour:
   m_text: 1
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
-  m_sharedMaterial: {fileID: -2996529710204131526, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
+  m_sharedMaterial: {fileID: 1233260259727158700, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -8861,7 +8283,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 114052633521580696}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: 
         m_MethodName: JoinTeam
         m_Mode: 3
@@ -9222,7 +8644,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 114052633521580696}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: 
         m_MethodName: JoinTeam
         m_Mode: 3
@@ -9546,7 +8968,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 114052633521580696}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: 
         m_MethodName: JoinTeam
         m_Mode: 3
@@ -10011,7 +9433,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 8964663850138476594}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: 
         m_MethodName: OnPickUpClicked
         m_Mode: 1
@@ -16433,7 +15855,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2551913239327927512}
-  - component: {fileID: 7877002106390793944}
   - component: {fileID: 921320512979647053}
   - component: {fileID: 7245163312554730594}
   m_Layer: 5
@@ -16464,25 +15885,6 @@ RectTransform:
   m_AnchoredPosition: {x: 155, y: -5.300003}
   m_SizeDelta: {x: 300, y: 223.2}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &7877002106390793944
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1269590319550863002}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6192ee1dbd7fe894ab79991c4dff254b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  team: 2
-  panel: {fileID: 4228662011905519124}
-  joinButton: {fileID: 204574219687238711}
-  teamColorGraphics:
-  - {fileID: 8527905804471416728}
-  teamNameTexts:
-  - {fileID: 8527905804471416728}
 --- !u!225 &921320512979647053
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -17086,7 +16488,7 @@ MonoBehaviour:
   m_text: 4
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
-  m_sharedMaterial: {fileID: -2996529710204131526, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
+  m_sharedMaterial: {fileID: 1233260259727158700, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -18933,7 +18335,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 576308261127926966}
-  - component: {fileID: 7585736347866305138}
   m_Layer: 5
   m_Name: Spectator
   m_TagString: Untagged
@@ -18961,20 +18362,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &7585736347866305138
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1487200697962465583}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2f29a343ffb2ad0498fd242c5f2599e9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  leaveSpectatorWithEscape: 0
-  content: {fileID: 792146428530316183}
 --- !u!1 &1516007291465903350
 GameObject:
   m_ObjectHideFlags: 0
@@ -19041,7 +18428,7 @@ MonoBehaviour:
   onOpen:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 8965998805542312979}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: 
         m_MethodName: SetActiveByGameState
         m_Mode: 6
@@ -19056,7 +18443,7 @@ MonoBehaviour:
   onClose:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 8965998805542312979}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: 
         m_MethodName: SetActiveByGameState
         m_Mode: 6
@@ -19452,7 +18839,7 @@ MonoBehaviour:
   m_text: '[Sniper M24]'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
-  m_sharedMaterial: {fileID: -2996529710204131526, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
+  m_sharedMaterial: {fileID: 1233260259727158700, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -19937,7 +19324,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 7385004447642220524}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: 
         m_MethodName: GoToLobby
         m_Mode: 1
@@ -20367,7 +19754,7 @@ MonoBehaviour:
   m_text: NoobMaster
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
-  m_sharedMaterial: {fileID: -2996529710204131526, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
+  m_sharedMaterial: {fileID: 1233260259727158700, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -20618,7 +20005,7 @@ MonoBehaviour:
   m_text: Player
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
-  m_sharedMaterial: {fileID: -2996529710204131526, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
+  m_sharedMaterial: {fileID: 1233260259727158700, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -20695,7 +20082,6 @@ GameObject:
   - component: {fileID: 1720529221712429541}
   - component: {fileID: 1720529221683522639}
   - component: {fileID: 1720529221712253205}
-  - component: {fileID: 7520354490486437443}
   m_Layer: 5
   m_Name: KillReport [Template]
   m_TagString: Untagged
@@ -20755,23 +20141,6 @@ CanvasGroup:
   m_Interactable: 0
   m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0
---- !u!114 &7520354490486437443
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1720529221690637699}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c9c997015bbdf9f4382c5165d141d290, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  KillerText: {fileID: 7637537240599621735}
-  KilledText: {fileID: 7637537240599576993}
-  WeaponText: {fileID: 1289848750357974825}
-  WeaponIconImg: {fileID: 1720529221683545915}
-  KillTypeImage: {fileID: 1618263569112397525}
 --- !u!1 &1721707455858484489
 GameObject:
   m_ObjectHideFlags: 0
@@ -22208,8 +21577,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 6961162238300381029}
-        m_TargetAssemblyTypeName: SingleSettingsSlider,
-          Assembly-CSharp
+        m_TargetAssemblyTypeName: SingleSettingsSlider, Assembly-CSharp
         m_MethodName: UpdateValue
         m_Mode: 0
         m_Arguments:
@@ -26005,7 +25373,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7345756961077700585}
-  - component: {fileID: 8755873458497409025}
   - component: {fileID: 8639114783795896549}
   - component: {fileID: 6123952025785099565}
   m_Layer: 5
@@ -26036,25 +25403,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: -5.300005}
   m_SizeDelta: {x: 300, y: 223.2}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &8755873458497409025
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2950357993473448727}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6192ee1dbd7fe894ab79991c4dff254b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  team: 3
-  panel: {fileID: 4433950206022239178}
-  joinButton: {fileID: 204398374331404531}
-  teamColorGraphics:
-  - {fileID: 447333382185505403}
-  teamNameTexts:
-  - {fileID: 447333382185505403}
 --- !u!225 &8639114783795896549
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -27144,7 +26492,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6424384720578348378}
-  - component: {fileID: 8093693292938711182}
   - component: {fileID: 625159869052778508}
   - component: {fileID: 6239568724223449678}
   m_Layer: 5
@@ -27175,25 +26522,6 @@ RectTransform:
   m_AnchoredPosition: {x: -155, y: -5.3}
   m_SizeDelta: {x: 300, y: 223.2}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &8093693292938711182
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3168627109937806269}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6192ee1dbd7fe894ab79991c4dff254b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  team: 1
-  panel: {fileID: 1968318304424831102}
-  joinButton: {fileID: 204420597589732437}
-  teamColorGraphics:
-  - {fileID: 5227731334563179237}
-  teamNameTexts:
-  - {fileID: 5227731334563179237}
 --- !u!225 &625159869052778508
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -28229,7 +27557,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3504327753775150114}
-  - component: {fileID: 3504327753775150113}
   m_Layer: 5
   m_Name: Sniper Scope
   m_TagString: Untagged
@@ -28257,162 +27584,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &3504327753775150113
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3504327753775150115}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 43040e9394bb6d44795b81ec9addc8a3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  transitionCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0.088029064
-      outSlope: 0.088029064
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.071428575
-      value: 0.006287791
-      inSlope: 0.17550462
-      outSlope: 0.17550462
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.14285715
-      value: 0.02507209
-      inSlope: 0.34880215
-      outSlope: 0.34880215
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.21428572
-      value: 0.05611667
-      inSlope: 0.5177133
-      outSlope: 0.5177133
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.2857143
-      value: 0.09903114
-      inSlope: 0.6801139
-      outSlope: 0.6801139
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.35714287
-      value: 0.1532758
-      inSlope: 0.8339617
-      outSlope: 0.8339617
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.42857143
-      value: 0.21816853
-      inSlope: 0.97732204
-      outSlope: 0.97732204
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.5
-      value: 0.29289323
-      inSlope: 1.1083918
-      outSlope: 1.1083918
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.5714286
-      value: 0.37651023
-      inSlope: 1.2255228
-      outSlope: 1.2255228
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.64285713
-      value: 0.4679679
-      inSlope: 1.3272424
-      outSlope: 1.3272424
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.71428573
-      value: 0.5661163
-      inSlope: 1.412271
-      outSlope: 1.412271
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.78571427
-      value: 0.6697209
-      inSlope: 1.4795395
-      outSlope: 1.4795395
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.85714287
-      value: 0.77747905
-      inSlope: 1.5282022
-      outSlope: 1.5282022
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.9285714
-      value: 0.8880355
-      inSlope: 1.5576468
-      outSlope: 1.5576468
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 1
-      inSlope: 1.5675027
-      outSlope: 1.5675027
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  content: {fileID: 1597891264216901097}
-  scopeImage: {fileID: 1710907203055195499}
-  scopeAlpha: {fileID: 1528800600685978923}
 --- !u!1 &3544918088692894366
 GameObject:
   m_ObjectHideFlags: 0
@@ -28615,7 +27786,7 @@ MonoBehaviour:
   m_text: "\u200B"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
-  m_sharedMaterial: {fileID: -2996529710204131526, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
+  m_sharedMaterial: {fileID: 1233260259727158700, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -31185,7 +30356,7 @@ MonoBehaviour:
   m_text: 2
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
-  m_sharedMaterial: {fileID: -2996529710204131526, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
+  m_sharedMaterial: {fileID: 1233260259727158700, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -31284,10 +30455,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 4015735551595457594}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 16.455, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 16.455, y: -6}
+  m_SizeDelta: {x: 12.91, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3688440637074901287
 CanvasRenderer:
@@ -31320,7 +30491,7 @@ MonoBehaviour:
   m_text: "\u63D0\u793A"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
-  m_sharedMaterial: {fileID: -2996529710204131526, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
+  m_sharedMaterial: {fileID: 1233260259727158700, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -34104,8 +33275,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 2462447241644371102}
-        m_TargetAssemblyTypeName: SingleSettingsSlider,
-          Assembly-CSharp
+        m_TargetAssemblyTypeName: SingleSettingsSlider, Assembly-CSharp
         m_MethodName: UpdateValue
         m_Mode: 0
         m_Arguments:
@@ -34436,7 +33606,7 @@ MonoBehaviour:
   m_text: "\u53D1\u9001"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
-  m_sharedMaterial: {fileID: -2996529710204131526, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
+  m_sharedMaterial: {fileID: 1233260259727158700, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -35976,8 +35146,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 9187195275885564164}
-        m_TargetAssemblyTypeName: SingleSettingsSlider,
-          Assembly-CSharp
+        m_TargetAssemblyTypeName: SingleSettingsSlider, Assembly-CSharp
         m_MethodName: UpdateValue
         m_Mode: 0
         m_Arguments:
@@ -38449,7 +37618,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 114052633521580696}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: 
         m_MethodName: LeftRoom
         m_Mode: 6
@@ -40821,7 +39990,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 7585736347866305138}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: 
         m_MethodName: SetActiveSpectatorMode
         m_Mode: 6
@@ -40844,7 +40013,6 @@ GameObject:
   - component: {fileID: 5825015854711109948}
   - component: {fileID: 5827253293130184078}
   - component: {fileID: 5934872454807519766}
-  - component: {fileID: 6038931729975355335}
   m_Layer: 5
   m_Name: PopUp Menu
   m_TagString: Untagged
@@ -40912,33 +40080,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &6038931729975355335
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6038931729975355352}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2aac131fc826b99438045b1d8cb77f67, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  options:
-  - Title: REQUEST KICK
-    AllowedForLocal: 0
-    AllowedForBots: 0
-    OptionButton: {fileID: 0}
-  - Title: MUTE
-    AllowedForLocal: 0
-    AllowedForBots: 0
-    OptionButton: {fileID: 0}
-  listHandler:
-    PoolList: 0
-    PoolCount: 10
-    Prefab: {fileID: 6038990413061192818}
-    Panel: {fileID: 3856578188466419512}
-  content: {fileID: 6038931729975355352}
 --- !u!1 &6038990413061192818
 GameObject:
   m_ObjectHideFlags: 0
@@ -44948,7 +44089,7 @@ MonoBehaviour:
   m_text: 0
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5a2f667984e135a46a2d5ac196dd9701, type: 2}
-  m_sharedMaterial: {fileID: -1921993507190256839, guid: 5a2f667984e135a46a2d5ac196dd9701, type: 2}
+  m_sharedMaterial: {fileID: 4438766600844200339, guid: 5a2f667984e135a46a2d5ac196dd9701, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -46572,7 +45713,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6961162238311823716}
-  - component: {fileID: 6961162238311823717}
   m_Layer: 5
   m_Name: Player Indicator
   m_TagString: Untagged
@@ -46600,20 +45740,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &6961162238311823717
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6961162238311823719}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: adf78b8f515dcff4a87806fbb7108b04, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  forceUpperCase: 1
-  indicatorText: {fileID: 6961162239966105926}
 --- !u!1 &6961162238904258225
 GameObject:
   m_ObjectHideFlags: 0
@@ -46928,7 +46054,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6961162239280926442}
-  - component: {fileID: 6961162239280926443}
   m_Layer: 5
   m_Name: Ping Tracker
   m_TagString: Untagged
@@ -46957,23 +46082,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &6961162239280926443
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6961162239280926357}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a31cbc7e5e6e7f244a2ab9652d28b2ba, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  fetchPingEach: 1
-  kickAfter: 10
-  displayFormat: <b>PING:</b> {0}
-  highPingIndicator: {fileID: 3324409647719785982}
-  pingText: {fileID: 6961162240338004047}
 --- !u!1 &6961162239480032830
 GameObject:
   m_ObjectHideFlags: 0
@@ -47806,7 +46914,7 @@ MonoBehaviour:
   m_text: <b>PING:</b> 30
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
-  m_sharedMaterial: {fileID: -2996529710204131526, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
+  m_sharedMaterial: {fileID: 1233260259727158700, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -48108,8 +47216,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 7888357549882012487}
-        m_TargetAssemblyTypeName: SingleSettingsSlider,
-          Assembly-CSharp
+        m_TargetAssemblyTypeName: SingleSettingsSlider, Assembly-CSharp
         m_MethodName: UpdateValue
         m_Mode: 0
         m_Arguments:
@@ -48927,7 +48034,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 7585736347866305138}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: 
         m_MethodName: SetActiveSpectatorMode
         m_Mode: 6
@@ -48948,7 +48055,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7358265719477933727}
-  - component: {fileID: 7246330177876021829}
   m_Layer: 5
   m_Name: Kill Cam
   m_TagString: Untagged
@@ -48976,26 +48082,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &7246330177876021829
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7278398953028872489}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 76544dc4b5cff8942b3e882e8e31f71f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  content: {fileID: 9032165034937406304}
-  KillerNameText: {fileID: 9086132864484902514}
-  KillerHealthText: {fileID: 204293207861986748}
-  GunNameText: {fileID: 9086140548757085516}
-  respawnCountdown: {fileID: 6984142221036790965}
-  GunImage: {fileID: 114934829236065942}
-  levelIcon: {fileID: 2127164185}
-  KillCamSpectatingText: {fileID: 7716820939443362998}
 --- !u!1 &7279558544922819059
 GameObject:
   m_ObjectHideFlags: 0
@@ -49005,7 +48091,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7279558544922819058}
-  - component: {fileID: 7279558544922819069}
   m_Layer: 5
   m_Name: Round Finish
   m_TagString: Untagged
@@ -49033,22 +48118,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &7279558544922819069
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7279558544922819059}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ddd9ee05c2d2c89488a7774a88219e3f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  content: {fileID: 3466225569913688832}
-  FinalUIText: {fileID: 3977228876839107504}
-  FinalCountText: {fileID: 204655372243236690}
-  FinalWinnerText: {fileID: 6024372434004392571}
 --- !u!1 &7357365565596608051
 GameObject:
   m_ObjectHideFlags: 0
@@ -49668,7 +48737,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7275232675860632588}
-  - component: {fileID: 7488520140739175415}
   m_Layer: 5
   m_Name: Damage Direction
   m_TagString: Untagged
@@ -49696,21 +48764,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &7488520140739175415
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7488520140739175412}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c909cef2ca0e5184aa1cd3d363896c79, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  FadeTime: 3
-  indicatorPivot: {fileID: 224584164681029058}
-  indicatorAlpha: {fileID: 225653984121895632}
 --- !u!1 &7488967049368226948
 GameObject:
   m_ObjectHideFlags: 0
@@ -49720,7 +48773,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7274810534501056464}
-  - component: {fileID: 7385004447642220524}
   m_Layer: 5
   m_Name: Match Final Resume
   m_TagString: Untagged
@@ -49748,28 +48800,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &7385004447642220524
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7488967049368226948}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 65d9f1d7de193a24ca5d15c6e1d7a706, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  PlayerNameText: {fileID: 5531376708092347419}
-  KillsText: {fileID: 7507725501586481723}
-  DeathsText: {fileID: 7509447689030525031}
-  ScoreText: {fileID: 7508392151669873843}
-  KDRText: {fileID: 7507531384550525169}
-  TimePlayedText: {fileID: 7508194545233030743}
-  WinScoreText: {fileID: 7507589177825454409}
-  HeadshotsText: {fileID: 7508596042425430039}
-  TotalScoreText: {fileID: 7507736220941600879}
-  Content: {fileID: 6212263882441354113}
 --- !u!1 &7489010081291640550
 GameObject:
   m_ObjectHideFlags: 0
@@ -51664,7 +50694,7 @@ MonoBehaviour:
   m_text: "\u5171\u9E23\u503C\uFF1A"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5a2f667984e135a46a2d5ac196dd9701, type: 2}
-  m_sharedMaterial: {fileID: -1921993507190256839, guid: 5a2f667984e135a46a2d5ac196dd9701, type: 2}
+  m_sharedMaterial: {fileID: 4438766600844200339, guid: 5a2f667984e135a46a2d5ac196dd9701, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -51948,7 +50978,7 @@ MonoBehaviour:
   m_text: 3
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
-  m_sharedMaterial: {fileID: -2996529710204131526, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
+  m_sharedMaterial: {fileID: 1233260259727158700, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -52704,8 +51734,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 7212457037349229711}
-        m_TargetAssemblyTypeName: SingleSettingsSlider,
-          Assembly-CSharp
+        m_TargetAssemblyTypeName: SingleSettingsSlider, Assembly-CSharp
         m_MethodName: UpdateValue
         m_Mode: 0
         m_Arguments:
@@ -53495,7 +52524,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 8965787463013684961}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: 
         m_MethodName: SubmitInputField
         m_Mode: 1
@@ -57048,7 +56077,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8964663849657130496}
-  - component: {fileID: 8964663849657130497}
   m_Layer: 5
   m_Name: AFK
   m_TagString: Untagged
@@ -57076,19 +56104,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &8964663849657130497
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8964663849657130499}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3372b09739957714c8d555ee7edcccb3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  afkText: {fileID: 4110825198585448326}
 --- !u!1 &8964663850138476748
 GameObject:
   m_ObjectHideFlags: 0
@@ -57098,7 +56113,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8964663850138476749}
-  - component: {fileID: 8964663850138476594}
   m_Layer: 5
   m_Name: Pick Up
   m_TagString: Untagged
@@ -57126,22 +56140,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &8964663850138476594
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8964663850138476748}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d1e85ce1c37caa9439d58bc357001c27, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  content: {fileID: 204747451151879441}
-  mainText: {fileID: 4305556075278874489}
-  iconImg: {fileID: 111930046932952949}
-  keyText: {fileID: 177212514284198345}
 --- !u!1 &8964663850568026299
 GameObject:
   m_ObjectHideFlags: 0
@@ -57344,7 +56342,7 @@ MonoBehaviour:
   m_text: "\u8BF7\u8F93\u5165\u6587\u672C"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
-  m_sharedMaterial: {fileID: -2996529710204131526, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
+  m_sharedMaterial: {fileID: 1233260259727158700, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -57419,7 +56417,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9184213482985195046}
-  - component: {fileID: 8965787463013684961}
   m_Layer: 5
   m_Name: Chat
   m_TagString: Untagged
@@ -57447,22 +56444,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &8965787463013684961
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8965787463013684960}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dd5ef3c024dfda242b1701bbc371fa0d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  messageBufferLength: 7
-  chatUIRoot: {fileID: 8328468959602034450}
-  chatInputField: {fileID: 175685998910737976}
-  chatText: {fileID: 176026810205065750}
 --- !u!1 &8965854904349629778
 GameObject:
   m_ObjectHideFlags: 0
@@ -57847,7 +56828,7 @@ MonoBehaviour:
   m_text: "\u8BF7\u8F93\u5165\u6587\u672C"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
-  m_sharedMaterial: {fileID: -2996529710204131526, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
+  m_sharedMaterial: {fileID: 1233260259727158700, guid: 2e474356a0e33e8488d2a4cea45460a3, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -58302,7 +57283,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 114052633521580696}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: 
         m_MethodName: Suicide
         m_Mode: 1
@@ -59115,8 +58096,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 9143973189120292272}
-        m_TargetAssemblyTypeName: SingleSettingsSlider,
-          Assembly-CSharp
+        m_TargetAssemblyTypeName: SingleSettingsSlider, Assembly-CSharp
         m_MethodName: UpdateValue
         m_Mode: 0
         m_Arguments:

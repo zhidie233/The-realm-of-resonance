@@ -25,10 +25,10 @@ namespace Resonance.UI
         public GameRoomPreview roomPreview;
 
         private GameModeSettings[] allModes;
-        private System.Func<LobbyRoomCreatorUI, MapInfo, int, GameRoomInfo> buildLegacyRoom;
-        private IReadOnlyList<MapInfo> legacyMaps;
-        private GameModeSettings[] legacyModes;
-        private int[] legacyPingLimits;
+        private System.Func<LobbyRoomCreatorUI, MapInfo, int, GameRoomInfo> buildRoomInfo;
+        private IReadOnlyList<MapInfo> maps;
+        private GameModeSettings[] modes;
+        private int[] pingLimits;
         private string defaultRoomName = "Server";
         private string[] endPoints = new string[]
         {
@@ -39,22 +39,22 @@ namespace Resonance.UI
             System.Func<LobbyRoomCreatorUI, MapInfo, int, GameRoomInfo> buildRoom,
             IReadOnlyList<MapInfo> maps, GameModeSettings[] modes, int[] pingLimits)
         {
-            buildLegacyRoom = buildRoom;
-            legacyMaps = maps;
-            legacyModes = modes;
-            legacyPingLimits = pingLimits;
+            buildRoomInfo = buildRoom;
+            this.maps = maps;
+            this.modes = modes;
+            this.pingLimits = pingLimits;
             defaultRoomName = $"{roomPrefix} {Random.Range(10, 9999)}";
             roomInputField.text = defaultRoomName;
 
-            MapSettingsSelector.SetOptions(legacyMaps.Select(x => x.ShowName).ToArray());
+            MapSettingsSelector.SetOptions(maps.Select(x => x.ShowName).ToArray());
             var allModes = GetModesForCurrentMap();
             GameModeSelector.SetOptions(allModes.Select(x => x.ModeName).ToArray());
-            MaxPingSelector.SetOptions(legacyPingLimits.AsStringArray(" ms"));
+            MaxPingSelector.SetOptions(pingLimits.AsStringArray(" ms"));
 
             SetupGameModeDependentsSelectors();
         }
 
-        internal GameRoomInfo BuildRoomInfo() => buildLegacyRoom(this, legacyMaps[Map], legacyPingLimits[MaxPing]);
+        internal GameRoomInfo BuildRoomInfo() => buildRoomInfo(this, maps[Map], pingLimits[MaxPing]);
 
         void SetupGameModeDependentsSelectors()
         {
@@ -91,7 +91,7 @@ namespace Resonance.UI
 
         private GameModeSettings[] GetModesForCurrentMap()
         {
-            return legacyMaps[Map].GetAllowedGameModes(legacyModes);
+            return maps[Map].GetAllowedGameModes(modes);
         }
 
         public void OnChangeRoomPrivate(bool toPrivate) { if (!toPrivate) roomPasswordInputField.text = ""; }

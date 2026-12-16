@@ -21,7 +21,6 @@ namespace Resonance.UI
         [Header("References")]
         public CanvasGroup FadeAlpha;
         public GameObject PhotonStatisticsUI;
-        public GameObject PhotonGamePrefab;
         public GameObject EnterPasswordUI;
         public GameObject SeekingMatchUI;
         public TextMeshProUGUI PlayerNameText = null;
@@ -40,26 +39,14 @@ namespace Resonance.UI
         private string currentWindow = "";
         private CancellationTokenSource windowTransition;
         private FusionLobbyPanel fusion;
-        private ILegacyLobby legacy;
-
-        internal void InitializeLegacy(ILegacyLobby controller)
-        {
-            legacy = controller;
-            EventBus.Subscribe<GameSettingsChangedEvent>(OnEvt_onGameSettingsChange_ApplyRuntimeSettings);
-            windows.ForEach(x => { if (x.UIRoot != null) { x.UIRoot.SetActive(false); } });
-            if (PhotonStatisticsUI != null) { PhotonStatisticsUI.SetActive(legacy.ShowStatistics); }
-            blackScreenFader.SetAlpha(1);
-        }
-
         void OnDisable()
         {
             windowTransition?.Cancel();
-            EventBus.Unsubscribe<GameSettingsChangedEvent>(OnEvt_onGameSettingsChange_ApplyRuntimeSettings);
         }
 
         public void ChangeWindow(string window)
         {
-            if (window == "quit" && fusion != null)
+            if (window == "quit")
             {
                 Quit();
                 return;
@@ -88,7 +75,6 @@ namespace Resonance.UI
         public void Home()
         {
             ChangeWindow(MainWindowName);
-            legacy?.ShowMenu();
         }
         public void HideAll()
         {
@@ -150,8 +136,7 @@ namespace Resonance.UI
 
         public void SignOut()
         {
-            if (fusion != null) fusion.SignOut();
-            else legacy.SignOut();
+            fusion.SignOut();
         }
 
         public void Setup()
@@ -163,7 +148,6 @@ namespace Resonance.UI
         public void LoadSettings()
         {
             ApplyRuntimeSettings();
-            legacy?.ApplySavedLobbyState();
 
             InputHandler.Initialize();
         }
@@ -178,14 +162,11 @@ namespace Resonance.UI
                 : RuntimeSettingsProfile.ResolutionApplication.NoApply;
             settings.ApplySettings(resolution, false);
             Application.targetFrameRate = settings.RefreshRates[(int)settings.GetSettingOf("帧率上限")];
-            legacy?.ApplyBackgroundVolume((float)settings.GetSettingOf("音乐音量"));
         }
 
         public void FullSetUp()
         {
             if (LevelIcon != null) LevelIcon.gameObject.SetActive(false);
-
-            legacy?.SetRegionDropdown();
         }
 
         public void ResetSettings()
@@ -274,8 +255,7 @@ namespace Resonance.UI
 
         public void SetRememberMe(bool value)
         {
-            if (fusion != null) fusion.SetRememberNickname(value);
-            else legacy.SetRememberMe(value);
+            fusion.SetRememberNickname(value);
         }
 
         [System.Serializable]
@@ -317,7 +297,5 @@ namespace Resonance.UI
                 return _instance;
             }
         }
-
-        private void OnEvt_onGameSettingsChange_ApplyRuntimeSettings(GameSettingsChangedEvent e) => ApplyRuntimeSettings();
     }
 }

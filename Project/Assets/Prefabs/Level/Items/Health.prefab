@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 4512650670102892}
   - component: {fileID: 8388961012857948727}
   - component: {fileID: 8199260006477666916}
-  - component: {fileID: 1556425455172733017}
   - component: {fileID: 4647263716699749547}
   - component: {fileID: -5137141407349137995}
   m_Layer: 2
@@ -86,24 +85,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &1556425455172733017
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1670520125747750}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f140adca64d015742be86867a0d42e3f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  itemAuthority: 0
-  isSceneItem: 1
-  isInitialized: 1
-  m_itemName: Health [InouG3B]
-  autoRespawn: 1
-  health: 25
 --- !u!64 &4647263716699749547
 MeshCollider:
   m_ObjectHideFlags: 0

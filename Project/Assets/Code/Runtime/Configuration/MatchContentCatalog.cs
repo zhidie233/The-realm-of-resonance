@@ -55,8 +55,6 @@ namespace Resonance.Core
         [SerializeField] private RoundEffects roundEffects;
         [SerializeField] private WeaponPickups weaponPickups;
 #if UNITY_EDITOR
-        [SerializeField] private AssetReferenceGameObject[] legacyEffects = Array.Empty<AssetReferenceGameObject>();
-        public IReadOnlyList<AssetReferenceGameObject> LegacyEffects => legacyEffects;
         public void SetRoundEffects(RoundEffects value) => roundEffects = value;
 #endif
 

@@ -49,14 +49,12 @@ namespace Resonance.UI
 
         public void AutoMatch()
         {
-            if (fusion != null) fusion.QuickPlay();
-            else legacy.AutoMatch();
+            fusion.QuickPlay();
         }
 
         public void CreateRoom()
         {
-            if (fusion != null) fusion.Host();
-            else legacy.CreateRoom();
+            fusion.Host();
         }
     }
 }
