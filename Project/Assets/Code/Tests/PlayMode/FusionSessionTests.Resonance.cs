@@ -80,8 +80,8 @@ namespace Resonance.Tests.PlayMode
             var arena = FindArena(runner);
             yield return WaitFor(() => arena.CanFight && arena.Bot != null &&
                 runner.TryGetPlayerObject(runner.LocalPlayer, out _), "The player and bot did not enter the team round.");
-            var player = runner.GetPlayerObject(runner.LocalPlayer).GetComponent<FusionSandboxActor>();
-            var bot = arena.Bot.GetComponent<FusionSandboxActor>();
+            var player = runner.GetPlayerObject(runner.LocalPlayer).GetComponent<SandboxActor>();
+            var bot = arena.Bot.GetComponent<SandboxActor>();
             Assert.That(player.Team, Is.Not.EqualTo(bot.Team));
             Assert.That(bot.DisplayName, Does.StartWith("REGRESSION "));
             Assert.That(arena.FallDamageEnabled, Is.EqualTo(arena.Movement.fallDamage && config.fallDamageEnabled));
@@ -99,7 +99,7 @@ namespace Resonance.Tests.PlayMode
             Assert.That(arena.Resonance, Is.EqualTo(initial + 1));
 
             var surface = arena.gameObject.scene.GetRootGameObjects()
-                .SelectMany(root => root.GetComponentsInChildren<FusionAnomalySurface>())
+                .SelectMany(root => root.GetComponentsInChildren<AnomalySurface>())
                 .First(item => item.Trigger == ResonanceTrigger.Amplifier);
             surface.enabled = false;
             arena.HitAnomalySurface(surface, player, 5);

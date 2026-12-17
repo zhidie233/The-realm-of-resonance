@@ -9,15 +9,15 @@ namespace Resonance.Combat
 
     internal sealed class WeaponTriggerModule : ITriggerModule
     {
-        private readonly WeaponTrigger trigger;
+        private readonly WeaponTriggerType trigger;
         private float chargeStarted = -1;
 
-        internal WeaponTriggerModule(WeaponTrigger trigger) => this.trigger = trigger;
+        internal WeaponTriggerModule(WeaponTriggerType trigger) => this.trigger = trigger;
 
         public bool Accepts(bool held, float time)
         {
-            if (trigger == WeaponTrigger.Automatic) return held;
-            if (trigger != WeaponTrigger.Charged) return !held;
+            if (trigger == WeaponTriggerType.Automatic) return held;
+            if (trigger != WeaponTriggerType.Charged) return !held;
             if (!held)
             {
                 chargeStarted = time;

@@ -18,7 +18,7 @@ namespace Resonance.UI
 
         private void Start()
         {
-            multipleNotifierRoot.SetActive(ProjectConfigRoot.Instance.personalKillFeedDisplay == KillNotice.List);
+            multipleNotifierRoot.SetActive(ProjectConfigRoot.Instance.personalKillFeedDisplay == KillNoticeMode.List);
         }
 
         private void OnEnable()
@@ -35,8 +35,8 @@ namespace Resonance.UI
 
         void OnLocalKill(KillRecord info)
         {
-            if (ProjectConfigRoot.Instance.personalKillFeedDisplay == KillNotice.List) InstanceSingleNotification(info);
-            else if (ProjectConfigRoot.Instance.personalKillFeedDisplay == KillNotice.Queue) ShowNotification(info);
+            if (ProjectConfigRoot.Instance.personalKillFeedDisplay == KillNoticeMode.List) InstanceSingleNotification(info);
+            else if (ProjectConfigRoot.Instance.personalKillFeedDisplay == KillNoticeMode.Queue) ShowNotification(info);
         }
 
         void OnLocalNotification(GameLocalNotification notification)

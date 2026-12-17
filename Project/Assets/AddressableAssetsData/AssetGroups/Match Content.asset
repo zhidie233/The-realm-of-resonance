@@ -113,7 +113,7 @@ MonoBehaviour:
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 61d8a0d323e565446aa682ac1ae57fae
-    m_Address: Assets/Prefabs/UI/Fusion/Fusion Match HUD.prefab
+    m_Address: Assets/Prefabs/UI/Match/Match HUD.prefab
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

@@ -36,20 +36,20 @@ namespace Resonance.Tests.PlayMode
                     1, index, localMultiPeer: true, matchRules: rules));
 
                 var runner = session.Runner;
-                FusionSandboxArena arena = null;
+                SandboxArena arena = null;
                 yield return WaitFor(() =>
                 {
                     arena = FindArena(runner);
                     return arena != null && arena.CanFight && runner.TryGetPlayerObject(runner.LocalPlayer, out _);
                 }, "The authored match did not spawn a player.");
 
-                var actor = runner.GetPlayerObject(runner.LocalPlayer).GetComponent<FusionSandboxActor>();
+                var actor = runner.GetPlayerObject(runner.LocalPlayer).GetComponent<SandboxActor>();
                 int slot = Enumerable.Range(0, 4).First(candidate =>
-                    arena.GetWeapon((int)thrower, candidate)?.Ballistics == WeaponBallistics.Throwable);
+                    arena.GetWeapon((int)thrower, candidate)?.Ballistics == WeaponBallisticsType.Throwable);
                 Assert.That(FindClearMapLane(arena, runner, out var start, out var direction), Is.True);
                 actor.GetComponent<NetworkTransform>().Teleport(start);
                 var aim = new Vector2(direction.x, direction.z);
-                arena.InputSource = () => new FusionSandboxInput
+                arena.InputSource = () => new SandboxInput
                 {
                     PlayerClass = (byte)thrower,
                     WeaponSlot = (byte)(slot + 1),
@@ -62,8 +62,8 @@ namespace Resonance.Tests.PlayMode
 
                 int magazine = actor.Magazine;
                 var weapon = actor.CurrentWeapon;
-                arena.InputSource = () => new FusionSandboxInput { Aim = aim, LookPitch = -40, Fire = true };
-                FusionSandboxArena.ProjectileState projectile = default;
+                arena.InputSource = () => new SandboxInput { Aim = aim, LookPitch = -40, Fire = true };
+                SandboxArena.ProjectileState projectile = default;
                 yield return WaitFor(() =>
                 {
                     projectile = arena.Projectiles.FirstOrDefault(item =>
@@ -94,7 +94,7 @@ namespace Resonance.Tests.PlayMode
                 var weapon = AssetDatabase.LoadAssetAtPath<WeaponDefinition>("Assets/Config/WeaponBehaviors/Knife.asset");
                 yield return null;
 
-                var view = new FusionWeaponView();
+                var view = new WeaponView();
                 view.Advance(1f, animator, weapon, false);
                 Assert.That(animator.GetInteger("GunType"), Is.EqualTo((int)Resonance.Foundation.FirearmType.Knife));
                 Assert.That(animator.GetInteger("UpperState"), Is.EqualTo((int)UpperBodyActionState.Idle));
@@ -129,14 +129,14 @@ namespace Resonance.Tests.PlayMode
 
                 var runner = session.Runner;
                 var state = new TriggerState();
-                var single = FusionWeaponTrigger.For(WeaponTrigger.Single);
-                var automatic = FusionWeaponTrigger.For(WeaponTrigger.Automatic);
+                var single = WeaponTrigger.For(WeaponTriggerType.Single);
+                var automatic = WeaponTrigger.For(WeaponTriggerType.Automatic);
                 Assert.That(single.WantsShot(weapon, true, true, runner, ref state), Is.True);
                 Assert.That(single.WantsShot(weapon, true, false, runner, ref state), Is.False);
                 Assert.That(automatic.WantsShot(weapon, true, false, runner, ref state), Is.True);
                 Assert.That(automatic.WantsShot(weapon, false, false, runner, ref state), Is.False);
 
-                var burst = FusionWeaponTrigger.For(WeaponTrigger.Burst);
+                var burst = WeaponTrigger.For(WeaponTriggerType.Burst);
                 Assert.That(burst.WantsShot(weapon, true, true, runner, ref state), Is.True);
                 Assert.That(state.BurstRemaining, Is.EqualTo(2));
                 burst.CommitShot(ref state);
@@ -144,7 +144,7 @@ namespace Resonance.Tests.PlayMode
                 burst.CommitShot(ref state);
                 Assert.That(burst.WantsShot(weapon, false, false, runner, ref state), Is.False);
 
-                var charge = FusionWeaponTrigger.For(WeaponTrigger.Charged);
+                var charge = WeaponTrigger.For(WeaponTriggerType.Charged);
                 Assert.That(charge.WantsShot(weapon, true, true, runner, ref state), Is.False);
                 Assert.That(state.Charge.RemainingTime(runner), Is.EqualTo(0.2f).Within(runner.DeltaTime));
                 Assert.That(charge.WantsShot(weapon, false, false, runner, ref state), Is.False);

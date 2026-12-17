@@ -115,7 +115,7 @@ namespace Resonance.Editor
                 }
                 var definition = weapon.Definition;
                 if (definition != null && (definition.ProjectileVisual?.RuntimeKeyIsValid() == true ||
-                    definition.Ballistics == WeaponBallistics.Throwable || definition.Ballistics == WeaponBallistics.Custom))
+                    definition.Ballistics == WeaponBallisticsType.Throwable || definition.Ballistics == WeaponBallisticsType.Custom))
                     ValidateReference(definition.ProjectileVisual, nameof(definition.ProjectileVisual),
                         AssetDatabase.GetAssetPath(definition), issues, includedInPlayer: true);
 

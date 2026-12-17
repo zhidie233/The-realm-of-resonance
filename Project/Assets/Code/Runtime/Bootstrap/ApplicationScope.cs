@@ -17,7 +17,7 @@ namespace Resonance
             {
                 builder.Register<INetworkSession>(resolver =>
                     new ScopedFusionNetworkSession(resolver.Resolve<LifetimeScope>()), Lifetime.Singleton);
-                builder.Register<INetworkRoomDirectory, FusionRoomDirectory>(Lifetime.Singleton);
+                builder.Register<INetworkRoomDirectory, RoomDirectory>(Lifetime.Singleton);
                 builder.Register<MatchHudState>(Lifetime.Singleton);
                 builder.Register<ProjectConfigRoot>(_ => ProjectConfigRoot.Instance, Lifetime.Singleton);
                 builder.Register(resolver => resolver.Resolve<ProjectConfigRoot>().InputBindings, Lifetime.Singleton);

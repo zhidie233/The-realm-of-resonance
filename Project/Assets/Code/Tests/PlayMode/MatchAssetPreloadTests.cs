@@ -32,7 +32,7 @@ namespace Resonance.Tests.PlayMode
             var runner = session.Runner;
             while (!runner.TryGetPlayerObject(runner.LocalPlayer, out _) && !timeout.IsCancellationRequested)
                 yield return null;
-            Assert.That(runner.GetPlayerObject(runner.LocalPlayer).GetComponent<FusionSandboxActor>(), Is.Not.Null);
+            Assert.That(runner.GetPlayerObject(runner.LocalPlayer).GetComponent<SandboxActor>(), Is.Not.Null);
 
             yield return LeaveOfflineRoom();
             Assert.That(session.IsOpen, Is.False);

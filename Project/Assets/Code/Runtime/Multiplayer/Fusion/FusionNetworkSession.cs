@@ -20,17 +20,17 @@ namespace Resonance.Multiplayer.Fusion
 {
     public sealed class FusionNetworkSession : INetworkSession
     {
-        private readonly IFusionMatchRuntime runtime;
+        private readonly IMatchRuntime runtime;
         private readonly SemaphoreSlim lifecycle = new SemaphoreSlim(1, 1);
         private CancellationTokenSource opening;
         private NetworkRunner runner;
         private readonly Guid connectionId = Guid.NewGuid();
         private bool closing;
         internal bool IsMigrating { get; private set; }
-        internal FusionReadyRoom ReadyRoom { get; private set; }
-        internal FusionRoomChat Chat { get; private set; }
+        internal ReadyRoom ReadyRoom { get; private set; }
+        internal RoomChat Chat { get; private set; }
 
-        public FusionNetworkSession(IFusionMatchRuntime runtime = null) => this.runtime = runtime;
+        public FusionNetworkSession(IMatchRuntime runtime = null) => this.runtime = runtime;
 
         internal NetworkRunner Runner => runner;
 
@@ -74,8 +74,8 @@ namespace Resonance.Multiplayer.Fusion
             var root = new GameObject("Fusion Network Runner");
             UnityEngine.Object.DontDestroyOnLoad(root);
             runner = root.AddComponent<NetworkRunner>();
-            FusionMapSceneGate.Register(runner);
-            var binding = root.AddComponent<FusionRunnerMatchRules>();
+            MapSceneGate.Register(runner);
+            var binding = root.AddComponent<RunnerMatchRules>();
             binding.Rules = options.MatchRules;
             binding.Options = options;
             binding.Runtime = runtime;
@@ -85,9 +85,9 @@ namespace Resonance.Multiplayer.Fusion
             events.PlayerLeft ??= new NetworkEvents.PlayerEvent();
             events.OnHostMigration ??= new NetworkEvents.HostMigrationEvent();
             events.OnHostMigration.AddListener((previous, token) => Migrate(previous, token, options));
-            binding.Chat = Chat = new FusionRoomChat(runner, events, binding);
+            binding.Chat = Chat = new RoomChat(runner, events, binding);
             if (options.WaitInReadyRoom)
-                binding.ReadyRoom = ReadyRoom = new FusionReadyRoom(runner, events, options);
+                binding.ReadyRoom = ReadyRoom = new ReadyRoom(runner, events, options);
             byte[] password = string.IsNullOrEmpty(options.RoomPassword)
                 ? null : Encoding.UTF8.GetBytes(options.RoomPassword);
             if (options.Mode is NetworkSessionMode.Host or NetworkSessionMode.DedicatedServer)
@@ -221,17 +221,17 @@ namespace Resonance.Multiplayer.Fusion
         {
             var info = previous.SessionInfo;
             int? Read(string key) => info.Properties.TryGetValue(key, out var value) && value.IsInt ? (int)value : null;
-            var modeId = Read(FusionRoomDirectory.ModeKey);
+            var modeId = Read(RoomDirectory.ModeKey);
             var rules = modeId.HasValue
                 ? new MatchSessionRules((Resonance.Foundation.GameMode)modeId.Value,
-                    Read(FusionRoomDirectory.TimeKey).Value, Read(FusionRoomDirectory.GoalKey).Value,
-                    Read(FusionRoomDirectory.MinimumPlayersKey).Value, Read(FusionRoomDirectory.BotsKey) == 1,
-                    (Resonance.Foundation.RoundStyle)Read(FusionRoomDirectory.RoundStyleKey).Value)
+                    Read(RoomDirectory.TimeKey).Value, Read(RoomDirectory.GoalKey).Value,
+                    Read(RoomDirectory.MinimumPlayersKey).Value, Read(RoomDirectory.BotsKey) == 1,
+                    (Resonance.Foundation.RoundStyle)Read(RoomDirectory.RoundStyleKey).Value)
                 : (MatchSessionRules?)null;
             return new NetworkSessionOptions(info.Name, mode == GameMode.Host ? NetworkSessionMode.Host : NetworkSessionMode.Client,
-                info.MaxPlayers, Read(FusionRoomDirectory.SceneKey) ?? -1, options.LocalMultiPeer,
+                info.MaxPlayers, Read(RoomDirectory.SceneKey) ?? -1, options.LocalMultiPeer,
                 options.SimulatedDelayMilliseconds, info.Region, rules, info.IsVisible, options.WaitInReadyRoom,
-                options.RoomPassword, Read(FusionRoomDirectory.MaximumPingKey), Read(FusionRoomDirectory.AutoAssignKey) == 1,
+                options.RoomPassword, Read(RoomDirectory.MaximumPingKey), Read(RoomDirectory.AutoAssignKey) == 1,
                 options.UserId);
         }
 
@@ -275,7 +275,7 @@ namespace Resonance.Multiplayer.Fusion
             }
             finally
             {
-                FusionMapSceneGate.Unregister(active);
+                MapSceneGate.Unregister(active);
                 if (active != null) UnityEngine.Object.Destroy(active.gameObject);
             }
         }
@@ -285,21 +285,21 @@ namespace Resonance.Multiplayer.Fusion
             if (options.Mode != NetworkSessionMode.Host && options.Mode != NetworkSessionMode.DedicatedServer)
                 return null;
             var properties = new Dictionary<string, SessionProperty>();
-            if (options.SceneBuildIndex >= 0) properties.Add(FusionRoomDirectory.SceneKey, options.SceneBuildIndex);
+            if (options.SceneBuildIndex >= 0) properties.Add(RoomDirectory.SceneKey, options.SceneBuildIndex);
             if (options.MatchRules.HasValue)
             {
                 var rules = options.MatchRules.Value;
-                properties.Add(FusionRoomDirectory.ModeKey, (int)rules.Mode);
-                properties.Add(FusionRoomDirectory.GoalKey, rules.Goal);
-                properties.Add(FusionRoomDirectory.TimeKey, rules.DurationSeconds);
-                properties.Add(FusionRoomDirectory.BotsKey, rules.WithBots ? 1 : 0);
-                properties.Add(FusionRoomDirectory.MinimumPlayersKey, rules.MinimumPlayers);
-                properties.Add(FusionRoomDirectory.RoundStyleKey, (int)rules.RoundStyle);
+                properties.Add(RoomDirectory.ModeKey, (int)rules.Mode);
+                properties.Add(RoomDirectory.GoalKey, rules.Goal);
+                properties.Add(RoomDirectory.TimeKey, rules.DurationSeconds);
+                properties.Add(RoomDirectory.BotsKey, rules.WithBots ? 1 : 0);
+                properties.Add(RoomDirectory.MinimumPlayersKey, rules.MinimumPlayers);
+                properties.Add(RoomDirectory.RoundStyleKey, (int)rules.RoundStyle);
             }
-            if (options.WaitInReadyRoom) properties.Add(FusionRoomDirectory.WaitingKey, 1);
-            properties.Add(FusionRoomDirectory.AutoAssignKey, options.AutoAssignTeams ? 1 : 0);
-            if (!string.IsNullOrEmpty(options.RoomPassword)) properties.Add(FusionRoomDirectory.PasswordKey, 1);
-            if (options.MaximumPing.HasValue) properties.Add(FusionRoomDirectory.MaximumPingKey, options.MaximumPing.Value);
+            if (options.WaitInReadyRoom) properties.Add(RoomDirectory.WaitingKey, 1);
+            properties.Add(RoomDirectory.AutoAssignKey, options.AutoAssignTeams ? 1 : 0);
+            if (!string.IsNullOrEmpty(options.RoomPassword)) properties.Add(RoomDirectory.PasswordKey, 1);
+            if (options.MaximumPing.HasValue) properties.Add(RoomDirectory.MaximumPingKey, options.MaximumPing.Value);
             return properties;
         }
 
@@ -310,7 +310,7 @@ namespace Resonance.Multiplayer.Fusion
 
             foreach (var root in openMap.GetRootGameObjects())
             {
-                if (root.TryGetComponent<FusionMapSceneGate>(out var gate)) gate.ActivateMatch();
+                if (root.TryGetComponent<MapSceneGate>(out var gate)) gate.ActivateMatch();
             }
         }
 

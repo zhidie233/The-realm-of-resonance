@@ -82,7 +82,7 @@ namespace Resonance.Tests.PlayMode
             Assert.That(scoped.Hud != null, Is.True);
             yield return WaitFor(() => UnityEngine.Object.FindObjectsOfType<LifetimeScope>()
                 .Any(scope => scope.name == "ActorScope"), "A Fusion actor had no child scope.");
-            yield return WaitFor(() => UnityEngine.Object.FindObjectsOfType<FusionSandboxActor>()
+            yield return WaitFor(() => UnityEngine.Object.FindObjectsOfType<SandboxActor>()
                 .Any(actor => actor.GetComponentInChildren<Animator>(true)?.runtimeAnimatorController != null),
                 "A Fusion actor did not instantiate its authored model and animator.");
 
@@ -126,10 +126,10 @@ namespace Resonance.Tests.PlayMode
                 "Opening the map directly did not spawn a Fusion actor.");
             Assert.That(FindArena(runner).gameObject.scene, Is.EqualTo(openMap));
             Assert.That(openMap.GetRootGameObjects().SelectMany(root =>
-                root.GetComponentsInChildren<FusionSandboxArena>(true)), Is.EqualTo(new[] { FindArena(runner) }));
+                root.GetComponentsInChildren<SandboxArena>(true)), Is.EqualTo(new[] { FindArena(runner) }));
 
-            var hud = FusionMatchHudSource.Attach(openMap, session);
-            FusionSandboxReturn.Watch(session, hud);
+            var hud = MatchHudSource.Attach(openMap, session);
+            SandboxReturn.Watch(session, hud);
             var config = ProjectConfigRoot.Instance;
             var teamBackgrounds = hud.GetComponentsInChildren<Image>(true)
                 .Where(image => image.transform.parent.parent?.name == "RoomScoreTDM").ToArray();
@@ -226,7 +226,7 @@ namespace Resonance.Tests.PlayMode
                 "The road seam trial did not spawn its player.");
             var arena = FindArena(runner);
             arena.InputSource = () => default;
-            var player = runner.GetPlayerObject(runner.LocalPlayer).GetComponent<FusionSandboxActor>();
+            var player = runner.GetPlayerObject(runner.LocalPlayer).GetComponent<SandboxActor>();
             var platform = new GameObject("Floor seam trial");
             SceneManager.MoveGameObjectToScene(platform, arena.gameObject.scene);
             platform.transform.position = new Vector3(-34f, 30f, -15f);
@@ -290,7 +290,7 @@ namespace Resonance.Tests.PlayMode
                     2, index, localMultiPeer: true, matchRules: rules));
 
                 var runner = session.Runner;
-                FusionSandboxArena arena = null;
+                SandboxArena arena = null;
                 yield return WaitFor(() =>
                 {
                     arena = FindArena(runner);
@@ -298,8 +298,8 @@ namespace Resonance.Tests.PlayMode
                         runner.TryGetPlayerObject(runner.LocalPlayer, out _);
                 }, "The bot trial did not start.");
                 arena.InputSource = () => default;
-                var player = runner.GetPlayerObject(runner.LocalPlayer).GetComponent<FusionSandboxActor>();
-                var bot = arena.Bot.GetComponent<FusionSandboxActor>();
+                var player = runner.GetPlayerObject(runner.LocalPlayer).GetComponent<SandboxActor>();
+                var bot = arena.Bot.GetComponent<SandboxActor>();
                 Assert.That(FindClearMapLane(arena, runner, out var start, out var direction), Is.True);
                 var reverse = Quaternion.LookRotation(-direction);
                 barrier = new GameObject("Bot sight barrier");
@@ -375,7 +375,7 @@ namespace Resonance.Tests.PlayMode
                 yield return VerifyOpen(session, new NetworkSessionOptions(null, NetworkSessionMode.Offline,
                     2, index, localMultiPeer: true, matchRules: rules));
                 var runner = session.Runner;
-                FusionSandboxArena arena = null;
+                SandboxArena arena = null;
                 yield return WaitFor(() =>
                 {
                     arena = FindArena(runner);
@@ -383,8 +383,8 @@ namespace Resonance.Tests.PlayMode
                         runner.TryGetPlayerObject(runner.LocalPlayer, out _);
                 }, "The bot trial did not start.");
                 arena.InputSource = () => default;
-                var player = runner.GetPlayerObject(runner.LocalPlayer).GetComponent<FusionSandboxActor>();
-                var bot = arena.Bot.GetComponent<FusionSandboxActor>();
+                var player = runner.GetPlayerObject(runner.LocalPlayer).GetComponent<SandboxActor>();
+                var bot = arena.Bot.GetComponent<SandboxActor>();
                 Assert.That(FindClearMapLane(arena, runner, out var start, out var direction), Is.True);
 
                 bot.ResetForRound();
@@ -414,8 +414,8 @@ namespace Resonance.Tests.PlayMode
             var replay = new NetworkRNG(73);
             for (int index = 0; index < 8; index++)
             {
-                var spread = FusionWeaponBallistics.NextSpread(ref first, limit);
-                Assert.That(spread, Is.EqualTo(FusionWeaponBallistics.NextSpread(ref replay, limit)));
+                var spread = WeaponBallistics.NextSpread(ref first, limit);
+                Assert.That(spread, Is.EqualTo(WeaponBallistics.NextSpread(ref replay, limit)));
                 Assert.That(Mathf.Abs(spread.x), Is.LessThanOrEqualTo(limit));
                 Assert.That(Mathf.Abs(spread.y), Is.LessThanOrEqualTo(limit));
             }
@@ -431,17 +431,17 @@ namespace Resonance.Tests.PlayMode
                 index, localMultiPeer: true, matchRules: rules));
 
             var runner = session.Runner;
-            FusionSandboxArena arena = null;
+            SandboxArena arena = null;
             yield return WaitFor(() =>
             {
                 arena = FindArena(runner);
                 return arena != null && arena.CanFight && runner.TryGetPlayerObject(runner.LocalPlayer, out _);
             }, "The map did not spawn the local actor.");
-            var actor = runner.GetPlayerObject(runner.LocalPlayer).GetComponent<FusionSandboxActor>();
+            var actor = runner.GetPlayerObject(runner.LocalPlayer).GetComponent<SandboxActor>();
             var rifle = actor.CurrentWeapon;
             int rifleAmmo = actor.Magazine;
 
-            arena.InputSource = () => new FusionSandboxInput { WeaponSlot = 2 };
+            arena.InputSource = () => new SandboxInput { WeaponSlot = 2 };
             yield return WaitFor(() => actor.WeaponSlot == 1, "The configured sidearm was not equipped.");
             var sidearm = actor.CurrentWeapon;
             Assert.That(sidearm, Is.Not.SameAs(rifle));
@@ -450,19 +450,19 @@ namespace Resonance.Tests.PlayMode
 
             arena.InputSource = () => default;
             yield return new WaitForSeconds(0.35f);
-            arena.InputSource = () => new FusionSandboxInput { Fire = true, Aim = Vector2.up };
+            arena.InputSource = () => new SandboxInput { Fire = true, Aim = Vector2.up };
             yield return WaitFor(() => actor.Magazine == rounds - 1 && actor.WeaponShots == shots + 1,
                 "Firing did not consume a round and replicate a shot.");
 
-            arena.InputSource = () => new FusionSandboxInput { WeaponSlot = 1 };
+            arena.InputSource = () => new SandboxInput { WeaponSlot = 1 };
             yield return WaitFor(() => actor.WeaponSlot == 0 && actor.Magazine == rifleAmmo,
                 "Returning to the rifle did not restore its magazine.");
-            arena.InputSource = () => new FusionSandboxInput { WeaponSlot = 2 };
+            arena.InputSource = () => new SandboxInput { WeaponSlot = 2 };
             yield return WaitFor(() => actor.WeaponSlot == 1 && actor.Magazine == rounds - 1,
                 "Changing weapons reset the sidearm ammunition.");
 
             int reserve = actor.Reserve;
-            arena.InputSource = () => new FusionSandboxInput { Reload = true };
+            arena.InputSource = () => new SandboxInput { Reload = true };
             yield return WaitFor(() => actor.IsReloading, "Reloading did not start on the simulation tick.");
             arena.InputSource = () => default;
             yield return WaitFor(() => !actor.IsReloading && actor.Magazine == rounds && actor.Reserve == reserve - 1,
@@ -479,7 +479,7 @@ namespace Resonance.Tests.PlayMode
                 buildIndex, localMultiPeer: true, matchRules: rules));
 
             var runner = session.Runner;
-            FusionSandboxArena arena = null;
+            SandboxArena arena = null;
             yield return WaitFor(() =>
             {
                 arena = FindArena(runner);
@@ -487,7 +487,7 @@ namespace Resonance.Tests.PlayMode
             }, "The map did not spawn the local actor.");
 
             Assert.That(FindClearMapLane(arena, runner, out var start, out var direction), Is.True);
-            var actor = runner.GetPlayerObject(runner.LocalPlayer).GetComponent<FusionSandboxActor>();
+            var actor = runner.GetPlayerObject(runner.LocalPlayer).GetComponent<SandboxActor>();
             actor.GetComponent<NetworkTransform>().Teleport(start);
             arena.InputSource = () => default;
             yield return WaitFor(() => actor.MovementMode == LocomotionMode.Grounded &&
@@ -506,7 +506,7 @@ namespace Resonance.Tests.PlayMode
                 step.transform.SetPositionAndRotation(floor.point + direction * 1.15f + Vector3.up * (stepHeight * 0.5f),
                     Quaternion.LookRotation(direction));
                 Physics.SyncTransforms();
-                arena.InputSource = () => new FusionSandboxInput { Move = forward * 0.5f, Aim = forward };
+                arena.InputSource = () => new SandboxInput { Move = forward * 0.5f, Aim = forward };
                 yield return WaitFor(() => Vector3.Dot(actor.transform.position - start, direction) > 0.7f &&
                     actor.transform.position.y > start.y + stepHeight * 0.8f, "The actor did not climb the step.");
             }
@@ -519,7 +519,7 @@ namespace Resonance.Tests.PlayMode
             yield return WaitFor(() => actor.MovementMode == LocomotionMode.Grounded &&
                 Vector3.Distance(actor.transform.position, start) < 0.04f, "The actor did not return to the test position.");
 
-            arena.InputSource = () => new FusionSandboxInput { Crouch = true };
+            arena.InputSource = () => new SandboxInput { Crouch = true };
             float crouchedY = start.y - arena.Movement.standingHeight + arena.Movement.crouchHeight;
             yield return WaitFor(() => actor.MovementMode == LocomotionMode.Crouch &&
                 Mathf.Abs(actor.transform.position.y - crouchedY) < 0.04f, "Crouch did not lower the actor.");
@@ -527,7 +527,7 @@ namespace Resonance.Tests.PlayMode
             arena.InputSource = () => default;
             yield return WaitFor(() => actor.MovementMode == LocomotionMode.Grounded &&
                 Mathf.Abs(actor.transform.position.y - start.y) < 0.04f, "The actor did not stand again.");
-            arena.InputSource = () => new FusionSandboxInput { Move = forward, Aim = forward, Sprint = true, Crouch = true };
+            arena.InputSource = () => new SandboxInput { Move = forward, Aim = forward, Sprint = true, Crouch = true };
             yield return WaitFor(() => actor.MovementMode == LocomotionMode.Slide, "Sprint and crouch did not trigger a slide.");
             var slideStart = actor.transform.position;
             yield return WaitFor(() => Vector3.Dot(actor.transform.position - slideStart, direction) > 1,
@@ -537,7 +537,7 @@ namespace Resonance.Tests.PlayMode
             yield return WaitFor(() => actor.MovementMode == LocomotionMode.Grounded, "The slide did not end.");
             var networkTransform = actor.GetComponent<NetworkTransform>();
             networkTransform.Teleport(start);
-            arena.InputSource = () => new FusionSandboxInput { Jump = true };
+            arena.InputSource = () => new SandboxInput { Jump = true };
             yield return WaitFor(() => actor.MovementMode == LocomotionMode.Airborne &&
                 actor.transform.position.y > start.y + 0.1f, "Jumping did not lift the actor off the ground.");
 
@@ -545,13 +545,13 @@ namespace Resonance.Tests.PlayMode
             yield return WaitFor(() => actor.MovementMode == LocomotionMode.Grounded, "The actor did not land.");
             arena.ApplyResonance(ResonanceTrigger.Enemy, 100);
             Assert.That(arena.GravityScale, Is.LessThan(1f), "Positive resonance did not reduce gravity.");
-            arena.InputSource = () => new FusionSandboxInput { Jump = true };
+            arena.InputSource = () => new SandboxInput { Jump = true };
             yield return WaitFor(() => actor.MovementMode == LocomotionMode.LowGravity &&
                 actor.transform.position.y > start.y + 0.1f, "Jumping under reduced gravity did not enter LowGravity.");
 
             var ladder = arena.GetLadder(0);
             networkTransform.Teleport(ladder.bottom.bounds.center);
-            arena.InputSource = () => new FusionSandboxInput { Climb = 1 };
+            arena.InputSource = () => new SandboxInput { Climb = 1 };
             yield return WaitFor(() => actor.MovementMode == LocomotionMode.Ladder,
                 "Climb input at the authored ladder did not attach the actor.");
             float attachedY = actor.transform.position.y;
@@ -559,11 +559,11 @@ namespace Resonance.Tests.PlayMode
                 "Climb input did not move the actor along the ladder.");
             yield return WaitFor(() => arena.CanFight, "The match did not start before checking ladder weapon input.");
             int shots = actor.WeaponShots;
-            arena.InputSource = () => new FusionSandboxInput { Fire = true };
+            arena.InputSource = () => new SandboxInput { Fire = true };
             yield return new WaitForSeconds(0.45f);
             Assert.That(actor.WeaponShots, Is.EqualTo(shots), "The authored ladder should block weapon fire.");
             float jumpStart = actor.transform.position.y;
-            arena.InputSource = () => new FusionSandboxInput { Jump = true };
+            arena.InputSource = () => new SandboxInput { Jump = true };
             yield return WaitFor(() => actor.MovementMode != LocomotionMode.Ladder,
                 "Jumping did not detach the actor from the ladder.");
             Assert.That(actor.transform.position.y, Is.GreaterThan(jumpStart), "Jumping should lift the actor from the current rung.");
@@ -580,7 +580,7 @@ namespace Resonance.Tests.PlayMode
             yield return VerifyOpen(session, options);
 
             var runner = session.Runner;
-            FusionSandboxArena arena = null;
+            SandboxArena arena = null;
             yield return WaitFor(() =>
             {
                 arena = FindArena(runner);
@@ -608,7 +608,7 @@ namespace Resonance.Tests.PlayMode
                 localMultiPeer: true);
             yield return VerifyOpen(session, options);
             var runner = session.Runner;
-            FusionSandboxArena arena = null;
+            SandboxArena arena = null;
             yield return WaitFor(() =>
             {
                 arena = FindArena(runner);
@@ -618,12 +618,12 @@ namespace Resonance.Tests.PlayMode
             Assert.That(arena.UsesMap, Is.True);
             var player = runner.GetPlayerObject(runner.LocalPlayer);
             Assert.That(Vector3.Distance(player.transform.position, arena.Bot.transform.position), Is.GreaterThan(0.5f));
-            Assert.That(UnityEngine.Object.FindObjectsOfType<FusionSandboxArena>()
+            Assert.That(UnityEngine.Object.FindObjectsOfType<SandboxArena>()
                 .Single(candidate => candidate.gameObject.scene == arena.gameObject.scene), Is.SameAs(arena));
         }
 
-        private static FusionSandboxArena FindArena(NetworkRunner runner) =>
-            UnityEngine.Object.FindObjectsOfType<FusionSandboxArena>().FirstOrDefault(arena => arena.Runner == runner);
+        private static SandboxArena FindArena(NetworkRunner runner) =>
+            UnityEngine.Object.FindObjectsOfType<SandboxArena>().FirstOrDefault(arena => arena.Runner == runner);
 
         private static IEnumerator WaitFor(Func<bool> condition, string failure)
         {

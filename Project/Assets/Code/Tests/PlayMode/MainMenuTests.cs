@@ -31,7 +31,7 @@ namespace Resonance.Tests.PlayMode
 
             var lobby = Object.FindObjectOfType<LobbyUI>();
             Assert.That(lobby.name, Is.EqualTo("Canvas [Default Menu]"));
-            Assert.That(Object.FindObjectOfType<FusionLobbyPanel>(), Is.Not.Null);
+            Assert.That(Object.FindObjectOfType<LobbyPanel>(), Is.Not.Null);
             Assert.That(Object.FindObjectOfType<InputSystemUIInputModule>(), Is.Not.Null);
             Assert.That(Camera.allCamerasCount, Is.GreaterThan(0));
             Assert.That(RuntimeScope.Root.Container.Resolve<INetworkSession>().IsOpen, Is.False);
@@ -118,19 +118,19 @@ namespace Resonance.Tests.PlayMode
             Submit(creator.GetComponentsInChildren<Button>().Single(button => button.name == "Create"));
 
             var deadline = Time.realtimeSinceStartup + 30;
-            var readyRoom = lobby.GetComponentInChildren<FusionReadyRoomView>(true);
+            var readyRoom = lobby.GetComponentInChildren<ReadyRoomView>(true);
             var start = readyRoom.GetComponentsInChildren<Button>(true).Single(button => button.name == "Master Start");
             while ((!start.gameObject.activeInHierarchy || !start.interactable) && Time.realtimeSinceStartup < deadline)
                 yield return null;
             Assert.That(menuSession.IsOpen, Is.True);
             Assert.That(start.gameObject.activeInHierarchy, Is.True);
-            Assert.That(Object.FindObjectOfType<FusionSandboxArena>(), Is.Null);
+            Assert.That(Object.FindObjectOfType<SandboxArena>(), Is.Null);
             Submit(start);
 
-            FusionSandboxArena map = null;
+            SandboxArena map = null;
             while (Time.realtimeSinceStartup < deadline)
             {
-                map = Object.FindObjectOfType<FusionSandboxArena>();
+                map = Object.FindObjectOfType<SandboxArena>();
                 if (menuSession.IsOpen && map != null && map.Object != null && map.Object.IsValid &&
                     SceneManager.GetActiveScene() == map.gameObject.scene) break;
                 yield return null;
@@ -139,7 +139,7 @@ namespace Resonance.Tests.PlayMode
             Assert.That(menuSession.IsAuthority, Is.True);
             Assert.That(map, Is.Not.Null);
             menuMap = map.gameObject.scene;
-            var hud = menuMap.GetRootGameObjects().Single(root => root.name == "Fusion Match HUD(Clone)");
+            var hud = menuMap.GetRootGameObjects().Single(root => root.name == "Match HUD(Clone)");
             var healthBar = hud.GetComponentsInChildren<Image>().Single(image => image.name == "HealthBar");
             while (healthBar.fillAmount == 0 && Time.realtimeSinceStartup < deadline) yield return null;
             Assert.That(healthBar.fillAmount, Is.GreaterThan(0));
@@ -151,10 +151,10 @@ namespace Resonance.Tests.PlayMode
 
             var equipment = hud.GetComponentsInChildren<CanvasGroup>(true)
                 .Single(group => group.transform.parent.name == "Equipment");
-            var actor = map.Runner.GetPlayerObject(map.Runner.LocalPlayer).GetComponent<FusionSandboxActor>();
+            var actor = map.Runner.GetPlayerObject(map.Runner.LocalPlayer).GetComponent<SandboxActor>();
             int slot = Enumerable.Range(0, 4).First(index => index != actor.WeaponSlot && actor.WeaponForSlot(index) != null);
             var previousInput = map.InputSource;
-            map.InputSource = () => new FusionSandboxInput { WeaponSlot = (byte)(slot + 1), PlayerClass = (byte)actor.PlayerClassIndex };
+            map.InputSource = () => new SandboxInput { WeaponSlot = (byte)(slot + 1), PlayerClass = (byte)actor.PlayerClassIndex };
             float equipmentDeadline = Time.realtimeSinceStartup + 15f;
             try
             {

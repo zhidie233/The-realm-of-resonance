@@ -31,7 +31,7 @@ namespace Resonance.Domain.Match
     }
 
     [Serializable]
-    public enum KillNotice
+    public enum KillNoticeMode
     {
         Queue = 0,
         List = 1,

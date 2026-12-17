@@ -81,7 +81,7 @@ namespace Resonance.Core
         public KillReportWeaponShowMode deathFeedWeaponDisplay => rules.feedback.deathFeedWeaponDisplay;
         public LobbyAccess lobbyAccess => rules.flow.lobbyAccess;
         public DeathCamType deathReplayMode => rules.flow.deathReplayMode;
-        public KillNotice personalKillFeedDisplay => rules.feedback.personalKillFeedDisplay;
+        public KillNoticeMode personalKillFeedDisplay => rules.feedback.personalKillFeedDisplay;
         public SwapOnPickup swapOnPickupMode => rules.combat.swapOnPickupMode;
         public LeaveSpectatorModeAction onLeaveSpectatorMode => rules.flow.onLeaveSpectatorMode;
         public BotKillPolicy botKillCredit => rules.flow.botKillCredit;

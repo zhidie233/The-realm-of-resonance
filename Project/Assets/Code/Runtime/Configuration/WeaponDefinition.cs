@@ -5,7 +5,7 @@ using UnityEngine.AddressableAssets;
 
 namespace Resonance.Combat
 {
-    public enum WeaponTrigger
+    public enum WeaponTriggerType
     {
         Single,
         Automatic,
@@ -13,7 +13,7 @@ namespace Resonance.Combat
         Charged,
     }
 
-    public enum WeaponBallistics
+    public enum WeaponBallisticsType
     {
         StandardRound,
         PrecisionRound,
@@ -42,27 +42,27 @@ namespace Resonance.Combat
             public float fadeAfter;
         }
 
-        private static readonly Dictionary<FirearmType, (WeaponTrigger, WeaponBallistics)> Legacy =
-            new Dictionary<FirearmType, (WeaponTrigger, WeaponBallistics)>
+        private static readonly Dictionary<FirearmType, (WeaponTriggerType, WeaponBallisticsType)> Legacy =
+            new Dictionary<FirearmType, (WeaponTriggerType, WeaponBallisticsType)>
             {
-                [FirearmType.Machinegun] = (WeaponTrigger.Automatic, WeaponBallistics.StandardRound),
-                [FirearmType.Pistol] = (WeaponTrigger.Single, WeaponBallistics.StandardRound),
-                [FirearmType.Burst] = (WeaponTrigger.Burst, WeaponBallistics.StandardRound),
-                [FirearmType.Shotgun] = (WeaponTrigger.Single, WeaponBallistics.Pellets),
-                [FirearmType.Sniper] = (WeaponTrigger.Single, WeaponBallistics.PrecisionRound),
-                [FirearmType.Grenade] = (WeaponTrigger.Single, WeaponBallistics.Throwable),
-                [FirearmType.Knife] = (WeaponTrigger.Single, WeaponBallistics.Melee),
-                [FirearmType.Launcher] = (WeaponTrigger.Single, WeaponBallistics.Custom),
+                [FirearmType.Machinegun] = (WeaponTriggerType.Automatic, WeaponBallisticsType.StandardRound),
+                [FirearmType.Pistol] = (WeaponTriggerType.Single, WeaponBallisticsType.StandardRound),
+                [FirearmType.Burst] = (WeaponTriggerType.Burst, WeaponBallisticsType.StandardRound),
+                [FirearmType.Shotgun] = (WeaponTriggerType.Single, WeaponBallisticsType.Pellets),
+                [FirearmType.Sniper] = (WeaponTriggerType.Single, WeaponBallisticsType.PrecisionRound),
+                [FirearmType.Grenade] = (WeaponTriggerType.Single, WeaponBallisticsType.Throwable),
+                [FirearmType.Knife] = (WeaponTriggerType.Single, WeaponBallisticsType.Melee),
+                [FirearmType.Launcher] = (WeaponTriggerType.Single, WeaponBallisticsType.Custom),
             };
 
-        [SerializeField] private WeaponTrigger trigger;
+        [SerializeField] private WeaponTriggerType trigger;
         [SerializeField] private bool selectableFireMode;
         [SerializeField] private bool canAuto;
         [SerializeField] private bool canBurst;
         [SerializeField] private bool canSingle;
         [SerializeField, Min(1)] private int burstShotCount = 3;
         [SerializeField, Min(0.01f)] private float chargeSeconds = 0.5f;
-        [SerializeField] private WeaponBallistics ballistics;
+        [SerializeField] private WeaponBallisticsType ballistics;
         [SerializeField, Min(1)] private int damage = 20;
         [SerializeField, Min(1)] private int range = 30;
         [SerializeField, Min(0.01f)] private float fireInterval = 0.3f;
@@ -117,14 +117,14 @@ namespace Resonance.Combat
         [SerializeField] private float bulletSpeed;
         [SerializeField] private float bulletDropFactor;
 
-        public WeaponTrigger Trigger => trigger;
+        public WeaponTriggerType Trigger => trigger;
         public bool SelectableFireMode => selectableFireMode;
         public bool CanAuto => canAuto;
         public bool CanBurst => canBurst;
         public bool CanSingle => canSingle;
         public int BurstShotCount => burstShotCount;
         public float ChargeSeconds => chargeSeconds;
-        public WeaponBallistics Ballistics => ballistics;
+        public WeaponBallisticsType Ballistics => ballistics;
         public int Damage => damage;
         public int Range => range;
         public float FireInterval => fireInterval;
@@ -166,7 +166,7 @@ namespace Resonance.Combat
         public float CrouchedShotHeight => crouchedShotHeight;
         public Vector3 MuzzlePosition => muzzlePosition;
         public Vector3 AimedMuzzlePosition => aimedMuzzlePosition;
-        public bool CanAim => ballistics != WeaponBallistics.Melee && ballistics != WeaponBallistics.Throwable;
+        public bool CanAim => ballistics != WeaponBallisticsType.Melee && ballistics != WeaponBallisticsType.Throwable;
         public float AimFieldOfView => aimFieldOfView;
         public float AimSpeed => aimSpeed;
         public bool SmoothAim => smoothAim;
@@ -181,11 +181,11 @@ namespace Resonance.Combat
         public float BulletSpeed => bulletSpeed;
         public float BulletDropFactor => bulletDropFactor;
 
-        public static (WeaponTrigger Trigger, WeaponBallistics Ballistics) LegacyBehavior(FirearmType type)
+        public static (WeaponTriggerType Trigger, WeaponBallisticsType Ballistics) LegacyBehavior(FirearmType type)
         {
             return Legacy.TryGetValue(type, out var behavior)
                 ? behavior
-                : (WeaponTrigger.Single, WeaponBallistics.Custom);
+                : (WeaponTriggerType.Single, WeaponBallisticsType.Custom);
         }
     }
 }

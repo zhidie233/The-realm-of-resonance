@@ -27,7 +27,7 @@ namespace Resonance.Tests.PlayMode
                 region: "us", matchRules: rules, isPublic: true, waitInReadyRoom: true);
             yield return VerifyOpen(creator, options);
 
-            var directory = new FusionRoomDirectory();
+            var directory = new RoomDirectory();
             var list = directory.ListAsync("us", timeout.Token);
             yield return Await(list);
             Assert.That(list.Result.Any(entry => entry.Name == name && entry.Capacity == 4), Is.True);
@@ -113,7 +113,7 @@ namespace Resonance.Tests.PlayMode
                 var previousRunners = clients.Select(client => client.Runner).ToArray();
                 var oldArena = FindArena(host.Runner);
                 var resonance = oldArena.Resonance;
-                var shooter = host.Runner.GetPlayerObject(previousRunners[0].LocalPlayer).GetComponent<FusionSandboxActor>();
+                var shooter = host.Runner.GetPlayerObject(previousRunners[0].LocalPlayer).GetComponent<SandboxActor>();
                 var origin = shooter.transform.position + Vector3.up * 100;
                 oldArena.LaunchProjectile(shooter, oldArena.MatchRuntime.Weapon(7), origin, Vector3.up);
                 var serial = oldArena.Projectiles.Single(shot => shot.Active).Serial;
@@ -133,11 +133,11 @@ namespace Resonance.Tests.PlayMode
                 var newHost = clients.Single(client => client.IsAuthority);
                 Assert.That(FindArena(newHost.Runner).Resonance, Is.GreaterThanOrEqualTo(resonance));
                 var resumedShooter = clients[0].Runner.GetPlayerObject(clients[0].Runner.LocalPlayer)
-                    .GetComponent<FusionSandboxActor>();
+                    .GetComponent<SandboxActor>();
                 Assert.That(resumedShooter.WeaponShots, Is.GreaterThan(0), "The shooter's state was reset during migration.");
                 var newArena = FindArena(newHost.Runner);
                 var mappedShooter = newHost.Runner.GetPlayerObject(clients[0].Runner.LocalPlayer);
-                var restoredRounds = mappedShooter.GetComponent<FusionSandboxActor>().RoundSnapshots;
+                var restoredRounds = mappedShooter.GetComponent<SandboxActor>().RoundSnapshots;
                 Assert.That(restoredRounds.Any(shot => shot.Lifetime.IsRunning && shot.Origin == bulletOrigin),
                     "The in-flight round was not restored for its original shooter.");
                 yield return WaitFor(() => newArena.Projectiles.Any(shot => shot.Active && shot.Serial == serial &&
@@ -163,10 +163,10 @@ namespace Resonance.Tests.PlayMode
             yield return WaitFor(() => clientRunner.TryGetPlayerObject(target, out _) &&
                 hostRunner.TryGetPlayerObject(shooter, out _), "The host and client did not receive each other's actors.");
 
-            var hostShooter = hostRunner.GetPlayerObject(shooter).GetComponent<FusionSandboxActor>();
-            var hostTarget = hostRunner.GetPlayerObject(target).GetComponent<FusionSandboxActor>();
-            var localShooter = clientRunner.GetPlayerObject(shooter).GetComponent<FusionSandboxActor>();
-            var remoteTarget = clientRunner.GetPlayerObject(target).GetComponent<FusionSandboxActor>();
+            var hostShooter = hostRunner.GetPlayerObject(shooter).GetComponent<SandboxActor>();
+            var hostTarget = hostRunner.GetPlayerObject(target).GetComponent<SandboxActor>();
+            var localShooter = clientRunner.GetPlayerObject(shooter).GetComponent<SandboxActor>();
+            var remoteTarget = clientRunner.GetPlayerObject(target).GetComponent<SandboxActor>();
             yield return WaitFor(() => hostShooter.Health > 0 && hostTarget.Health > 0,
                 "Both players must be alive before starting the movement trial.");
 
@@ -180,11 +180,11 @@ namespace Resonance.Tests.PlayMode
                 Vector3.Distance(remoteTarget.transform.position, end) < 0.25f, "The test positions did not replicate.");
 
             var aim = new Vector2(direction.x, direction.z);
-            clientArena.InputSource = () => new FusionSandboxInput { Move = aim * 0.35f, Aim = aim };
+            clientArena.InputSource = () => new SandboxInput { Move = aim * 0.35f, Aim = aim };
             yield return WaitFor(() => Vector3.Dot(localShooter.transform.position - start, direction) > 1.5f &&
                 Vector3.Dot(hostShooter.transform.position - start, direction) > 1.5f,
                 "The predicting client and authority did not both move along the map's clear lane.");
-            clientArena.InputSource = () => new FusionSandboxInput { Aim = aim };
+            clientArena.InputSource = () => new SandboxInput { Aim = aim };
             float stationaryAt = Time.realtimeSinceStartup + 0.45f;
             yield return WaitFor(() => Time.realtimeSinceStartup >= stationaryAt &&
                 Vector3.Distance(localShooter.transform.position, hostShooter.transform.position) <= 0.2f,
@@ -219,7 +219,7 @@ namespace Resonance.Tests.PlayMode
             {
                 var offset = remoteTarget.transform.position - localShooter.EyePosition;
                 var flat = new Vector2(offset.x, offset.z);
-                return new FusionSandboxInput
+                return new SandboxInput
                 {
                     Aim = flat.normalized, Fire = true,
                     LookPitch = -Mathf.Atan2(offset.y, flat.magnitude) * Mathf.Rad2Deg,
@@ -245,7 +245,7 @@ namespace Resonance.Tests.PlayMode
                 Enumerable.Range(0, clients.Length).All(index =>
                     remoteArenas[index].RobotCount == hostArena.RobotCount &&
                     remoteArenas[index].JumpSpeed != jumpBeforeAnomaly[index]) &&
-                clients.All(client => UnityEngine.Object.FindObjectsOfType<FusionSandboxActor>()
+                clients.All(client => UnityEngine.Object.FindObjectsOfType<SandboxActor>()
                     .Any(actor => actor.Runner == client.Runner && actor.Object != null && actor.Object.IsValid &&
                         actor.IsBot && actor.Team == 3)),
                 "The resonance threshold did not replicate the gravity change and neutral robot.");
@@ -260,14 +260,14 @@ namespace Resonance.Tests.PlayMode
             Assert.That(hostArena.GroundFireDamage(groundFire.GetChild(0).position), Is.GreaterThan(0));
 
             var surface = hostArena.gameObject.scene.GetRootGameObjects()
-                .SelectMany(root => root.GetComponentsInChildren<FusionAnomalySurface>(true))
+                .SelectMany(root => root.GetComponentsInChildren<AnomalySurface>(true))
                 .First(item => item.Trigger == ResonanceTrigger.Meteorite);
             hostArena.HitAnomalySurface(surface, hostShooter, 1);
             Assert.That(hostArena.IsMeteoriteIncoming, Is.False, "Free Match has no opposing team for a meteorite target.");
             Assert.That(clientArena.IsMeteoriteIncoming, Is.False);
         }
 
-        private static bool FindClearMapLane(FusionSandboxArena arena, NetworkRunner runner,
+        private static bool FindClearMapLane(SandboxArena arena, NetworkRunner runner,
             out Vector3 start, out Vector3 direction)
         {
             var physics = runner.GetPhysicsScene();
@@ -311,8 +311,8 @@ namespace Resonance.Tests.PlayMode
         {
             var hostRunner = host.Runner;
             var clientRunner = client.Runner;
-            FusionSandboxArena hostArena = null;
-            FusionSandboxArena clientArena = null;
+            SandboxArena hostArena = null;
+            SandboxArena clientArena = null;
             yield return WaitFor(() =>
             {
                 hostArena = FindArena(hostRunner);
@@ -330,9 +330,9 @@ namespace Resonance.Tests.PlayMode
             var clientShooter = clientRunner.GetPlayerObject(shooter).transform;
             var hostShooter = hostRunner.GetPlayerObject(shooter).transform;
             var clientTarget = clientRunner.GetPlayerObject(target);
-            var hostTarget = hostRunner.GetPlayerObject(target).GetComponent<FusionSandboxActor>();
+            var hostTarget = hostRunner.GetPlayerObject(target).GetComponent<SandboxActor>();
             float initialZ = clientShooter.position.z;
-            clientArena.InputSource = () => new FusionSandboxInput { Move = Vector2.up, Aim = Vector2.up };
+            clientArena.InputSource = () => new SandboxInput { Move = Vector2.up, Aim = Vector2.up };
             yield return WaitFor(() => clientShooter.position.z >= initialZ + 2,
                 "The predicting client did not travel two metres.");
             yield return WaitFor(() => hostShooter.position.z >= initialZ + 1.8f,
@@ -349,13 +349,13 @@ namespace Resonance.Tests.PlayMode
             clientArena.InputSource = () =>
             {
                 var direction = clientTarget.transform.position - clientShooter.position;
-                return new FusionSandboxInput { Aim = new Vector2(direction.x, direction.z).normalized, Fire = true };
+                return new SandboxInput { Aim = new Vector2(direction.x, direction.z).normalized, Fire = true };
             };
             yield return WaitFor(() => hostTarget.Health < initialHealth && hostArena.Resonance > initialResonance,
                 "The client's hit did not change authoritative health and resonance.");
             clientArena.InputSource = () => default;
             yield return WaitFor(() => clientArena.Resonance > initialResonance
-                && clientTarget.GetComponent<FusionSandboxActor>().Health < initialHealth,
+                && clientTarget.GetComponent<SandboxActor>().Health < initialHealth,
                 "Health and resonance changes did not replicate back to the client.");
         }
 

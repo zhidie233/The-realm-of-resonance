@@ -38,7 +38,7 @@ namespace Resonance.UI
 
         private string currentWindow = "";
         private CancellationTokenSource windowTransition;
-        private FusionLobbyPanel fusion;
+        private LobbyPanel fusion;
         void OnDisable()
         {
             windowTransition?.Cancel();

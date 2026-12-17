@@ -66,7 +66,7 @@ namespace Resonance.Core
             [GameToggle] public bool cameraSwayEnabled = true;
             [GameToggle] public bool deathIconsEnabled = true;
             public KillReportWeaponShowMode deathFeedWeaponDisplay = KillReportWeaponShowMode.WeaponIcon;
-            public KillNotice personalKillFeedDisplay = KillNotice.Queue;
+            public KillNoticeMode personalKillFeedDisplay = KillNoticeMode.Queue;
         }
 
         [Serializable]
