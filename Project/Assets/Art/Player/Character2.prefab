@@ -1181,7 +1181,6 @@ GameObject:
   m_Component:
   - component: {fileID: 4248083001657886}
   - component: {fileID: 82323449587483110}
-  - component: {fileID: 114486481957545150}
   m_Layer: 9
   m_Name: Rifle
   m_TagString: Untagged
@@ -1302,26 +1301,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 0
---- !u!114 &114486481957545150
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1264356437595782}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 746c285d4e3988c408f5bd5c8c39275f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  LocalGun: {fileID: 0}
-  useCustomPlayerAnimations: 0
-  customUpperAnimationID: 20
-  customFireAnimationName: Fire
-  Bullet: {fileID: 100000, guid: 83c2f1113cb82f4458ed92f89bb90803, type: 3}
-  MuzzleFlash: {fileID: 198122294992008476}
-  DeactivateOnOffAmmo: {fileID: 0}
-  LeftHandPosition: {fileID: 4773275137086914}
 --- !u!1 &1270422913339408
 GameObject:
   m_ObjectHideFlags: 0
@@ -1621,7 +1600,6 @@ GameObject:
   m_Component:
   - component: {fileID: 4416034825093730}
   - component: {fileID: 82214077036252472}
-  - component: {fileID: 114148877894902126}
   m_Layer: 9
   m_Name: Sniper
   m_TagString: Untagged
@@ -1743,26 +1721,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 0
---- !u!114 &114148877894902126
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1335198346576916}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 746c285d4e3988c408f5bd5c8c39275f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  LocalGun: {fileID: 0}
-  useCustomPlayerAnimations: 0
-  customUpperAnimationID: 20
-  customFireAnimationName: Fire
-  Bullet: {fileID: 100000, guid: 83c2f1113cb82f4458ed92f89bb90803, type: 3}
-  MuzzleFlash: {fileID: 586012741708551821}
-  DeactivateOnOffAmmo: {fileID: 0}
-  LeftHandPosition: {fileID: 4410463191175018}
 --- !u!1 &1335315633803572
 GameObject:
   m_ObjectHideFlags: 0
@@ -2871,7 +2829,6 @@ GameObject:
   m_Component:
   - component: {fileID: 4684186513035726}
   - component: {fileID: 82180016911414440}
-  - component: {fileID: 114185343274926952}
   m_Layer: 9
   m_Name: Shotgun
   m_TagString: Untagged
@@ -2992,26 +2949,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &114185343274926952
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1463092366662534}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 746c285d4e3988c408f5bd5c8c39275f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  LocalGun: {fileID: 0}
-  useCustomPlayerAnimations: 0
-  customUpperAnimationID: 20
-  customFireAnimationName: Fire
-  Bullet: {fileID: 100000, guid: 83c2f1113cb82f4458ed92f89bb90803, type: 3}
-  MuzzleFlash: {fileID: 603211090749599925}
-  DeactivateOnOffAmmo: {fileID: 0}
-  LeftHandPosition: {fileID: 4613232515903718}
 --- !u!1 &1465662546750578
 GameObject:
   m_ObjectHideFlags: 0
@@ -9077,7 +9014,6 @@ GameObject:
   m_Component:
   - component: {fileID: 4375527284844988}
   - component: {fileID: 82723299306190724}
-  - component: {fileID: 114022312832970738}
   m_Layer: 9
   m_Name: Knife
   m_TagString: Untagged
@@ -9197,26 +9133,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &114022312832970738
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1636974552044040}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 746c285d4e3988c408f5bd5c8c39275f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  LocalGun: {fileID: 0}
-  useCustomPlayerAnimations: 0
-  customUpperAnimationID: 20
-  customFireAnimationName: Fire
-  Bullet: {fileID: 0}
-  MuzzleFlash: {fileID: 0}
-  DeactivateOnOffAmmo: {fileID: 0}
-  LeftHandPosition: {fileID: 0}
 --- !u!1 &1643964138342196
 GameObject:
   m_ObjectHideFlags: 0
@@ -9227,7 +9143,6 @@ GameObject:
   m_Component:
   - component: {fileID: 4078169311432532}
   - component: {fileID: 82532267872530708}
-  - component: {fileID: 114540253218494720}
   m_Layer: 9
   m_Name: Molotov
   m_TagString: Untagged
@@ -9347,26 +9262,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &114540253218494720
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1643964138342196}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 746c285d4e3988c408f5bd5c8c39275f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  LocalGun: {fileID: 0}
-  useCustomPlayerAnimations: 0
-  customUpperAnimationID: 20
-  customFireAnimationName: Fire
-  Bullet: {fileID: 1003069666902858, guid: 1a0f82ec2e2823540a4f9828cc56c271, type: 3}
-  MuzzleFlash: {fileID: 0}
-  DeactivateOnOffAmmo: {fileID: 1937068936655844}
-  LeftHandPosition: {fileID: 0}
 --- !u!1 &1645730314486606
 GameObject:
   m_ObjectHideFlags: 0
@@ -9471,7 +9366,6 @@ GameObject:
   m_Component:
   - component: {fileID: 4586533265303162}
   - component: {fileID: 82337921065768572}
-  - component: {fileID: 114587821545669848}
   m_Layer: 9
   m_Name: Grenade
   m_TagString: Untagged
@@ -9591,26 +9485,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &114587821545669848
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1656117444177890}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 746c285d4e3988c408f5bd5c8c39275f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  LocalGun: {fileID: 0}
-  useCustomPlayerAnimations: 0
-  customUpperAnimationID: 20
-  customFireAnimationName: Fire
-  Bullet: {fileID: 100000, guid: 777f73c848e71ff42b7f4d1cad99ad3d, type: 3}
-  MuzzleFlash: {fileID: 0}
-  DeactivateOnOffAmmo: {fileID: 763614096874423035}
-  LeftHandPosition: {fileID: 0}
 --- !u!1 &1658573948533402
 GameObject:
   m_ObjectHideFlags: 0
@@ -14534,7 +14408,6 @@ GameObject:
   m_Component:
   - component: {fileID: 4926336042455914}
   - component: {fileID: 82590608887991664}
-  - component: {fileID: 114008251112202384}
   m_Layer: 9
   m_Name: Pistol
   m_TagString: Untagged
@@ -14656,26 +14529,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &114008251112202384
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1664916599523282}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 746c285d4e3988c408f5bd5c8c39275f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  LocalGun: {fileID: 0}
-  useCustomPlayerAnimations: 0
-  customUpperAnimationID: 20
-  customFireAnimationName: Fire
-  Bullet: {fileID: 100000, guid: 83c2f1113cb82f4458ed92f89bb90803, type: 3}
-  MuzzleFlash: {fileID: 13348569463194823}
-  DeactivateOnOffAmmo: {fileID: 0}
-  LeftHandPosition: {fileID: 4393257822427222}
 --- !u!1 &1667205003839394
 GameObject:
   m_ObjectHideFlags: 0
@@ -25166,7 +25019,6 @@ GameObject:
   - component: {fileID: 136331592647482680}
   - component: {fileID: 54681765627791476}
   - component: {fileID: 144176703614473554}
-  - component: {fileID: 7089143934556812433}
   m_Layer: 9
   m_Name: LArmForearm1
   m_TagString: HitZone
@@ -25286,23 +25138,6 @@ CharacterJoint:
   m_EnablePreprocessing: 1
   m_MassScale: 1
   m_ConnectedMassScale: 1
---- !u!114 &7089143934556812433
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1869556199108250}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 41d43f426ef246c4fa997eb8ee9b845e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  hitBoxInfo:
-    Bone: 15
-    DamageMultiplier: 1
-    collider: {fileID: 136331592647482680}
-  hitBoxManager: {fileID: 0}
 --- !u!1 &1897999384200456
 GameObject:
   m_ObjectHideFlags: 0
@@ -25346,7 +25181,6 @@ GameObject:
   - component: {fileID: 136776546892981134}
   - component: {fileID: 54586649790687784}
   - component: {fileID: 144041306716313270}
-  - component: {fileID: 532446197439057548}
   m_Layer: 9
   m_Name: RArmForearm1
   m_TagString: HitZone
@@ -25466,23 +25300,6 @@ CharacterJoint:
   m_EnablePreprocessing: 1
   m_MassScale: 1
   m_ConnectedMassScale: 1
---- !u!114 &532446197439057548
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1901081290175180}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 41d43f426ef246c4fa997eb8ee9b845e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  hitBoxInfo:
-    Bone: 16
-    DamageMultiplier: 1
-    collider: {fileID: 136776546892981134}
-  hitBoxManager: {fileID: 0}
 --- !u!1 &1912920218804370
 GameObject:
   m_ObjectHideFlags: 0
@@ -39443,7 +39260,6 @@ GameObject:
   m_Component:
   - component: {fileID: 761071466295268721}
   - component: {fileID: 798312109953048085}
-  - component: {fileID: 795149894615544199}
   m_Layer: 8
   m_Name: Knife
   m_TagString: Untagged
@@ -39487,44 +39303,6 @@ Animation:
   m_PlayAutomatically: 0
   m_AnimatePhysics: 0
   m_CullingType: 0
---- !u!114 &795149894615544199
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 763413255146823555}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 56a3cf7273f410a43956a5d3a7ffbb5a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_AnimationType: 0
-  fireBlendMethod: 1
-  DrawName: {fileID: 7400000, guid: 259c340cd7bed2b4b9083cde0c278f02, type: 2}
-  TakeOut: {fileID: 7400000, guid: e198af50c4a94294f8ace55c2889a023, type: 2}
-  SoloFireClip: {fileID: 0}
-  FireAnimations: []
-  FireAimAnimation: {fileID: 7400000, guid: f7d70647311102f499fb5dbe849111b5, type: 2}
-  ReloadName: {fileID: 0}
-  IdleClip: {fileID: 0}
-  FireSpeed: 1.5
-  DrawSpeed: 1.5
-  HideSpeed: 2
-  StartReloadAnim: {fileID: 0}
-  InsertAnim: {fileID: 0}
-  AfterReloadAnim: {fileID: 0}
-  InsertSpeed: 1
-  QuickFireAnim: {fileID: 7400000, guid: d327ffa9346da7b4a83a6f12c6327116, type: 2}
-  Particles: []
-  ParticleRate: 5
-  HasParticles: 0
-  AnimatedMovements: 0
-  DrawAfterFire: 0
-  Reload_1: {fileID: 0}
-  Reload_2: {fileID: 0}
-  Reload_3: {fileID: 0}
-  m_Fire: {fileID: 0}
 --- !u!1 &763415026128651601
 GameObject:
   m_ObjectHideFlags: 0
@@ -54053,8 +53831,6 @@ GameObject:
   m_Component:
   - component: {fileID: 760784478944233655}
   - component: {fileID: 798343991912558421}
-  - component: {fileID: 795250541997917103}
-  - component: {fileID: 794887718430193947}
   m_Layer: 0
   m_Name: Sniper
   m_TagString: Untagged
@@ -54100,90 +53876,6 @@ Animation:
   m_PlayAutomatically: 0
   m_AnimatePhysics: 0
   m_CullingType: 0
---- !u!114 &795250541997917103
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 764028222102310845}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 56a3cf7273f410a43956a5d3a7ffbb5a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_AnimationType: 0
-  fireBlendMethod: 1
-  DrawName: {fileID: 7400000, guid: b1ca25ecb3c28094e91fc71d08948729, type: 2}
-  TakeOut: {fileID: 7400000, guid: 30132dea18c38624fa57c46bcb083e1a, type: 2}
-  SoloFireClip: {fileID: 0}
-  FireAnimations:
-  - {fileID: 7400000, guid: 3cd7267e14ee6ab40a06a577aeb01fd1, type: 2}
-  FireAimAnimation: {fileID: 7400000, guid: 3cd7267e14ee6ab40a06a577aeb01fd1, type: 2}
-  ReloadName: {fileID: 7400000, guid: 59b574c7eaa1236488a801815c78421b, type: 2}
-  IdleClip: {fileID: 0}
-  FireSpeed: 0.9
-  DrawSpeed: 1.25
-  HideSpeed: 2
-  StartReloadAnim: {fileID: 7400000, guid: 7453c38eaf9974a4ca7567a2439ab8ee, type: 2}
-  InsertAnim: {fileID: 7400000, guid: 8e2346998c2a18b4f8e37cbef3e0d792, type: 2}
-  AfterReloadAnim: {fileID: 7400000, guid: f661c4cae9d450341b596dafa3fc4d06, type: 2}
-  InsertSpeed: 1
-  QuickFireAnim: {fileID: 0}
-  Particles: []
-  ParticleRate: 5
-  HasParticles: 0
-  AnimatedMovements: 0
-  DrawAfterFire: 0
-  Reload_1: {fileID: 8300000, guid: 27c9758bd1b2e0449895518bff30b070, type: 3}
-  Reload_2: {fileID: 8300000, guid: 96994472540915f41aebd6c42f2d29d3, type: 3}
-  Reload_3: {fileID: 8300000, guid: fef1d426b698a3b499ba11ad85a4106b, type: 3}
-  m_Fire: {fileID: 0}
---- !u!114 &794887718430193947
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 764028222102310845}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 700cf9619c66f564db7e4069282fe3e6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  moveTo: {x: 0.401, y: -0.433, z: -0.178}
-  rotateTo: {x: -7.657333, y: -59.63916, z: 19.76207}
-  moveToReload: {x: -0.1490002, y: -0.2229996, z: -0.1730003}
-  rotateToReload: {x: 0, y: -11.66919, z: 0}
-  accelerationMultiplier: 2.5
-  InSpeed: 11
-  OutSpeed: 14
-  rotationSpeedMultiplier: 1
-  accelerationCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 1
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  _previewWeight: 0
 --- !u!1 &764032559881584729
 GameObject:
   m_ObjectHideFlags: 0
@@ -55632,8 +55324,6 @@ GameObject:
   m_Component:
   - component: {fileID: 760564585865917551}
   - component: {fileID: 798682950883758237}
-  - component: {fileID: 794580598170938989}
-  - component: {fileID: 795807543159300273}
   - component: {fileID: 844443915241134017}
   m_Layer: 8
   m_Name: ShotGun
@@ -55681,90 +55371,6 @@ Animation:
   m_PlayAutomatically: 1
   m_AnimatePhysics: 0
   m_CullingType: 1
---- !u!114 &794580598170938989
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 764135120135931475}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 56a3cf7273f410a43956a5d3a7ffbb5a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_AnimationType: 0
-  fireBlendMethod: 1
-  DrawName: {fileID: 7400000, guid: d84c29256e1d83d4dbf2a0eb70570c5b, type: 2}
-  TakeOut: {fileID: 7400000, guid: 6ffd8b6c87ff36843a113e1b6ea8dd6d, type: 2}
-  SoloFireClip: {fileID: 0}
-  FireAnimations:
-  - {fileID: 7400000, guid: 56f6829fab03a7349a625af199665fb8, type: 2}
-  FireAimAnimation: {fileID: 7400000, guid: 56f6829fab03a7349a625af199665fb8, type: 2}
-  ReloadName: {fileID: 0}
-  IdleClip: {fileID: 0}
-  FireSpeed: 0.7
-  DrawSpeed: 1.15
-  HideSpeed: 1.5
-  StartReloadAnim: {fileID: 7400000, guid: a184c6768c56fca45b267d450e6152d7, type: 2}
-  InsertAnim: {fileID: 7400000, guid: 53e09f5918c1d0646b398422f65bbd11, type: 2}
-  AfterReloadAnim: {fileID: 7400000, guid: c1c28c0245a13d64d83b603212b5ba46, type: 2}
-  InsertSpeed: 0.9
-  QuickFireAnim: {fileID: 0}
-  Particles: []
-  ParticleRate: 5
-  HasParticles: 0
-  AnimatedMovements: 0
-  DrawAfterFire: 0
-  Reload_1: {fileID: 8300000, guid: c707bb1d3b39b6348b345760328c1d5b, type: 3}
-  Reload_2: {fileID: 8300000, guid: 6e28555106a46384b85f4c75c6a68614, type: 3}
-  Reload_3: {fileID: 8300000, guid: c707bb1d3b39b6348b345760328c1d5b, type: 3}
-  m_Fire: {fileID: 0}
---- !u!114 &795807543159300273
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 764135120135931475}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 700cf9619c66f564db7e4069282fe3e6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  moveTo: {x: 0.289, y: -0.082, z: -0.014}
-  rotateTo: {x: -0.5198517, y: -51.1554, z: 17.14894}
-  moveToReload: {x: 0, y: 0.0000002384186, z: 0}
-  rotateToReload: {x: 0, y: -18.55402, z: 0}
-  accelerationMultiplier: 2.5
-  InSpeed: 10
-  OutSpeed: 13
-  rotationSpeedMultiplier: 1
-  accelerationCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 1
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  _previewWeight: 0
 --- !u!82 &844443915241134017
 AudioSource:
   m_ObjectHideFlags: 0
@@ -57245,7 +56851,6 @@ GameObject:
   m_Component:
   - component: {fileID: 760705948349749301}
   - component: {fileID: 798753839384049935}
-  - component: {fileID: 794936035474732637}
   m_Layer: 8
   m_Name: Grenade
   m_TagString: Untagged
@@ -57290,45 +56895,6 @@ Animation:
   m_PlayAutomatically: 0
   m_AnimatePhysics: 0
   m_CullingType: 0
---- !u!114 &794936035474732637
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 764236072731001631}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 56a3cf7273f410a43956a5d3a7ffbb5a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_AnimationType: 0
-  fireBlendMethod: 1
-  DrawName: {fileID: 7400000, guid: 3c44a052abe05194f8ff4e06948c9bd6, type: 2}
-  TakeOut: {fileID: 7400000, guid: 5d4df252b015dd241935969d81f74ab0, type: 2}
-  SoloFireClip: {fileID: 0}
-  FireAnimations:
-  - {fileID: 7400000, guid: a667f7ff771ba53458ea7ff3dcba3a10, type: 2}
-  FireAimAnimation: {fileID: 7400000, guid: edf03d25ab74a014f85d4e85e6824e86, type: 2}
-  ReloadName: {fileID: 7400000, guid: 4c7128023d6f77e44b2298fd2d2e4d1b, type: 2}
-  IdleClip: {fileID: 0}
-  FireSpeed: 1
-  DrawSpeed: 1.5
-  HideSpeed: 2
-  StartReloadAnim: {fileID: 0}
-  InsertAnim: {fileID: 0}
-  AfterReloadAnim: {fileID: 0}
-  InsertSpeed: 1
-  QuickFireAnim: {fileID: 7400000, guid: edf03d25ab74a014f85d4e85e6824e86, type: 2}
-  Particles: []
-  ParticleRate: 5
-  HasParticles: 0
-  AnimatedMovements: 0
-  DrawAfterFire: 0
-  Reload_1: {fileID: 8300000, guid: 95599442132d05d48bb5310bebb0fe8b, type: 3}
-  Reload_2: {fileID: 8300000, guid: 10a5e2a07c3ad0f47b7e6b585527253b, type: 3}
-  Reload_3: {fileID: 8300000, guid: 6e28555106a46384b85f4c75c6a68614, type: 3}
-  m_Fire: {fileID: 8300000, guid: 10a5e2a07c3ad0f47b7e6b585527253b, type: 3}
 --- !u!1 &764237498308983821
 GameObject:
   m_ObjectHideFlags: 0
@@ -58026,8 +57592,6 @@ GameObject:
   m_Component:
   - component: {fileID: 760812016822061205}
   - component: {fileID: 797743153094582653}
-  - component: {fileID: 794958392566643835}
-  - component: {fileID: 794501015688211061}
   m_Layer: 8
   m_Name: Pistol
   m_TagString: Untagged
@@ -58071,90 +57635,6 @@ Animation:
   m_PlayAutomatically: 0
   m_AnimatePhysics: 0
   m_CullingType: 0
---- !u!114 &794958392566643835
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 764280130732262161}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 56a3cf7273f410a43956a5d3a7ffbb5a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_AnimationType: 0
-  fireBlendMethod: 1
-  DrawName: {fileID: 7400000, guid: 1952b3accb795ff47aaa329540edb8b9, type: 2}
-  TakeOut: {fileID: 7400000, guid: 56f220add8d205f46bdb7e0859ba19d7, type: 2}
-  SoloFireClip: {fileID: 0}
-  FireAnimations:
-  - {fileID: 7400000, guid: 3db3fb02ef92d71488841d7f1dd02573, type: 2}
-  FireAimAnimation: {fileID: 7400000, guid: 3db3fb02ef92d71488841d7f1dd02573, type: 2}
-  ReloadName: {fileID: 7400000, guid: b46784a822530ac429a4e4960d0cdf0d, type: 2}
-  IdleClip: {fileID: 0}
-  FireSpeed: 1.33
-  DrawSpeed: 1.35
-  HideSpeed: 2
-  StartReloadAnim: {fileID: 0}
-  InsertAnim: {fileID: 0}
-  AfterReloadAnim: {fileID: 0}
-  InsertSpeed: 1
-  QuickFireAnim: {fileID: 0}
-  Particles: []
-  ParticleRate: 5
-  HasParticles: 0
-  AnimatedMovements: 0
-  DrawAfterFire: 0
-  Reload_1: {fileID: 8300000, guid: fd6770c2da41cbe43bcd5ca39189b017, type: 3}
-  Reload_2: {fileID: 8300000, guid: ea70b8ce1050ed442995ea6a60e9e7f6, type: 3}
-  Reload_3: {fileID: 8300000, guid: a0ce9c5d40f16da48bcce9b174130e70, type: 3}
-  m_Fire: {fileID: 0}
---- !u!114 &794501015688211061
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 764280130732262161}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 700cf9619c66f564db7e4069282fe3e6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  moveTo: {x: 0.073, y: -0.483, z: 0.359}
-  rotateTo: {x: -71.1875, y: 0, z: -5.786499}
-  moveToReload: {x: 0.287, y: 0, z: -0.048}
-  rotateToReload: {x: 0, y: -30.42279, z: 0}
-  accelerationMultiplier: 2.5
-  InSpeed: 15
-  OutSpeed: 12
-  rotationSpeedMultiplier: 1
-  accelerationCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 1
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  _previewWeight: 0
 --- !u!1 &764280937514250677
 GameObject:
   m_ObjectHideFlags: 0
@@ -66698,7 +66178,6 @@ GameObject:
   m_Component:
   - component: {fileID: 760635239187165939}
   - component: {fileID: 797856777475790261}
-  - component: {fileID: 795446564784422249}
   m_Layer: 8
   m_Name: Arms
   m_TagString: Untagged
@@ -66741,46 +66220,6 @@ Animation:
   m_PlayAutomatically: 0
   m_AnimatePhysics: 0
   m_CullingType: 0
---- !u!114 &795446564784422249
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 764884613928224071}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 56a3cf7273f410a43956a5d3a7ffbb5a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_AnimationType: 0
-  fireBlendMethod: 1
-  DrawName: {fileID: 7400000, guid: 9b461d74ff2988a43806c2954742a449, type: 2}
-  TakeOut: {fileID: 7400000, guid: 9e9ff7a511363dc4e9f877c1c746487b, type: 2}
-  SoloFireClip: {fileID: 0}
-  FireAnimations: []
-  FireAimAnimation: {fileID: 7400000, guid: 1a5cc1bb4beccb047b53d29c69c66f71, type: 2}
-  ReloadName: {fileID: 7400000, guid: 9b461d74ff2988a43806c2954742a449, type: 2}
-  IdleClip: {fileID: 0}
-  FireSpeed: 0.8
-  DrawSpeed: 1.2
-  HideSpeed: 1.5
-  StartReloadAnim: {fileID: 0}
-  InsertAnim: {fileID: 0}
-  AfterReloadAnim: {fileID: 0}
-  InsertSpeed: 1
-  QuickFireAnim: {fileID: 7400000, guid: 1a5cc1bb4beccb047b53d29c69c66f71, type: 2}
-  Particles:
-  - {fileID: 585774629299714397}
-  - {fileID: 198711709136332962}
-  ParticleRate: 5
-  HasParticles: 1
-  AnimatedMovements: 0
-  DrawAfterFire: 0
-  Reload_1: {fileID: 8300000, guid: 95599442132d05d48bb5310bebb0fe8b, type: 3}
-  Reload_2: {fileID: 8300000, guid: 10a5e2a07c3ad0f47b7e6b585527253b, type: 3}
-  Reload_3: {fileID: 8300000, guid: 6e28555106a46384b85f4c75c6a68614, type: 3}
-  m_Fire: {fileID: 8300000, guid: 4f70025edeb96a24ea42ce978d653191, type: 3}
 --- !u!1 &764885329543583021
 GameObject:
   m_ObjectHideFlags: 0
@@ -77101,7 +76540,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2933150622890641255}
-  - component: {fileID: 8431568881925990541}
   m_Layer: 8
   m_Name: WeaponEffects [FP]
   m_TagString: Untagged
@@ -77127,23 +76565,6 @@ Transform:
   - {fileID: 4752152611947880306}
   m_Father: {fileID: 761215647653836067}
   m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
---- !u!114 &8431568881925990541
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1239998007717130860}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 08d72bbe43a5dd040b3d0e05759cf896, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  highFxParticles:
-  - {fileID: 3383231831265850916}
-  - {fileID: 6358457854634115815}
-  lowFxParticles:
-  - {fileID: 4760761845156478285}
 --- !u!1 &1303676144464057534
 GameObject:
   m_ObjectHideFlags: 0
@@ -111298,8 +110719,6 @@ GameObject:
   m_Component:
   - component: {fileID: 2506389017196827546}
   - component: {fileID: 2506389017196693780}
-  - component: {fileID: 2506389017196662715}
-  - component: {fileID: 2506389017196662709}
   m_Layer: 8
   m_Name: Arms
   m_TagString: Untagged
@@ -111342,89 +110761,6 @@ Animation:
   m_PlayAutomatically: 1
   m_AnimatePhysics: 0
   m_CullingType: 0
---- !u!114 &2506389017196662715
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2506389017196662714}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 56a3cf7273f410a43956a5d3a7ffbb5a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_AnimationType: 0
-  fireBlendMethod: 1
-  DrawName: {fileID: 7400000, guid: 9445ce38b0e3ec8459e5b24857210dc7, type: 2}
-  TakeOut: {fileID: 0}
-  SoloFireClip: {fileID: 0}
-  FireAnimations: []
-  FireAimAnimation: {fileID: 7400000, guid: 8942e2371c6b2074f87829c7d39e7b99, type: 2}
-  ReloadName: {fileID: 7400000, guid: 746be5ae757646247a55174a8ad4f2a0, type: 2}
-  IdleClip: {fileID: 0}
-  FireSpeed: 1.14
-  DrawSpeed: 1.23
-  HideSpeed: 1
-  StartReloadAnim: {fileID: 0}
-  InsertAnim: {fileID: 0}
-  AfterReloadAnim: {fileID: 0}
-  InsertSpeed: 1
-  QuickFireAnim: {fileID: 7400000, guid: 8942e2371c6b2074f87829c7d39e7b99, type: 2}
-  Particles: []
-  ParticleRate: 5
-  HasParticles: 0
-  AnimatedMovements: 0
-  DrawAfterFire: 0
-  Reload_1: {fileID: 8300000, guid: ed3eada3b71aa924eb07c8cdef6c7ac3, type: 3}
-  Reload_2: {fileID: 8300000, guid: 05abdb4a26fa29f4ea18a47502f60fc5, type: 3}
-  Reload_3: {fileID: 8300000, guid: da2aa0d4c5899f749ac80bc5fbe34941, type: 3}
-  m_Fire: {fileID: 0}
---- !u!114 &2506389017196662709
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2506389017196662714}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 700cf9619c66f564db7e4069282fe3e6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  moveTo: {x: 0.075, y: -0.19, z: -0.091}
-  rotateTo: {x: 12.993365, y: 329.76654, z: 5.9292064}
-  moveToReload: {x: -0.01890564, y: -0.21065825, z: -0.0839}
-  rotateToReload: {x: 0.3824781, y: 5.148718, z: 355.76297}
-  accelerationMultiplier: 2.5
-  InSpeed: 8
-  OutSpeed: 10
-  rotationSpeedMultiplier: 1
-  accelerationCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 1
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  _previewWeight: 0
 --- !u!1 &2506389017196662716
 GameObject:
   m_ObjectHideFlags: 0
@@ -117666,7 +117002,6 @@ GameObject:
   m_Component:
   - component: {fileID: 2950982919577603682}
   - component: {fileID: 2950982919577702991}
-  - component: {fileID: 2950982919577702989}
   m_Layer: 0
   m_Name: Grenade Launcher
   m_TagString: Untagged
@@ -117787,26 +117122,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &2950982919577702989
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2950982919577702978}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 746c285d4e3988c408f5bd5c8c39275f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  LocalGun: {fileID: 0}
-  useCustomPlayerAnimations: 0
-  customUpperAnimationID: 20
-  customFireAnimationName: Fire
-  Bullet: {fileID: 0}
-  MuzzleFlash: {fileID: 3528765519357677400}
-  DeactivateOnOffAmmo: {fileID: 0}
-  LeftHandPosition: {fileID: 2506389017802673582}
 --- !u!1 &2954015096172114284
 GameObject:
   m_ObjectHideFlags: 0
@@ -175162,7 +174477,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8219155000257806404}
-  - component: {fileID: 3433460523881820078}
   m_Layer: 8
   m_Name: WeaponEffects [FP]
   m_TagString: Untagged
@@ -175188,23 +174502,6 @@ Transform:
   - {fileID: 1970290207051470929}
   m_Father: {fileID: 761300815768372055}
   m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
---- !u!114 &3433460523881820078
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5445329688132662607}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 08d72bbe43a5dd040b3d0e05759cf896, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  highFxParticles:
-  - {fileID: 8383255485344116999}
-  - {fileID: 187232143684961732}
-  lowFxParticles:
-  - {fileID: 1780459737908394606}
 --- !u!1 &5492348547764162747
 GameObject:
   m_ObjectHideFlags: 0
@@ -199093,8 +198390,6 @@ GameObject:
   m_Component:
   - component: {fileID: 6928748546793195092}
   - component: {fileID: 7793983540791780976}
-  - component: {fileID: 3144244633549021593}
-  - component: {fileID: 6510516726255782624}
   m_Layer: 8
   m_Name: RifleModel
   m_TagString: Untagged
@@ -199141,207 +198436,6 @@ Animation:
   m_PlayAutomatically: 1
   m_AnimatePhysics: 0
   m_CullingType: 0
---- !u!114 &3144244633549021593
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6928748546793101940}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 56a3cf7273f410a43956a5d3a7ffbb5a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_AnimationType: 0
-  fireBlendMethod: 1
-  DrawName: {fileID: 7400000, guid: 935058ac9432709479c74300a7f76fcb, type: 2}
-  TakeOut: {fileID: 7400000, guid: db593e362a438604cb3af7531102eb47, type: 2}
-  SoloFireClip: {fileID: 0}
-  FireAnimations:
-  - {fileID: 7400000, guid: fa4ac019f566b1048bbe0ddf696dfb0d, type: 2}
-  FireAimAnimation: {fileID: 7400000, guid: 78dd4ba6da2d4f4419a4bd56939424d8, type: 2}
-  ReloadName: {fileID: 7400000, guid: 2ad1b7aec4e88da4da520ccb9017a613, type: 2}
-  IdleClip: {fileID: 0}
-  FireSpeed: 1.5
-  DrawSpeed: 1.2
-  HideSpeed: 1.3
-  StartReloadAnim: {fileID: 0}
-  InsertAnim: {fileID: 0}
-  AfterReloadAnim: {fileID: 0}
-  InsertSpeed: 1
-  QuickFireAnim: {fileID: 0}
-  Particles: []
-  ParticleRate: 5
-  HasParticles: 0
-  AnimatedMovements: 0
-  DrawAfterFire: 0
-  Reload_1: {fileID: 8300000, guid: eca27ecb2c59863489b98778aa2d3f29, type: 3}
-  Reload_2: {fileID: 8300000, guid: 839d35f4f05fdde409bf7896ef657339, type: 3}
-  Reload_3: {fileID: 8300000, guid: c83dde09243fd824490bda86374ca336, type: 3}
-  m_Fire: {fileID: 0}
---- !u!114 &6510516726255782624
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6928748546793101940}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 700cf9619c66f564db7e4069282fe3e6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  moveTo: {x: 0.066, y: -0.049054507, z: -0.036}
-  rotateTo: {x: 10.710727, y: 311.6437, z: 24.863918}
-  moveToReload: {x: 0, y: 0, z: 0}
-  rotateToReload: {x: 0, y: 0, z: 0}
-  accelerationMultiplier: 2.5
-  InSpeed: 15
-  OutSpeed: 12
-  rotationSpeedMultiplier: 1
-  accelerationCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0.088029064
-      outSlope: 0.088029064
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.071428575
-      value: 0.006287791
-      inSlope: 0.17550462
-      outSlope: 0.17550462
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.14285715
-      value: 0.02507209
-      inSlope: 0.34880215
-      outSlope: 0.34880215
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.21428572
-      value: 0.05611667
-      inSlope: 0.5177133
-      outSlope: 0.5177133
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.2857143
-      value: 0.09903114
-      inSlope: 0.6801139
-      outSlope: 0.6801139
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.35714287
-      value: 0.1532758
-      inSlope: 0.8339617
-      outSlope: 0.8339617
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.42857143
-      value: 0.21816853
-      inSlope: 0.97732204
-      outSlope: 0.97732204
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.5
-      value: 0.29289323
-      inSlope: 1.1083918
-      outSlope: 1.1083918
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.5714286
-      value: 0.37651023
-      inSlope: 1.2255228
-      outSlope: 1.2255228
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.64285713
-      value: 0.4679679
-      inSlope: 1.3272424
-      outSlope: 1.3272424
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.71428573
-      value: 0.5661163
-      inSlope: 1.412271
-      outSlope: 1.412271
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.78571427
-      value: 0.6697209
-      inSlope: 1.4795395
-      outSlope: 1.4795395
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.85714287
-      value: 0.77747905
-      inSlope: 1.5282022
-      outSlope: 1.5282022
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.9285714
-      value: 0.8880355
-      inSlope: 1.5576468
-      outSlope: 1.5576468
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 1
-      inSlope: 1.5675027
-      outSlope: 1.5675027
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  _previewWeight: 0
 --- !u!1 &6928748546793101942
 GameObject:
   m_ObjectHideFlags: 0
@@ -199490,7 +198584,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6397943631574656880}
-  - component: {fileID: 395287759357053082}
   m_Layer: 0
   m_Name: WeaponEffects [FP]
   m_TagString: Untagged
@@ -199516,23 +198609,6 @@ Transform:
   - {fileID: 4661524833648434}
   m_Father: {fileID: 188934156426462971}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &395287759357053082
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7010961922271859323}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 08d72bbe43a5dd040b3d0e05759cf896, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  highFxParticles:
-  - {fileID: 8960418871513113421}
-  - {fileID: 198989034023318812}
-  lowFxParticles:
-  - {fileID: 1205827517694552100}
 --- !u!1 &7581251388258811210
 GameObject:
   m_ObjectHideFlags: 0
@@ -228178,7 +227254,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5747527835126105793}
-  - component: {fileID: 1329975690114623787}
   m_Layer: 8
   m_Name: WeaponEffects [FP]
   m_TagString: Untagged
@@ -228204,23 +227279,6 @@ Transform:
   - {fileID: 2775624132553432788}
   m_Father: {fileID: 761194323738736989}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1329975690114623787
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8521564143489889226}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 08d72bbe43a5dd040b3d0e05759cf896, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  highFxParticles:
-  - {fileID: 5297448684041369474}
-  - {fileID: 4560511812793140033}
-  lowFxParticles:
-  - {fileID: 2694957161423355115}
 --- !u!1 &8538304109773546860
 GameObject:
   m_ObjectHideFlags: 0

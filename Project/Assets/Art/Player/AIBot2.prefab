@@ -10873,7 +10873,6 @@ GameObject:
   - component: {fileID: 1576067354615300224}
   - component: {fileID: 1511962967499780506}
   - component: {fileID: 1602132850712491374}
-  - component: {fileID: 8626144936331329137}
   m_Layer: 9
   m_Name: LArmForearm1
   m_TagString: HitZone
@@ -10993,23 +10992,6 @@ CharacterJoint:
   m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
---- !u!114 &8626144936331329137
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1458141176806906680}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 41d43f426ef246c4fa997eb8ee9b845e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  hitBoxInfo:
-    Bone: 15
-    DamageMultiplier: 1
-    collider: {fileID: 1576067354615300224}
-  hitBoxManager: {fileID: 0}
 --- !u!1 &1458141440347258024
 GameObject:
   m_ObjectHideFlags: 0
@@ -11082,7 +11064,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1456200551003496426}
-  - component: {fileID: 7006960889058045640}
   m_Layer: 0
   m_Name: Pistol
   m_TagString: Untagged
@@ -11111,30 +11092,6 @@ Transform:
   - {fileID: 1453334048248024862}
   m_Father: {fileID: 1455820504900782674}
   m_LocalEulerAnglesHint: {x: 72.554, y: -36.268, z: -41.989002}
---- !u!114 &7006960889058045640
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1458169731168729766}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b5084abc0e8925f43985bf808463102f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  WeaponID: 1
-  Bullets: 22
-  bulletsPerShot: 1
-  maxFollowingShots: 3
-  BulletName: bullet
-  FirePoint: {fileID: 1453334048248024862}
-  MuzzleFlash: {fileID: 1655911916060307838}
-  fireSound: {fileID: 8300000, guid: c454080b1684cb94cb3c0d8901daeb90, type: 3}
-  reloadSounds:
-  - {fileID: 8300000, guid: fd6770c2da41cbe43bcd5ca39189b017, type: 3}
-  - {fileID: 8300000, guid: ea70b8ce1050ed442995ea6a60e9e7f6, type: 3}
-  - {fileID: 8300000, guid: a0ce9c5d40f16da48bcce9b174130e70, type: 3}
 --- !u!1 &1458179103937440154
 GameObject:
   m_ObjectHideFlags: 0
@@ -16733,7 +16690,6 @@ GameObject:
   - component: {fileID: 1574413938758608432}
   - component: {fileID: 1511235094102929126}
   - component: {fileID: 1601683318336735648}
-  - component: {fileID: 2918189254296982142}
   m_Layer: 9
   m_Name: RArmForearm1
   m_TagString: HitZone
@@ -16853,23 +16809,6 @@ CharacterJoint:
   m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
---- !u!114 &2918189254296982142
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1458681705237786580}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 41d43f426ef246c4fa997eb8ee9b845e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  hitBoxInfo:
-    Bone: 16
-    DamageMultiplier: 1
-    collider: {fileID: 1574413938758608432}
-  hitBoxManager: {fileID: 0}
 --- !u!1 &1458684757947066098
 GameObject:
   m_ObjectHideFlags: 0
@@ -18293,7 +18232,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1455925426923018822}
-  - component: {fileID: 6806477771805718667}
   m_Layer: 0
   m_Name: Rifle
   m_TagString: Untagged
@@ -18320,29 +18258,6 @@ Transform:
   - {fileID: 1453070896321600810}
   m_Father: {fileID: 1455820504900782674}
   m_LocalEulerAnglesHint: {x: -5.1480002, y: -83.769005, z: -90.23701}
---- !u!114 &6806477771805718667
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1459006375074243730}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b5084abc0e8925f43985bf808463102f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  WeaponID: 0
-  Bullets: 30
-  bulletsPerShot: 1
-  maxFollowingShots: 5
-  BulletName: bullet
-  FirePoint: {fileID: 1453162673932040220}
-  MuzzleFlash: {fileID: 1655837296194696910}
-  fireSound: {fileID: 8300000, guid: 2074940a12c3cd045ab87fcabd0b869f, type: 3}
-  reloadSounds:
-  - {fileID: 8300000, guid: eca27ecb2c59863489b98778aa2d3f29, type: 3}
-  - {fileID: 8300000, guid: 839d35f4f05fdde409bf7896ef657339, type: 3}
 --- !u!1 &1459035571241541552
 GameObject:
   m_ObjectHideFlags: 0
@@ -19293,7 +19208,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4813956698084735110}
-  - component: {fileID: 4811521294118198337}
   m_Layer: 0
   m_Name: Shotgun
   m_TagString: Untagged
@@ -19320,26 +19234,3 @@ Transform:
   - {fileID: 1457516910001365221}
   m_Father: {fileID: 1455820504900782674}
   m_LocalEulerAnglesHint: {x: -2.065, y: -79.66801, z: -94.711006}
---- !u!114 &4811521294118198337
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4811521294118198336}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b5084abc0e8925f43985bf808463102f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  WeaponID: 2
-  Bullets: 5
-  bulletsPerShot: 4
-  maxFollowingShots: 1
-  BulletName: bullet
-  FirePoint: {fileID: 1457516910001365221}
-  MuzzleFlash: {fileID: 1457516910312139376}
-  fireSound: {fileID: 8300000, guid: 110e780bfe912694b90a55b5f0f17344, type: 3}
-  reloadSounds:
-  - {fileID: 8300000, guid: 6e28555106a46384b85f4c75c6a68614, type: 3}
-  - {fileID: 8300000, guid: c707bb1d3b39b6348b345760328c1d5b, type: 3}
